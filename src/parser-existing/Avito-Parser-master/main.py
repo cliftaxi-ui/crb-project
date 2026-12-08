@@ -2009,6 +2009,75 @@ def run() -> CompletedFlow:
             continue
 
 
+def evaluate_saved_items() -> list[dict[str, Any]]:
+    """Оценить собранные объявления и уведомить об A-лидах.
+
+    Читает сохранённые ответы страниц каталога (контекст `catalog-page-p-*`),
+    оценивает каждое объявление через evaluator, отправляет Telegram-уведомления
+    для оценок 80+ и складывает все объявления с оценками в leads_report.json.
+    """
+    from evaluator import evaluate_lead
+    from notifier import notify_lead
+
+    leads: dict[str, dict[str, Any]] = {}
+    for path in sorted(DEBUG_RESPONSE_DIR.glob("exchange-*.json")):
+        try:
+            exchange = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        context = str(exchange.get("context") or "")
+        if not context.startswith("catalog-page-p-"):
+            continue
+        response = exchange.get("response") or {}
+        if response.get("status") != 200:
+            continue
+        body = response.get("body")
+        if not isinstance(body, str) or not body:
+            continue
+        try:
+            payload = json.loads(body)
+        except json.JSONDecodeError:
+            continue
+        catalog = payload.get("catalog")
+        items = catalog.get("items") if isinstance(catalog, dict) else None
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            ad_id = str(item.get("id") or "")
+            if not ad_id or ad_id in leads:
+                continue
+            evaluation = evaluate_lead(item)
+            leads[ad_id] = {**item, **evaluation}
+            if evaluation["score"] >= 80:
+                LOGGER.info(
+                    "A-lead %s: score=%s %s",
+                    ad_id,
+                    evaluation["score"],
+                    "; ".join(evaluation["reasons"]),
+                )
+                notify_lead(item, evaluation["score"])
+
+    report = sorted(
+        leads.values(),
+        key=lambda lead: lead.get("score", 0),
+        reverse=True,
+    )
+    report_path = Path("leads_report.json")
+    report_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    LOGGER.info(
+        "lead evaluation: %s items, %s A-лидов; report: %s",
+        len(report),
+        sum(1 for lead in report if lead.get("grade") == "A"),
+        report_path,
+    )
+    return report
+
+
 if __name__ == "__main__":
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.INFO)
@@ -2042,3 +2111,8 @@ if __name__ == "__main__":
         "verification chain="
         f"{format_verification_chain(result.verification_chain)}"
     )
+    if os.environ.get("AVITO_EVALUATE_LEADS", "1").lower() not in {"0", "false", "no"}:
+        try:
+            evaluate_saved_items()
+        except Exception as exc:  # оценка не должна ронять прогон парсера
+            LOGGER.error("lead evaluation failed: %s", exc)
