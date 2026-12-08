@@ -1,0 +1,14 @@
+.kimi-code/
+.kimi/
+.kimi-work/
+.kimi-webbridge/
+.kimi_openclaw/
+.claude/
+.claude.json
+.cursor/
+.vscode/
+.vscode-shared/
+__pycache__/
+*.log
+.env
+node_modules/
