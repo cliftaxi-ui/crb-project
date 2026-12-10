@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import nodemailer from 'nodemailer'
 
 const UNISENDER_API = 'https://api.unisender.com/ru/api'
 const MAX_PER_RUN = 50
@@ -53,13 +54,38 @@ export async function registerMailRoutes(app, { pool }) {
     }
   }
 
-  async function unisenderSend({ to, subject, html, unsubscribeUrl }) {
+  let transporter = null
+  function getTransporter() {
+    if (transporter) return transporter
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) return null
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.mail.ru',
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: true,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    })
+    return transporter
+  }
+
+  async function sendMail({ to, subject, html, unsubscribeUrl }) {
+    const tr = getTransporter()
+    if (tr) {
+      try {
+        const info = await tr.sendMail({
+          from: `Центр Развития Бизнеса <${process.env.SMTP_USER}>`,
+          to, subject, html,
+          headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>` },
+        })
+        return { ok: true, id: info.messageId }
+      } catch (err) {
+        return { ok: false, error: String(err.message || err) }
+      }
+    }
     const key = process.env.UNISENDER_API_KEY
-    if (!key) return { ok: false, error: 'UNISENDER_API_KEY не задан' }
+    if (!key) return { ok: false, error: 'SMTP не настроен и UNISENDER_API_KEY не задан' }
     const body = new URLSearchParams({
       api_key: key, format: 'json', email: to, sender_name: 'Центр Развития Бизнеса',
-      sender_email: process.env.UNISENDER_SENDER ?? 'info@vip-makler.online',
-      subject, body: html, unsubscribe_url: unsubscribeUrl,
+      sender_email: process.env.UNISENDER_SENDER ?? 'info@vip-makler.online', subject, body: html,
     })
     try {
       const res = await fetch(`${UNISENDER_API}/sendEmail`, { method: 'POST', body, signal: AbortSignal.timeout(15000) })
@@ -115,7 +141,7 @@ export async function registerMailRoutes(app, { pool }) {
     if (!rows.length) return res.status(404).end()
     const c = rows[0]
     const base = `${req.protocol}://${req.get('host')}`
-    const r = await unisenderSend({ to, subject: c.subject, html: renderTemplate(c.template_html, {
+    const r = await sendMail({ to, subject: c.subject, html: renderTemplate(c.template_html, {
       name: 'Сергей', company: 'ЦРБ', district: 'Красногорск', area: '1200', price: '450', month: 'декабрь',
       cta_url: 'https://vip-makler.online/catalog', tracking_pixel: `${base}/api/mail/track/open/test.gif`, unsubscribe_url: 'https://vip-makler.online/unsubscribe',
     }), unsubscribeUrl: 'https://vip-makler.online/unsubscribe' })
@@ -137,14 +163,14 @@ export async function registerMailRoutes(app, { pool }) {
                coalesce(company_name,'') AS company, coalesce(district,'') AS district,
                email FROM contacts
         WHERE email IS NOT NULL AND email <> '' AND coalesce(consent_status,'subscribed') NOT IN ('unsubscribed','битые')
-          AND district ILIKE $1
+          AND coalesce(district,'') ILIKE $1
         UNION ALL
         SELECT id::text AS ref_id, 'potential_tenants' AS contact_source,
                coalesce(nullif(contact_person,''), company_name, 'Коллега') AS name,
                coalesce(company_name,'') AS company, coalesce(district,'') AS district,
                email FROM potential_tenants
         WHERE email IS NOT NULL AND email <> '' AND coalesce(consent_status,'subscribed') NOT IN ('unsubscribed','битые')
-          AND district ILIKE $1
+          AND coalesce(district,'') ILIKE $1
       ) t ORDER BY random() LIMIT $2`, [dist, limit])
 
     let added = 0
@@ -175,7 +201,7 @@ export async function registerMailRoutes(app, { pool }) {
         name: r.name, company: '', district: '', area: '1200', price: '450', month: 'декабрь',
         cta_url: cta, tracking_pixel: `${base}/api/mail/track/open/${r.token}.gif`, unsubscribe_url: unsub,
       })
-      const result = await unisenderSend({ to: r.email, subject: r.subject, html, unsubscribeUrl: unsub })
+      const result = await sendMail({ to: r.email, subject: r.subject, html, unsubscribeUrl: unsub })
       if (result.ok) {
         await pool.query(`UPDATE mail_recipients SET status='sent', sent_at=now(), attempts=attempts+1 WHERE id=$1`, [r.id])
         await pool.query(`INSERT INTO mail_events (recipient_id, event_type, payload) VALUES ($1,'sent',$2::jsonb)`, [r.id, JSON.stringify({ unisender_id: result.id })])
@@ -235,7 +261,7 @@ export async function registerMailRoutes(app, { pool }) {
        WHERE f.status='pending' AND f.due_at <= now() AND r.opened_at IS NOT NULL AND r.clicked_at IS NULL AND r.unsubscribe_at IS NULL AND r.status <> 'replied'`)
     for (const f of rows) {
       const base = `${req.protocol}://${req.get('host')}`
-      const result = await unisenderSend({
+      const result = await sendMail({
         to: f.email, subject: `Re: ${f.subject}`,
         html: `<p>${esc(f.name)}, дополнительные детали и свободные даты просмотра: <a href="${base}/api/mail/track/click/${f.token}?u=https%3A%2F%2Fvip-makler.online%2Fcatalog">посмотреть</a>.</p>`,
         unsubscribeUrl: `${base}/api/mail/unsubscribe/${f.token}`,
