@@ -48,21 +48,30 @@ export function registerObjectsCatalog(app, { pool }) {
     }
 
     for (const [param, col] of [['areaFrom','area_m2'],['areaTo','area_m2'],['priceFrom','price_rub'],['priceTo','price_rub'],
-      ['m2From','price_m2_month'],['m2To','price_m2_month'],['powerFrom','power_kw'],['powerTo','power_kw'],
+      ['m2From','price_m2_month'],['m2To','price_m2_month'],
       ['floorFrom','floor'],['floorTo','floor'],['heightFrom','height_m'],['heightTo','height_m']]) {
       const v = num(param)
       if (v !== null) add(`${col} ${param.endsWith('From') ? '>=' : '<='} ?`, v)
     }
 
-    for (const flag of ['heating','tax_system','bathroom','wet_point','truck_access','ramp','docks','railway']) {
+    const boosts = []
+    for (const flag of ['heating','bathroom','wet_point','truck_access','ramp','docks','railway']) {
       const v = String(q[flag] || '')
-      if (v === 'yes') where.push(`${flag} = 'да'`)
-      else if (v === 'no') where.push(`coalesce(${flag}, 'нет') = 'нет'`)
+      if (v === 'yes') boosts.push(`CASE WHEN ${flag} = 'да' THEN 0 WHEN ${flag} IS NULL THEN 1 ELSE 2 END`)
+      else if (v === 'no') where.push(`${flag} = 'нет'`)
+    }
+    if (q.tax_system) add('tax_system = ?', String(q.tax_system))
+    const pf = num('powerFrom'), pt = num('powerTo')
+    if (pf !== null || pt !== null) {
+      const conds = []
+      if (pf !== null) conds.push(`power_kw >= ${Number(pf)}`)
+      if (pt !== null) conds.push(`power_kw <= ${Number(pt)}`)
+      boosts.push(`CASE WHEN power_kw IS NOT NULL AND ${conds.join(' AND ')} THEN 0 WHEN power_kw IS NULL THEN 1 ELSE 2 END`)
     }
 
     const page = Math.max(1, Number(q.page) || 1)
     const size = 20
-    const sort = SORTS[q.sort] || SORTS.date
+    const sort = [...boosts, SORTS[q.sort] || SORTS.date].join(', ')
     const whereSql = where.length ? 'WHERE ' + where.filter(Boolean).join(' AND ') : ''
     try {
       const countQ = await pool.query(`SELECT count(*)::int AS total FROM catalog_search ${whereSql}`, values)
