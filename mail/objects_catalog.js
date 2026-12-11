@@ -87,6 +87,26 @@ export function registerObjectsCatalog(app, { pool }) {
     }
   })
 
+
+  // REST-алиасы галереи: прокси к PHP с сессионной cookie
+  app.get('/api/gallery/object/:id', async (req, res) => {
+    try {
+      const r = await fetch(`https://vip-makler.online/api/index.php?r=gallery/object&id=${encodeURIComponent(req.params.id)}`,
+        { headers: { Host: 'vip-makler.online', cookie: req.headers.cookie || '' } })
+      const txt = await r.text()
+      try { res.status(r.status).json(JSON.parse(txt)) }
+      catch { res.status(r.status).json({ error: 'Требуется вход в админку (HTTP ' + r.status + ')' }) }
+    } catch (e) { res.status(502).json({ error: e.message }) }
+  })
+  app.put('/api/gallery/object/:id', async (req, res) => {
+    try {
+      const r = await fetch(`https://vip-makler.online/api/index.php?r=gallery/object/update&id=${encodeURIComponent(req.params.id)}`,
+        { method: 'POST', headers: { Host: 'vip-makler.online', 'Content-Type': 'application/json', cookie: req.headers.cookie || '' }, body: JSON.stringify(req.body || {}) })
+      const txt = await r.text()
+      try { res.status(r.status).json(JSON.parse(txt)) }
+      catch { res.status(r.status).json({ error: 'Требуется вход в админку (HTTP ' + r.status + ')' }) }
+    } catch (e) { res.status(502).json({ error: e.message }) }
+  })
   app.get('/catalog-pro', async (_req, res) => {
     res.type('html').send(await readFile('/opt/crb/app/backend/catalog_pro.html', 'utf8'))
   })
