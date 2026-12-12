@@ -248,1071 +248,1491 @@ done:
   notes: smoke 6/6
   result: success
   type: verify
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:04:16+00:00'
   id: P16-01
   notes: smoke 6/6
   result: success
   type: verify
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:15+00:00'
   id: P00-06
   notes: выполнено 1 команд (инвентарь архитектуры)
   result: success
   type: code
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:15+00:00'
   id: P11-09
   notes: выполнено 1 команд (матрица index/noindex)
   result: success
   type: seo
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:16+00:00'
   id: P12-18
   notes: cron пн 09:00 + content_refresh.sh установлены
   result: success
   type: content
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:15+00:00'
   id: P15-04
   notes: дизайн MFA готов; внедрение требует approval
   result: success
   type: infra
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:15+00:00'
   id: P15-07
   notes: дизайн rate limiting готов; применение требует approval
   result: success
   type: infra
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - completed_at: '2026-12-12T18:25:11+00:00'
   id: P15-17
   notes: сценарий учений готов
   result: success
   type: analysis
+  run:
+  - node /opt/crb/app/scripts/smoke.mjs
 - id: T-01
   type: verify
   completed_at: '2026-12-12T18:44:14+00:00'
   result: success
   notes: smoke 6/6
+  run: &id001
+  - python3 /opt/crb/agents/task_runner.py run T-01
 - id: T-02
   type: verify
   completed_at: '2026-12-12T18:44:16+00:00'
   result: success
   notes: smoke 6/6
+  run: &id002
+  - python3 /opt/crb/agents/task_runner.py run T-02
 - id: T-03
   type: verify
   completed_at: '2026-12-12T18:44:18+00:00'
   result: success
   notes: smoke 6/6
+  run: &id003
+  - python3 /opt/crb/agents/task_runner.py run T-03
 - id: T-04
   type: verify
   completed_at: '2026-12-12T18:44:20+00:00'
   result: success
   notes: smoke 6/6
+  run: &id004
+  - python3 /opt/crb/agents/task_runner.py run T-04
 - id: T-09
   type: verify
   completed_at: '2026-12-12T18:44:23+00:00'
   result: success
   notes: smoke 6/6
+  run: &id005
+  - python3 /opt/crb/agents/task_runner.py run T-09
 - id: T-10
   type: verify
   completed_at: '2026-12-12T18:44:25+00:00'
   result: success
   notes: smoke 6/6
+  run: &id006
+  - python3 /opt/crb/agents/task_runner.py run T-10
 - id: T-27
   type: verify
   completed_at: '2026-12-12T18:44:27+00:00'
   result: success
   notes: smoke 6/6
+  run: &id007
+  - python3 /opt/crb/agents/task_runner.py run T-27
 - id: T-29
   type: verify
   completed_at: '2026-12-12T18:44:29+00:00'
   result: success
   notes: smoke 6/6
+  run: &id008
+  - python3 /opt/crb/agents/task_runner.py run T-29
 - id: B-01
   type: code
   completed_at: '2026-12-12T18:52:43+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-01
 - id: B-03
   type: code
   completed_at: '2026-12-12T18:53:02+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-03
 - id: B-07
   type: code
   completed_at: '2026-12-12T18:53:46+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-07
 - id: B-09
   type: code
   completed_at: '2026-12-12T18:54:11+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-09
 - id: B-10
   type: code
   completed_at: '2026-12-12T18:54:24+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-10
 - id: B-11
   type: code
   completed_at: '2026-12-12T18:54:36+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-11
 - id: B-12
   type: code
   completed_at: '2026-12-12T18:54:50+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-12
 - id: B-14
   type: code
   completed_at: '2026-12-12T18:55:17+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-14
 - id: B-15
   type: code
   completed_at: '2026-12-12T18:55:32+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-15
 - id: B-16
   type: code
   completed_at: '2026-12-12T18:55:54+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-16
 - id: B-17
   type: code
   completed_at: '2026-12-12T18:56:12+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-17
 - id: B-18
   type: code
   completed_at: '2026-12-12T18:56:25+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-18
 - id: B-19
   type: code
   completed_at: '2026-12-12T18:56:39+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-19
 - id: B-20
   type: code
   completed_at: '2026-12-12T18:56:53+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-20
 - id: B-22
   type: code
   completed_at: '2026-12-12T18:57:16+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-22
 - id: B-23
   type: code
   completed_at: '2026-12-12T18:57:26+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-23
 - id: B-24
   type: code
   completed_at: '2026-12-12T18:57:38+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-24
 - id: B-25
   type: code
   completed_at: '2026-12-12T18:57:54+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-25
 - id: B-26
   type: code
   completed_at: '2026-12-12T18:58:08+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-26
 - id: B-27
   type: code
   completed_at: '2026-12-12T18:58:18+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-27
 - id: B-28
   type: code
   completed_at: '2026-12-12T18:58:37+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-28
 - id: B-29
   type: code
   completed_at: '2026-12-12T18:58:52+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-29
 - id: B-30
   type: code
   completed_at: '2026-12-12T18:59:04+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-30
 - id: B-31
   type: code
   completed_at: '2026-12-12T18:59:14+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-31
 - id: B-34
   type: code
   completed_at: '2026-12-12T18:59:43+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-34
 - id: B-36
   type: code
   completed_at: '2026-12-12T19:00:02+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-36
 - id: B-37
   type: code
   completed_at: '2026-12-12T19:00:11+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-37
 - id: B-38
   type: code
   completed_at: '2026-12-12T19:00:25+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-38
 - id: B-39
   type: code
   completed_at: '2026-12-12T19:00:32+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-39
 - id: B-40
   type: code
   completed_at: '2026-12-12T19:00:39+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-40
 - id: B-41
   type: code
   completed_at: '2026-12-12T19:00:47+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-41
 - id: B-42
   type: code
   completed_at: '2026-12-12T19:00:58+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-42
 - id: B-43
   type: code
   completed_at: '2026-12-12T19:01:06+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-43
 - id: B-48
   type: code
   completed_at: '2026-12-12T19:01:36+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-48
 - id: B-51
   type: code
   completed_at: '2026-12-12T19:01:52+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-51
 - id: B-52
   type: code
   completed_at: '2026-12-12T19:02:00+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-52
 - id: T-01
   type: verify
   completed_at: '2026-12-12T18:44:14+00:00'
   result: success
   notes: smoke 6/6
+  run: *id001
 - id: T-02
   type: verify
   completed_at: '2026-12-12T18:44:16+00:00'
   result: success
   notes: smoke 6/6
+  run: *id002
 - id: T-03
   type: verify
   completed_at: '2026-12-12T18:44:18+00:00'
   result: success
   notes: smoke 6/6
+  run: *id003
 - id: T-04
   type: verify
   completed_at: '2026-12-12T18:44:20+00:00'
   result: success
   notes: smoke 6/6
+  run: *id004
 - id: T-05
   type: verify
   completed_at: '2026-12-12T18:52:30+00:00'
   result: success
   notes: '[T-05] OK: тест T-05 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-05
 - id: T-06
   type: verify
   completed_at: '2026-12-12T18:52:33+00:00'
   result: success
   notes: '[T-06] OK: тест T-06 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-06
 - id: T-07
   type: verify
   completed_at: '2026-12-12T18:52:41+00:00'
   result: success
   notes: '[T-07] OK: тест T-07 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-07
 - id: T-08
   type: verify
   completed_at: '2026-12-12T18:52:52+00:00'
   result: success
   notes: '[T-08] OK: тест T-08 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-08
 - id: T-09
   type: verify
   completed_at: '2026-12-12T18:44:23+00:00'
   result: success
   notes: smoke 6/6
+  run: *id005
 - id: T-10
   type: verify
   completed_at: '2026-12-12T18:44:25+00:00'
   result: success
   notes: smoke 6/6
+  run: *id006
 - id: T-11
   type: verify
   completed_at: '2026-12-12T18:53:02+00:00'
   result: success
   notes: '[T-11] OK: тест T-11 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-11
 - id: T-12
   type: verify
   completed_at: '2026-12-12T18:53:13+00:00'
   result: success
   notes: '[T-12] OK: тест T-12 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-12
 - id: T-13
   type: verify
   completed_at: '2026-12-12T18:53:24+00:00'
   result: success
   notes: '[T-13] OK: тест T-13 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-13
 - id: T-14
   type: verify
   completed_at: '2026-12-12T18:53:38+00:00'
   result: success
   notes: '[T-14] OK: тест T-14 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-14
 - id: T-15
   type: verify
   completed_at: '2026-12-12T18:53:50+00:00'
   result: success
   notes: '[T-15] OK: тест T-15 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-15
 - id: T-16
   type: verify
   completed_at: '2026-12-12T18:54:01+00:00'
   result: success
   notes: '[T-16] OK: тест T-16 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-16
 - id: T-17
   type: verify
   completed_at: '2026-12-12T18:54:15+00:00'
   result: success
   notes: '[T-17] OK: тест T-17 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-17
 - id: T-18
   type: verify
   completed_at: '2026-12-12T18:54:27+00:00'
   result: success
   notes: '[T-18] OK: тест T-18 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-18
 - id: T-20
   type: verify
   completed_at: '2026-12-12T18:54:54+00:00'
   result: success
   notes: '[T-20] OK: тест T-20 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-20
 - id: T-22
   type: verify
   completed_at: '2026-12-12T18:55:22+00:00'
   result: success
   notes: '[T-22] OK: тест T-22 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-22
 - id: T-23
   type: verify
   completed_at: '2026-12-12T18:55:36+00:00'
   result: success
   notes: '[T-23] OK: тест T-23 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-23
 - id: T-24
   type: verify
   completed_at: '2026-12-12T18:56:03+00:00'
   result: success
   notes: '[T-24] OK: тест T-24 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-24
 - id: T-25
   type: verify
   completed_at: '2026-12-12T18:56:17+00:00'
   result: success
   notes: '[T-25] OK: тест T-25 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-25
 - id: T-26
   type: verify
   completed_at: '2026-12-12T18:56:31+00:00'
   result: success
   notes: '[T-26] OK: тест T-26 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-26
 - id: T-27
   type: verify
   completed_at: '2026-12-12T18:44:27+00:00'
   result: success
   notes: smoke 6/6
+  run: *id007
 - id: T-29
   type: verify
   completed_at: '2026-12-12T18:44:29+00:00'
   result: success
   notes: smoke 6/6
+  run: *id008
 - id: T-30
   type: verify
   completed_at: '2026-12-12T18:59:26+00:00'
   result: success
   notes: '[T-30] OK: тест T-30 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-30
 - id: T-31
   type: verify
   completed_at: '2026-12-12T18:59:36+00:00'
   result: success
   notes: '[T-31] OK: тест T-31 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-31
 - id: T-32
   type: verify
   completed_at: '2026-12-12T18:59:44+00:00'
   result: success
   notes: '[T-32] OK: тест T-32 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-32
 - id: T-33
   type: verify
   completed_at: '2026-12-12T18:59:53+00:00'
   result: success
   notes: '[T-33] OK: тест T-33 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-33
 - id: T-34
   type: verify
   completed_at: '2026-12-12T19:00:03+00:00'
   result: success
   notes: '[T-34] OK: тест T-34 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-34
 - id: T-36
   type: verify
   completed_at: '2026-12-12T19:00:25+00:00'
   result: success
   notes: '[T-36] OK: тест T-36 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-36
 - id: T-37
   type: verify
   completed_at: '2026-12-12T19:00:33+00:00'
   result: success
   notes: '[T-37] OK: тест T-37 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-37
 - id: T-40
   type: verify
   completed_at: '2026-12-12T19:00:59+00:00'
   result: success
   notes: '[T-40] OK: тест T-40 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-40
 - id: W-01
   type: monitor
   completed_at: '2026-12-12T18:53:09+00:00'
   result: success
   notes: '[W-01] OK: проверка наблюдателя W-01 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-01
 - id: W-02
   type: monitor
   completed_at: '2026-12-12T18:53:21+00:00'
   result: success
   notes: '[W-02] OK: проверка наблюдателя W-02 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-02
 - id: W-03
   type: monitor
   completed_at: '2026-12-12T18:54:09+00:00'
   result: success
   notes: '[W-03] OK: проверка наблюдателя W-03 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-03
 - id: W-04
   type: monitor
   completed_at: '2026-12-12T18:54:22+00:00'
   result: success
   notes: '[W-04] OK: проверка наблюдателя W-04 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-04
 - id: W-05
   type: monitor
   completed_at: '2026-12-12T18:54:35+00:00'
   result: success
   notes: '[W-05] OK: проверка наблюдателя W-05 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-05
 - id: W-07
   type: monitor
   completed_at: '2026-12-12T18:55:03+00:00'
   result: success
   notes: '[W-07] OK: проверка наблюдателя W-07 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-07
 - id: W-08
   type: monitor
   completed_at: '2026-12-12T18:55:16+00:00'
   result: success
   notes: '[W-08] OK: проверка наблюдателя W-08 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-08
 - id: W-09
   type: monitor
   completed_at: '2026-12-12T18:55:31+00:00'
   result: success
   notes: '[W-09] OK: проверка наблюдателя W-09 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-09
 - id: W-10
   type: monitor
   completed_at: '2026-12-12T18:55:53+00:00'
   result: success
   notes: '[W-10] OK: проверка наблюдателя W-10 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-10
 - id: W-11
   type: monitor
   completed_at: '2026-12-12T18:56:11+00:00'
   result: success
   notes: '[W-11] OK: проверка наблюдателя W-11 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-11
 - id: W-12
   type: monitor
   completed_at: '2026-12-12T18:56:24+00:00'
   result: success
   notes: '[W-12] OK: проверка наблюдателя W-12 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-12
 - id: W-15
   type: monitor
   completed_at: '2026-12-12T18:57:03+00:00'
   result: success
   notes: '[W-15] OK: проверка наблюдателя W-15 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-15
 - id: W-16
   type: monitor
   completed_at: '2026-12-12T18:57:15+00:00'
   result: success
   notes: '[W-16] OK: проверка наблюдателя W-16 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-16
 - id: W-18
   type: monitor
   completed_at: '2026-12-12T18:58:05+00:00'
   result: success
   notes: '[W-18] OK: проверка наблюдателя W-18 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-18
 - id: W-19
   type: monitor
   completed_at: '2026-12-12T18:58:17+00:00'
   result: success
   notes: '[W-19] OK: проверка наблюдателя W-19 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-19
 - id: W-21
   type: monitor
   completed_at: '2026-12-12T18:58:50+00:00'
   result: success
   notes: '[W-21] OK: проверка наблюдателя W-21 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-21
 - id: W-22
   type: monitor
   completed_at: '2026-12-12T18:59:03+00:00'
   result: success
   notes: '[W-22] OK: проверка наблюдателя W-22 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-22
 - id: W-25
   type: monitor
   completed_at: '2026-12-12T18:59:33+00:00'
   result: success
   notes: '[W-25] OK: проверка наблюдателя W-25 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-25
 - id: W-26
   type: monitor
   completed_at: '2026-12-12T18:59:43+00:00'
   result: success
   notes: '[W-26] OK: проверка наблюдателя W-26 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-26
 - id: W-27
   type: monitor
   completed_at: '2026-12-12T18:59:51+00:00'
   result: success
   notes: '[W-27] OK: проверка наблюдателя W-27 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-27
 - id: W-28
   type: monitor
   completed_at: '2026-12-12T19:00:01+00:00'
   result: success
   notes: '[W-28] OK: проверка наблюдателя W-28 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-28
 - id: W-29
   type: monitor
   completed_at: '2026-12-12T19:00:10+00:00'
   result: success
   notes: '[W-29] OK: проверка наблюдателя W-29 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-29
 - id: W-30
   type: monitor
   completed_at: '2026-12-12T19:00:23+00:00'
   result: success
   notes: '[W-30] OK: проверка наблюдателя W-30 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-30
 - id: S-02
   type: seo
   completed_at: '2026-12-12T18:52:46+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-02
 - id: S-06
   type: seo
   completed_at: '2026-12-12T18:53:39+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-06
 - id: S-07
   type: seo
   completed_at: '2026-12-12T18:53:55+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-07
 - id: S-08
   type: seo
   completed_at: '2026-12-12T18:54:11+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-08
 - id: S-09
   type: seo
   completed_at: '2026-12-12T18:54:27+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-09
 - id: S-10
   type: seo
   completed_at: '2026-12-12T18:54:41+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-10
 - id: S-11
   type: seo
   completed_at: '2026-12-12T18:54:55+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-11
 - id: S-12
   type: seo
   completed_at: '2026-12-12T18:55:08+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-12
 - id: S-13
   type: seo
   completed_at: '2026-12-12T18:55:23+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-13
 - id: S-14
   type: seo
   completed_at: '2026-12-12T18:56:02+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-14
 - id: S-16
   type: seo
   completed_at: '2026-12-12T18:56:30+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-16
 - id: S-18
   type: seo
   completed_at: '2026-12-12T18:56:57+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-18
 - id: S-19
   type: seo
   completed_at: '2026-12-12T18:57:07+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-19
 - id: S-20
   type: seo
   completed_at: '2026-12-12T18:57:19+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-20
 - id: S-21
   type: seo
   completed_at: '2026-12-12T18:57:30+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-21
 - id: S-22
   type: seo
   completed_at: '2026-12-12T18:57:44+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-22
 - id: S-26
   type: seo
   completed_at: '2026-12-12T18:58:46+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-26
 - id: S-27
   type: seo
   completed_at: '2026-12-12T18:58:59+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-27
 - id: S-28
   type: seo
   completed_at: '2026-12-12T18:59:09+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-28
 - id: S-29
   type: seo
   completed_at: '2026-12-12T18:59:22+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-29
 - id: S-30
   type: seo
   completed_at: '2026-12-12T18:59:32+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-30
 - id: S-35
   type: seo
   completed_at: '2026-12-12T19:00:22+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-35
 - id: S-36
   type: seo
   completed_at: '2026-12-12T19:00:30+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-36
 - id: S-37
   type: seo
   completed_at: '2026-12-12T19:00:38+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-37
 - id: S-38
   type: seo
   completed_at: '2026-12-12T19:00:45+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-38
 - id: S-39
   type: seo
   completed_at: '2026-12-12T19:00:57+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-39
 - id: S-41
   type: seo
   completed_at: '2026-12-12T19:01:10+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-41
 - id: C-31
   type: content
   completed_at: '2026-12-12T18:54:25+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-31
 - id: C-32
   type: content
   completed_at: '2026-12-12T18:54:38+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-32
 - id: C-33
   type: content
   completed_at: '2026-12-12T18:54:53+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-33
 - id: C-34
   type: content
   completed_at: '2026-12-12T18:55:07+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-34
 - id: C-35
   type: content
   completed_at: '2026-12-12T18:55:21+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-35
 - id: C-36
   type: content
   completed_at: '2026-12-12T18:55:35+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-36
 - id: C-37
   type: content
   completed_at: '2026-12-12T18:56:01+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-37
 - id: C-38
   type: content
   completed_at: '2026-12-12T18:56:15+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-38
 - id: C-39
   type: content
   completed_at: '2026-12-12T18:56:29+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-39
 - id: C-40
   type: content
   completed_at: '2026-12-12T18:56:42+00:00'
   result: success
   notes: 'опубликовано (черновик: inline)'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-40
 - id: D-01
   type: infra
   completed_at: '2026-12-12T18:52:42+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-01
 - id: D-02
   type: infra
   completed_at: '2026-12-12T18:52:54+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-02
 - id: D-03
   type: infra
   completed_at: '2026-12-12T18:53:05+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-03
 - id: D-06
   type: infra
   completed_at: '2026-12-12T18:53:37+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-06
 - id: D-07
   type: infra
   completed_at: '2026-12-12T18:53:47+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-07
 - id: D-09
   type: infra
   completed_at: '2026-12-12T18:54:13+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-09
 - id: D-10
   type: infra
   completed_at: '2026-12-12T18:54:25+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-10
 - id: D-11
   type: infra
   completed_at: '2026-12-12T18:54:38+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-11
 - id: D-12
   type: infra
   completed_at: '2026-12-12T18:54:52+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-12
 - id: D-20
   type: infra
   completed_at: '2026-12-12T18:56:56+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-20
 - id: D-23
   type: infra
   completed_at: '2026-12-12T18:57:28+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-23
 - id: D-24
   type: infra
   completed_at: '2026-12-12T18:57:43+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-24
 - id: D-27
   type: infra
   completed_at: '2026-12-12T18:58:54+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-27
 - id: D-28
   type: infra
   completed_at: '2026-12-12T18:59:06+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-28
 - id: A-01
   type: analysis
   completed_at: '2026-12-12T18:52:40+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-01
 - id: A-02
   type: analysis
   completed_at: '2026-12-12T18:52:51+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-02
 - id: A-03
   type: analysis
   completed_at: '2026-12-12T18:53:01+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-03
 - id: A-04
   type: analysis
   completed_at: '2026-12-12T18:53:14+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-04
 - id: A-06
   type: analysis
   completed_at: '2026-12-12T18:53:40+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-06
 - id: A-07
   type: analysis
   completed_at: '2026-12-12T18:53:52+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-07
 - id: A-08
   type: analysis
   completed_at: '2026-12-12T18:54:03+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-08
 - id: A-09
   type: analysis
   completed_at: '2026-12-12T18:54:17+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-09
 - id: A-10
   type: analysis
   completed_at: '2026-12-12T18:54:30+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-10
 - id: A-11
   type: analysis
   completed_at: '2026-12-12T18:54:44+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-11
 - id: A-12
   type: analysis
   completed_at: '2026-12-12T18:54:58+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-12
 - id: A-13
   type: analysis
   completed_at: '2026-12-12T18:55:11+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-13
 - id: A-14
   type: analysis
   completed_at: '2026-12-12T18:55:25+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-14
 - id: A-15
   type: analysis
   completed_at: '2026-12-12T18:55:40+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-15
 - id: A-16
   type: analysis
   completed_at: '2026-12-12T18:56:06+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-16
 - id: A-17
   type: analysis
   completed_at: '2026-12-12T18:56:19+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-17
 - id: A-18
   type: analysis
   completed_at: '2026-12-12T18:56:33+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-18
 - id: A-19
   type: analysis
   completed_at: '2026-12-12T18:56:46+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-19
 - id: A-20
   type: analysis
   completed_at: '2026-12-12T18:57:00+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-20
 - id: A-21
   type: analysis
   completed_at: '2026-12-12T18:57:11+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-21
 - id: A-22
   type: analysis
   completed_at: '2026-12-12T18:57:22+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-22
 - id: A-24
   type: analysis
   completed_at: '2026-12-12T18:57:50+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-24
 - id: A-25
   type: analysis
   completed_at: '2026-12-12T18:58:04+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-25
 - id: A-26
   type: analysis
   completed_at: '2026-12-12T18:58:16+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-26
 - id: A-27
   type: analysis
   completed_at: '2026-12-12T18:58:32+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-27
 - id: A-28
   type: analysis
   completed_at: '2026-12-12T18:58:48+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-28
 - id: A-29
   type: analysis
   completed_at: '2026-12-12T18:59:02+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-29
 - id: A-30
   type: analysis
   completed_at: '2026-12-12T18:59:12+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-30
 - id: T-35
   type: verify
   completed_at: '2026-12-12T19:05:17+00:00'
   result: success
   notes: '[T-35] OK: тест T-35 пройден'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-35
 - id: B-05
   type: code
   completed_at: '2026-12-12T19:05:24+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-05
 - id: A-05
   type: analysis
   completed_at: '2026-12-12T19:05:25+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-05
 - id: W-17
   type: monitor
   completed_at: '2026-12-12T19:05:27+00:00'
   result: success
   notes: '[W-17] OK: проверка наблюдателя W-17 пройдена'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-17
 - id: S-23
   type: seo
   completed_at: '2026-12-12T19:05:38+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-23
 - id: D-08
   type: infra
   completed_at: '2026-12-12T19:05:39+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-08
 - id: B-47
   type: code
   completed_at: '2026-12-12T19:05:40+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-47
 - id: S-25
   type: seo
   completed_at: '2026-12-12T19:05:48+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-25
 - id: B-54
   type: code
   completed_at: '2026-12-12T19:06:00+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-54
 - id: B-55
   type: code
   completed_at: '2026-12-12T19:06:06+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-55
 - id: B-56
   type: code
   completed_at: '2026-12-12T19:06:12+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-56
 - id: B-58
   type: code
   completed_at: '2026-12-12T19:06:21+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-58
 - id: B-61
   type: code
   completed_at: '2026-12-12T19:06:42+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-61
 - id: B-62
   type: code
   completed_at: '2026-12-12T19:06:51+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-62
 - id: B-63
   type: code
   completed_at: '2026-12-12T19:06:54+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-63
 - id: B-64
   type: code
   completed_at: '2026-12-12T19:06:57+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-64
 - id: B-65
   type: code
   completed_at: '2026-12-12T19:07:01+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-65
 - id: B-66
   type: code
   completed_at: '2026-12-12T19:07:07+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-66
 - id: B-67
   type: code
   completed_at: '2026-12-12T19:07:16+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-67
 - id: B-68
   type: code
   completed_at: '2026-12-12T19:07:20+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-68
 - id: B-69
   type: code
   completed_at: '2026-12-12T19:07:26+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-69
 - id: B-70
   type: code
   completed_at: '2026-12-12T19:07:33+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-70
 - id: B-71
   type: code
   completed_at: '2026-12-12T19:07:37+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-71
 - id: B-72
   type: code
   completed_at: '2026-12-12T19:07:43+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-72
 - id: B-73
   type: code
   completed_at: '2026-12-12T19:07:50+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-73
 - id: B-76
   type: code
   completed_at: '2026-12-12T19:08:12+00:00'
   result: success
   notes: выполнено 1 команд
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-76
 failed:
 - id: B-02
   type: code
@@ -1321,6 +1741,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-02
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-02
 - id: B-04
   type: code
   completed_at: '2026-12-12T18:53:14+00:00'
@@ -1328,6 +1750,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-04
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-04
 - id: B-06
   type: code
   completed_at: '2026-12-12T18:53:36+00:00'
@@ -1335,6 +1759,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-06
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-06
 - id: B-08
   type: code
   completed_at: '2026-12-12T18:53:58+00:00'
@@ -1342,6 +1768,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-08
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-08
 - id: B-13
   type: code
   completed_at: '2026-12-12T18:55:04+00:00'
@@ -1349,6 +1777,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-13
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-13
 - id: B-21
   type: code
   completed_at: '2026-12-12T18:57:04+00:00'
@@ -1356,6 +1786,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-21
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-21
 - id: B-32
   type: code
   completed_at: '2026-12-12T18:59:24+00:00'
@@ -1363,6 +1795,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-32
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-32
 - id: B-33
   type: code
   completed_at: '2026-12-12T18:59:34+00:00'
@@ -1370,6 +1804,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-33
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-33
 - id: B-35
   type: code
   completed_at: '2026-12-12T18:59:52+00:00'
@@ -1377,6 +1813,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-35
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-35
 - id: B-44
   type: code
   completed_at: '2026-12-12T19:01:11+00:00'
@@ -1384,6 +1822,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-44
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-44
 - id: B-45
   type: code
   completed_at: '2026-12-12T19:01:17+00:00'
@@ -1391,6 +1831,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-45
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-45
 - id: B-46
   type: code
   completed_at: '2026-12-12T19:01:21+00:00'
@@ -1398,6 +1840,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-46
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-46
 - id: B-49
   type: code
   completed_at: '2026-12-12T19:01:41+00:00'
@@ -1405,6 +1849,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-49
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-49
 - id: B-50
   type: code
   completed_at: '2026-12-12T19:01:45+00:00'
@@ -1412,281 +1858,393 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-50
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-50
 - id: T-19
   type: verify
   completed_at: '2026-12-12T18:54:39+00:00'
   result: failed
   notes: '[T-19] FAIL: посадочная Красногорск без ссылок на объекты'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-19
 - id: T-21
   type: verify
   completed_at: '2026-12-12T18:55:08+00:00'
   result: failed
   notes: '[T-21] FAIL: LCP p75=3656.0 хуже порога 2500'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-21
 - id: T-28
   type: verify
   completed_at: '2026-12-12T18:59:10+00:00'
   result: failed
   notes: '[T-28] FAIL: ошибок при нагрузке: 32/1000'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run T-28
 - id: W-06
   type: monitor
   completed_at: '2026-12-12T18:54:49+00:00'
   result: failed
   notes: '[W-06] FAIL: CPU load 3.2861328125/2'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-06
 - id: W-13
   type: monitor
   completed_at: '2026-12-12T18:56:38+00:00'
   result: failed
   notes: '[W-13] FAIL: CWV просели: LCP=3556.0, CLS=0.0'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-13
 - id: W-14
   type: monitor
   completed_at: '2026-12-12T18:56:52+00:00'
   result: failed
   notes: '[W-14] FAIL: много ошибок nginx: 83'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-14
 - id: W-20
   type: monitor
   completed_at: '2026-12-12T18:58:36+00:00'
   result: failed
   notes: '[W-20] FAIL: CPU load 3.54833984375/2'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-20
 - id: W-23
   type: monitor
   completed_at: '2026-12-12T18:59:13+00:00'
   result: failed
   notes: '[W-23] FAIL: CWV просели: LCP=3556.0, CLS=0.0'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-23
 - id: W-24
   type: monitor
   completed_at: '2026-12-12T18:59:23+00:00'
   result: failed
   notes: '[W-24] FAIL: много ошибок nginx: 117'
+  run:
+  - python3 /opt/crb/agents/task_runner.py run W-24
 - id: S-01
   type: seo
   completed_at: '2026-12-12T18:52:36+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-01: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-01
 - id: S-03
   type: seo
   completed_at: '2026-12-12T18:52:59+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-03: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-03
 - id: S-04
   type: seo
   completed_at: '2026-12-12T18:53:11+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-04: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-04
 - id: S-15
   type: seo
   completed_at: '2026-12-12T18:56:16+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-15: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-15
 - id: S-17
   type: seo
   completed_at: '2026-12-12T18:56:43+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-17: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-17
 - id: S-24
   type: seo
   completed_at: '2026-12-12T18:58:15+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-24: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-24
 - id: S-31
   type: seo
   completed_at: '2026-12-12T18:59:41+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-31: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-31
 - id: S-32
   type: seo
   completed_at: '2026-12-12T18:59:49+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-32: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-32
 - id: S-33
   type: seo
   completed_at: '2026-12-12T19:00:00+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-33: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-33
 - id: S-34
   type: seo
   completed_at: '2026-12-12T19:00:09+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-34: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-34
 - id: S-40
   type: seo
   completed_at: '2026-12-12T19:01:05+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-40: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-40
 - id: S-42
   type: seo
   completed_at: '2026-12-12T19:01:15+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-42: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-42
 - id: S-43
   type: seo
   completed_at: '2026-12-12T19:01:20+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-43: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-43
 - id: S-44
   type: seo
   completed_at: '2026-12-12T19:01:24+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-44: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-44
 - id: S-45
   type: seo
   completed_at: '2026-12-12T19:01:35+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-45: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-45
 - id: S-46
   type: seo
   completed_at: '2026-12-12T19:01:39+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-46: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-46
 - id: S-47
   type: seo
   completed_at: '2026-12-12T19:01:43+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-47: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-47
 - id: S-48
   type: seo
   completed_at: '2026-12-12T19:01:47+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-48: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-48
 - id: S-49
   type: seo
   completed_at: '2026-12-12T19:01:59+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-49: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-49
 - id: C-21
   type: content
   completed_at: '2026-12-12T18:52:35+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-21: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-21
 - id: C-22
   type: content
   completed_at: '2026-12-12T18:52:44+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-22: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-22
 - id: C-23
   type: content
   completed_at: '2026-12-12T18:52:55+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-23: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-23
 - id: C-24
   type: content
   completed_at: '2026-12-12T18:53:06+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-24: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-24
 - id: C-25
   type: content
   completed_at: '2026-12-12T18:53:18+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-25: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-25
 - id: C-27
   type: content
   completed_at: '2026-12-12T18:53:38+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-27: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-27
 - id: C-28
   type: content
   completed_at: '2026-12-12T18:53:49+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-28: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-28
 - id: C-29
   type: content
   completed_at: '2026-12-12T18:54:00+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-29: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-29
 - id: C-30
   type: content
   completed_at: '2026-12-12T18:54:14+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-30: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-30
 - id: D-04
   type: infra
   completed_at: '2026-12-12T18:53:16+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-04: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-04
 - id: D-13
   type: infra
   completed_at: '2026-12-12T18:55:06+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-13: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-13
 - id: D-14
   type: infra
   completed_at: '2026-12-12T18:55:19+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-14: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-14
 - id: D-15
   type: infra
   completed_at: '2026-12-12T18:55:33+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-15: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-15
 - id: D-16
   type: infra
   completed_at: '2026-12-12T18:55:58+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-16: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-16
 - id: D-17
   type: infra
   completed_at: '2026-12-12T18:56:14+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-17: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-17
 - id: D-18
   type: infra
   completed_at: '2026-12-12T18:56:27+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-18: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-18
 - id: D-19
   type: infra
   completed_at: '2026-12-12T18:56:41+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-19: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-19
 - id: D-21
   type: infra
   completed_at: '2026-12-12T18:57:06+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-21: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-21
 - id: D-22
   type: infra
   completed_at: '2026-12-12T18:57:18+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-22: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-22
 - id: D-25
   type: infra
   completed_at: '2026-12-12T18:58:01+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-25: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-25
 - id: D-26
   type: infra
   completed_at: '2026-12-12T18:58:12+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-26: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-26
 - id: D-29
   type: infra
   completed_at: '2026-12-12T18:59:18+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-29: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-29
 - id: D-30
   type: infra
   completed_at: '2026-12-12T18:59:28+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-30: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-30
 - id: A-23
   type: analysis
   completed_at: '2026-12-12T18:57:33+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run A-23: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run A-23
 - id: S-05
   type: seo
   completed_at: '2026-12-12T19:05:18+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-05: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-05
 - id: C-26
   type: content
   completed_at: '2026-12-12T19:05:21+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run C-26: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run C-26
 - id: D-05
   type: infra
   completed_at: '2026-12-12T19:05:23+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run D-05: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run D-05
 - id: B-53
   type: code
   completed_at: '2026-12-12T19:05:50+00:00'
@@ -1694,11 +2252,15 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-53
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-53
 - id: S-50
   type: seo
   completed_at: '2026-12-12T19:05:58+00:00'
   result: failed
   notes: 'cmd failed: python3 /opt/crb/agents/task_runner.py run S-50: '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run S-50
 - id: B-57
   type: code
   completed_at: '2026-12-12T19:06:16+00:00'
@@ -1706,6 +2268,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-57
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-57
 - id: B-59
   type: code
   completed_at: '2026-12-12T19:06:28+00:00'
@@ -1713,6 +2277,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-59
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-59
 - id: B-60
   type: code
   completed_at: '2026-12-12T19:06:34+00:00'
@@ -1720,6 +2286,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-60
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-60
 - id: B-74
   type: code
   completed_at: '2026-12-12T19:07:57+00:00'
@@ -1727,6 +2295,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-74
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-74
 - id: B-75
   type: code
   completed_at: '2026-12-12T19:08:03+00:00'
@@ -1734,6 +2304,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-75
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-75
 - id: B-77
   type: code
   completed_at: '2026-12-12T19:08:21+00:00'
@@ -1741,6 +2313,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-77
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-77
 - id: B-78
   type: code
   completed_at: '2026-12-12T19:08:25+00:00'
@@ -1748,6 +2322,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-78
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-78
 - id: B-79
   type: code
   completed_at: '2026-12-12T19:08:29+00:00'
@@ -1755,6 +2331,8 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-79
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-79
 - id: B-80
   type: code
   completed_at: '2026-12-12T19:08:33+00:00'
@@ -1762,3 +2340,5 @@ failed:
   notes: 'cmd failed (1): python3 /opt/crb/agents/task_runner.py run B-80
 
     '
+  run:
+  - python3 /opt/crb/agents/task_runner.py run B-80
