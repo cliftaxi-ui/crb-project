@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://vip-makler.online/catalog-pro">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог коммерческой недвижимости — ЦРБ</title>
+<style>
+:root{--blue:#1e3a5f;--accent:#2f6fed;--bg:#f5f6f8;--line:#dfe3ea}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:#1c1e21}
+header{background:var(--blue);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;font-size:13px;opacity:.9}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:20px;max-width:1280px;margin:20px auto;padding:0 16px}
+.filters{background:#fff;border-radius:10px;padding:14px;height:fit-content}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer;list-style:none}
+summary::before{content:'▸ ';color:var(--accent)}details[open]>summary::before{content:'▾ '}
+label{display:block;font-size:12px;color:#4b5563;margin:9px 0 3px}
+input,select{width:100%;padding:7px 9px;border:1px solid #ccd2dc;border-radius:6px;font:inherit;background:#fff}
+.checks{display:grid;gap:5px;margin-top:5px}.checks label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;color:#1c1e21;cursor:pointer}.checks input{width:auto}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer}
+.btn.sec{background:#eef2f6;color:var(--blue)}.btn.block{width:100%;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tag{background:#e6eeff;color:#1d4ed8;padding:4px 10px;border-radius:14px;font-size:12px;cursor:pointer;border:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.card img{width:100%;height:150px;object-fit:cover;background:#e5e7eb}
+.card .body{padding:12px;flex:1;display:flex;flex-direction:column}.card h3{margin:0 0 6px;font-size:15px}.muted{color:#6b7280;font-size:12px}
+.meta{margin-top:8px;font-size:12px;color:#374151}.price{margin-top:auto;padding-top:8px;font-weight:700;color:var(--blue)}
+.pager{display:flex;justify-content:center;gap:6px;margin:20px 0}.pager button{padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.pager button.cur{background:var(--accent);color:#fff}
+.mobile-bar{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.open{display:flex}.modal .box{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:18px;max-height:90vh;overflow:auto}
+.station{cursor:pointer}.station:hover circle{fill:#f59e0b}
+@media(max-width:860px){
+  .wrap{grid-template-columns:1fr;padding-bottom:80px}
+  .filters{position:fixed;inset:auto 0 0 0;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;z-index:15;transform:translateY(105%);transition:.25s;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+  .filters.open{transform:none}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 16px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:14;justify-content:space-between;align-items:center}
+}
+</style>
+</head>
+<body>
+<header><b>ЦРБ · Расширенный каталог</b><a href="/catalog">Обычный каталог →</a></header>
+<div class="wrap">
+  <aside class="filters" id="filters">
+    <details open>
+      <summary>География</summary>
+      <label>Тип объекта</label>
+      <div class="checks" id="f-type"></div>
+      <label>Район / город</label>
+      <div class="checks" id="f-regions"></div>
+      <label>Округ Москвы</label>
+      <div class="checks" id="f-ao"></div>
+      <label>Шоссе / направление</label>
+      <div class="checks" id="f-highway"></div>
+      <label>Расстояние от МКАД</label>
+      <select id="mkad"><option value="">Любое</option><option value="inside">Внутри МКАД</option><option value="0-10">0–10 км</option><option value="10-20">10–20 км</option><option value="20-40">20–40 км</option><option value="40-60">40–60 км</option><option value="60-100">60–100 км</option></select>
+      <label>Станция метро</label>
+      <div style="display:flex;gap:6px"><input list="metroList" id="metro" placeholder="Например, Планерная"><button type="button" class="btn sec" id="openMetro">Схема</button></div>
+      <datalist id="metroList"></datalist>
+      <label>Время до метро</label>
+      <select id="metroTime"><option value="">Любое</option><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+    </details>
+    <details>
+      <summary>Параметры</summary>
+      <label>Площадь, м²</label><div class="range"><input type="number" id="areaFrom" placeholder="0"><input type="number" id="areaTo" placeholder="30000"></div>
+      <label>Цена, ₽/мес</label><div class="range"><input type="number" id="priceFrom" placeholder="10000"><input type="number" id="priceTo" placeholder="5000000"></div>
+      <label>Стоимость, ₽/м²/мес</label><div class="range"><input type="number" id="m2From" placeholder="100"><input type="number" id="m2To" placeholder="3000"></div>
+      <label>Высота потолков, м</label><div class="range"><input type="number" id="heightFrom" placeholder="2"><input type="number" id="heightTo" placeholder="12"></div>
+      <label>Мощность, кВт</label><div class="range"><input type="number" id="powerFrom" placeholder="0"><input type="number" id="powerTo" placeholder="500"></div>
+      <label>Этаж (от–до)</label><div class="range"><input type="number" id="floorFrom" placeholder="1"><input type="number" id="floorTo" placeholder="3+"></div>
+      <label>Класс</label><div class="checks" id="f-class"></div>
+    </details>
+    <details>
+      <summary>Удобства</summary>
+      <div id="f-amen"></div>
+    </details>
+    <button class="btn block" onclick="apply()">Применить</button>
+    <button class="btn sec block" onclick="resetAll()">Сбросить</button>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <div aria-live="polite"><b id="total">0</b> объектов найдено</div>
+      <select id="sort" style="width:auto"><option value="date">По дате</option><option value="price_asc">Цена: дешевле</option><option value="price_desc">Цена: дороже</option><option value="area_asc">Площадь: меньше</option><option value="area_desc">Площадь: больше</option></select>
+    </div>
+    <div class="tags" id="tags"></div>
+    <div class="grid" id="grid"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</div>
+
+<div class="mobile-bar"><button class="btn" onclick="document.getElementById('filters').classList.toggle('open')">Фильтры (<span id="activeN">0</span>)</button><span><b id="totalM">0</b> найдено</span></div>
+
+<div class="modal" id="metroModal" role="dialog" aria-modal="true" aria-labelledby="metroTitle">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="metroTitle" style="margin:0">Схема метро: СЗА, САО, ЗАО</h3><button class="btn sec" onclick="closeMetro()">Закрыть</button></div>
+    <p class="muted">Нажмите на станцию — фильтр выберется автоматически</p>
+    <svg viewBox="0 0 640 360" width="100%" id="metroSvg"></svg>
+  </div>
+</div>
+
+<script>
+const TYPES=[['Склад','Склады'],['Производство','Производства'],['Офис','Офисы'],['Торговое','Торговые']];
+const AO=['СЗА','САО','ЗАО'], CLASSES=['A','B','C'];
+const AMEN=[['heating','Отопление'],['tax_system','УСН / ОСНО / НДС'],['bathroom','Санузел'],['wet_point','Мокрая точка'],['truck_access','Подъезд фуры'],['ramp','Пандус'],['docks','Доки'],['railway','Ж/Д ветка']];
+let meta={metro:[],regions:[],highways:[]}, page=1;
+
+function boxes(el, items, name){document.getElementById(el).innerHTML=items.map(i=>{const [v,l]=Array.isArray(i)?i:[i,i];return `<label><input type="checkbox" name="${name}" value="${v}">${l}</label>`}).join('')}
+function fillAmen(){document.getElementById('f-amen').innerHTML=AMEN.map(([k,l])=>`<label>${l}</label><select id="${k}"><option value="">Не важно</option>${k==='tax_system'?'<option value="УСН">УСН</option><option value="ОСНО">ОСНО</option><option value="НДС">НДС</option>':'<option value="yes">Есть / да (мягко)</option><option value="no">Нет / без</option>'}</select>`).join('')}
+function state(){const o={};for(const n of ['type','regions','ao','highway','class']){const v=[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);if(v.length)o[n]=v.join(',')}
+  for(const id of ['mkad','metro','metroTime','areaFrom','areaTo','priceFrom','priceTo','m2From','m2To','heightFrom','heightTo','powerFrom','powerTo','floorFrom','floorTo','sort',...AMEN.map(a=>a[0])]){const v=document.getElementById(id).value.trim();if(v)o[id]=v}return o}
+function syncUrl(){const s=state();s.page=page;history.replaceState(null,'','?'+new URLSearchParams(s))}
+async function load(){syncUrl();const r=await fetch('/api/objects?'+new URLSearchParams({...state(),page}));const d=await r.json();
+  document.getElementById('total').textContent=document.getElementById('totalM').textContent=d.total;
+  renderTags(d.total);
+  document.getElementById('grid').innerHTML=d.items.length?d.items.map(card).join(''):'<div class="card" style="padding:20px">По этим фильтрам ничего не найдено. Попробуйте сбросить часть условий.</div>';
+  document.getElementById('pager').innerHTML=Array.from({length:d.pages},(_,i)=>`<button class="${i+1===d.page?'cur':''}" onclick="page=${i+1};load()">${i+1}</button>`).join('')}
+function card(o){const img=o.image&&o.image.startsWith('/img/avito')?o.image:'/images/warehouse.webp';return `<div class="card">
+  <img src="${img}" loading="lazy" onerror="this.src='/images/warehouse.webp'"><div class="body"><span class="muted">${o.type}${o.class?' · класс '+o.class:''}</span>
+  <h3>${o.title}</h3><div class="muted">📍 ${o.address||'Адрес не указан'}</div>
+  <div class="meta">${o.area_m2?o.area_m2.toLocaleString('ru')+' м²':''} ${o.metro_station?`· 🚇 ${o.metro_station}${o.metro_time_minutes?' '+o.metro_time_minutes+' мин':''}`:''} ${o.highway?'· '+o.highway:''}</div>
+  ${['heating','docks','bathroom','wet_point','truck_access','ramp','railway'].filter(k=>new URLSearchParams(location.search).get(k)==='yes'&&!o[k]).map(k=>`<div class="muted" title="Параметр не указан в объявлении">? ${({heating:'Отопление',docks:'Доки',bathroom:'Санузел',wet_point:'Мокрая точка',truck_access:'Подъезд фуры',ramp:'Пандус',railway:'Ж/Д ветка'})[k]}: уточните у брокера</div>`).join('')}
+  ${(new URLSearchParams(location.search).get('powerFrom')||new URLSearchParams(location.search).get('powerTo'))&&!o.power_kw?'<div class="muted" title="Параметр не указан в объявлении">? Мощность: уточните у брокера</div>':''}
+  <div class="price">${o.price_rub?Number(o.price_rub).toLocaleString('ru')+' ₽/мес':'Цена по запросу'}${o.price_m2_month?` <span class="muted">(${Number(o.price_m2_month).toLocaleString('ru')} ₽/м²)</span>`:''}</div>
+  <a class="btn" style="margin-top:10px;text-align:center;text-decoration:none;font-size:13px" href="${o.src==='properties'?'/property/'+o.id:o.url}">Подробнее</a></div></div>`}
+function renderTags(total){const s=state(),names={type:'Тип',regions:'Район',ao:'Округ',highway:'Шоссе',mkad:'МКАД',metro:'Метро',metroTime:'до метро, мин',areaFrom:'м² от',areaTo:'м² до',priceFrom:'₽ от',priceTo:'₽ до',m2From:'₽/м² от',m2To:'₽/м² до',heightFrom:'высота от',heightTo:'высота до',powerFrom:'кВт от',powerTo:'кВт до',floorFrom:'этаж от',floorTo:'этаж до',class:'Класс'};
+  const tags=Object.entries(s).map(([k,v])=>`<button class="tag" onclick="clearF('${k}')">${names[k]||k}: ${v} ✕</button>`).join('');
+  document.getElementById('tags').innerHTML=tags;document.getElementById('activeN').textContent=Object.keys(s).length-1}
+function clearF(k){if(['type','regions','ao','highway','class'].includes(k)){document.querySelectorAll(`input[name="${k}"]`).forEach(x=>x.checked=false)}else{document.getElementById(k).value=''}page=1;load()}
+function apply(){page=1;document.getElementById('filters').classList.remove('open');load()}
+function resetAll(){document.querySelectorAll('#filters input[type=checkbox]').forEach(x=>x.checked=false);document.querySelectorAll('#filters input:not([type=checkbox]),#filters select').forEach(x=>x.value='');document.getElementById('sort').value='date';page=1;load()}
+let lastFocus=null;
+function openMetro(){lastFocus=document.activeElement;const m=document.getElementById('metroModal');m.classList.add('open');drawMetro();setTimeout(()=>m.querySelector('button')?.focus(),50)}
+function trapMetro(e){if(e.key==='Escape'){closeMetro();return}if(e.key!=='Tab')return;const m=document.getElementById('metroModal');const f=[...m.querySelectorAll('button,[tabindex="0"]')].filter(x=>!x.disabled);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+document.addEventListener('keydown',e=>{if(document.getElementById('metroModal').classList.contains('open'))trapMetro(e)})
+function closeMetro(){document.getElementById('metroModal').classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function drawMetro(){const lines=[{c:'#2f6fed',pts:[[40,40],[120,40],[200,40],[280,40],[360,40]],st:['Пятницкое шоссе','Митино','Волоколамская','Тушинская','Планерная']},
+  {c:'#e11d48',pts:[[40,120],[130,120],[220,120],[310,120],[400,120]],st:['Речной вокзал','Водный стадион','Войковская','Сокол','Аэропорт']},
+  {c:'#16a34a',pts:[[40,200],[130,200],[220,200],[310,200],[400,200]],st:['Динамо','Петровско-Разумовская','Тимирязевская','Сходненская','Кунцевская']},
+  {c:'#d97706',pts:[[480,40],[540,90],[540,170],[480,230],[400,280]],st:['Молодёжная','Крылатское','Строгино','Мякинино','Химки']}];
+  let h='';for(const l of lines){h+=`<polyline points="${l.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${l.c}" stroke-width="4"/>`;l.pts.forEach((p,i)=>{const n=l.st[i];h+=`<g class="station" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickMetro('${n}')}" onclick="pickMetro('${n}')"><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff" stroke="${l.c}" stroke-width="3"/><text x="${p[0]+14}" y="${p[1]+4}" font-size="12" fill="#111">${n}</text></g>`})}document.getElementById('metroSvg').innerHTML=h}
+function pickMetro(n){document.getElementById('metro').value=n;closeMetro();apply()}
+(async()=>{meta=await fetch('/api/objects/meta').json();boxes('f-type',TYPES,'type');boxes('f-regions',meta.regions,'regions');boxes('f-ao',AO,'ao');boxes('f-highway',meta.highways,'highway');boxes('f-class',CLASSES,'class');document.getElementById('metroList').innerHTML=meta.metro.map(m=>`<option value="${m}">`).join('');fillAmen();
+  document.getElementById('openMetro').onclick=openMetro;document.getElementById('sort').onchange=apply;
+  const u=new URLSearchParams(location.search);for(const[k,v]of u.entries()){if(['type','regions','ao','highway','class'].includes(k))v.split(',').forEach(x=>{const c=document.querySelector(`input[name="${k}"][value="${x}"]`);if(c)c.checked=true});else if(document.getElementById(k))document.getElementById(k).value=v}
+  page=Number(u.get('page'))||1;load()})();
+</script>
+</body>
+</html>
