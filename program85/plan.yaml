@@ -1,0 +1,4890 @@
+version: '1.0'
+created: '2026-12-12'
+source: План_задач_Kimi_Code_85_vip-makler.md
+stats:
+  total: 300
+  by_type:
+    manual: 10
+    mixed: 94
+    code: 196
+  by_priority:
+    P0: 178
+    P1: 103
+    P2: 19
+  unresolved_source_refs:
+  - P02-16
+  - P02-18
+  broken_cycle_edges:
+  - from: P11-09
+    to: P07-23
+  - from: P15-04
+    to: P09-14
+  - from: P15-12
+    to: P09-18
+tasks:
+- id: P00-01
+  name: Назначить владельцев и матрицу ответственности
+  type: manual
+  priority: P0
+  dependencies: []
+  description: 'Создай в проектном репозитории машиночитаемый реестр RACI для 20 направлений программы:
+    product, design, frontend, backend, QA, SEO, content, legal, security, DevOps, sales и data owner.
+    Предусмотри поля owner, approver, deputy, SLA и контакт, не заполняя персональные данные без предоставленного
+    списка'
+  agent_type: manual
+  status: manual_required
+- id: P00-02
+  name: Составить реестр доступов без хранения секретов
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-01
+  description: Создай шаблон реестра доступов к DNS, хостингу, репозиторию, БД, CRM, Метрике, Вебмастеру,
+    Search Console, Unisender, телефонии, картам, CDN и AI-провайдеру. Храни только идентификатор аккаунта,
+    владельца, уровень прав, MFA и дату проверки; секреты — исключительно в менеджере секретов
+  agent_type: mixed
+  status: pending
+- id: P00-03
+  name: Проверить резервное копирование до любых изменений
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-02
+  description: Добавь повторяемую процедуру полного снапшота БД, медиа, конфигурации и текущего кода.
+    Автоматизируй checksum, срок хранения и отчёт; не изменяй production-данные
+  agent_type: mixed
+  status: pending
+- id: P00-04
+  name: Выполнить тестовое восстановление
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-03
+  description: Подготовь изолированное окружение и скрипт восстановления снапшота с маскированием ПДн.
+    Зафиксируй фактическое время восстановления и проверки каталога, карточек, форм и медиа
+  agent_type: mixed
+  status: pending
+- id: P00-05
+  name: Заморозить неучтённые production-изменения
+  type: manual
+  priority: P0
+  dependencies:
+  - P00-01
+  description: Добавь шаблон change log и проверку, что production-версия соответствует зафиксированному
+    Git commit. Сформируй список ручных правок сервера, требующих переноса в код
+  agent_type: manual
+  status: manual_required
+- id: P00-06
+  name: Снять инвентарь текущей архитектуры
+  type: code
+  priority: P0
+  dependencies: []
+  description: Автоматически опиши runtime, фреймворк, пакетные менеджеры, процессы, очереди, cron, БД,
+    хранилища, внешние API, маршруты и точки сбора лидов. Построй граф зависимостей и отметь неизвестное
+  agent_type: code
+  status: pending
+- id: P00-07
+  name: Сохранить эталонные URL и HTML-снимки
+  type: code
+  priority: P0
+  dependencies:
+  - P00-06
+  description: Сформируй реестр всех URL из sitemap, меню, внутренних ссылок и доступных логов. Сохрани
+    status, canonical, title, H1, content hash и HTML-снимок для главной, каталога, карточек и служебных
+    страниц
+  agent_type: code
+  status: pending
+- id: P00-08
+  name: Зафиксировать базовые бизнес-метрики
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-02
+  description: Выгрузи за сопоставимые 28-дневные периоды визиты, источники, просмотры каталога и карточек,
+    формы, звонки, мессенджеры, AI-чат, CRM-лиды, квалификацию и сделки. Создай версионированный baseline
+    без смешения разных определений
+  agent_type: mixed
+  status: pending
+- id: P00-09
+  name: Провести инвентарь лидов и критических интеграций
+  type: code
+  priority: P0
+  dependencies:
+  - P00-06
+  description: Найди все формы, `tel:`, мессенджеры, callback, AI-чат и webhooks. Опиши payload, получателя,
+    retry, идемпотентность, логи и поведение при недоступности CRM
+  agent_type: code
+  status: pending
+- id: P00-10
+  name: Установить границы программы 85
+  type: manual
+  priority: P0
+  dependencies:
+  - P00-08
+  description: 'Сформируй scope manifest: обязательные функции P0/P1, исключённые нативное приложение,
+    географическое расширение и marketplace услуг. Добавь change-control для новых требований'
+  agent_type: manual
+  status: manual_required
+- id: P00-11
+  name: Создать реестр рисков и стоп-условий
+  type: code
+  priority: P0
+  dependencies:
+  - P00-03
+  - P00-08
+  description: Создай риск-реестр для потери SEO, заявок, данных, прав на фото, пустых полей, спама, CWV
+    и недоступности интеграций. Добавь вероятность, влияние, владельца, индикатор и rollback trigger
+  agent_type: code
+  status: pending
+- id: P00-12
+  name: Зафиксировать Definition of Ready и Done
+  type: code
+  priority: P0
+  dependencies:
+  - P00-01
+  description: 'Создай обязательные шаблоны PR: цель, scope, зависимости, миграции, тесты, accessibility,
+    security, analytics, screenshots, rollout и rollback. Добавь проверку заполнения в CI'
+  agent_type: code
+  status: pending
+- id: P01-01
+  name: Реализовать версионированный калькулятор рейтинга
+  type: code
+  priority: P0
+  dependencies:
+  - P00-12
+  description: Создай конфигурацию 20 критериев с весом 5 баллов каждый, рубриками 0/2/4/6/8/10, ссылками
+    на доказательства и датой оценки. Рассчитывай итог по формуле суммы/2 и не позволяй менять прошлые
+    версии незаметно
+  agent_type: code
+  status: pending
+- id: P01-02
+  name: Провести повторный независимый baseline
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-07
+  - P01-01
+  description: Собери доказательства текущего состояния по каждой рубрике и рассчитай baseline, отдельно
+    сохранив исторические 52 из резюме и 43 из пересчёта матрицы
+  agent_type: mixed
+  status: pending
+- id: P01-03
+  name: Настроить словарь метрик
+  type: code
+  priority: P0
+  dependencies:
+  - P00-08
+  description: Опиши единые определения визита, просмотра, поиска, лида, уникального лида, MQL, просмотра
+    объекта, подборки, звонка, сделки, CR, SLA и органического трафика. Добавь timezone Europe/Moscow
+    и правила дедупликации
+  agent_type: code
+  status: pending
+- id: P01-04
+  name: Построить карту событий воронки
+  type: code
+  priority: P0
+  dependencies:
+  - P01-03
+  description: Создай event taxonomy для `catalog_view`, `filter_apply`, `object_view`, `favorite_add`,
+    `compare_add`, `share`, `lead_start`, `lead_submit`, `lead_success`, `lead_error`, `phone_click`,
+    `messenger_click`, `ai_handoff` и CRM-статусов
+  agent_type: code
+  status: pending
+- id: P01-05
+  name: Развернуть server-side подтверждение лида
+  type: code
+  priority: P0
+  dependencies:
+  - P01-04
+  description: 'Измени обработку форм: аналитическое `lead_success` возникает только после успешного сохранения
+    и получения lead ID. Клик и начало формы не засчитываются как лид; ошибки интеграции видны отдельно'
+  agent_type: code
+  status: pending
+- id: P01-06
+  name: Настроить RUM Core Web Vitals
+  type: code
+  priority: P0
+  dependencies:
+  - P00-06
+  description: Подключи неблокирующий сбор LCP, INP, CLS и TTFB с разбиением по device, route и версии
+    релиза. Не собирай ПДн и параметры заявок
+  agent_type: code
+  status: pending
+- id: P01-07
+  name: Сформировать лабораторный baseline производительности
+  type: code
+  priority: P0
+  dependencies:
+  - P00-07
+  description: Запусти воспроизводимые Lighthouse/WebPageTest-замеры для главной, каталога, карточки,
+    карты, калькулятора и посадочной. Сохрани условия сети, устройство, число прогонов и медиану
+  agent_type: code
+  status: pending
+- id: P01-08
+  name: Сформировать SEO baseline
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-07
+  description: Экспортируй индексацию, показы, клики, CTR, позиции, ошибки сканирования и canonical по
+    кластерам. Сохрани период, поисковую систему и сегменты устройств
+  agent_type: mixed
+  status: pending
+- id: P01-09
+  name: Сформировать accessibility baseline
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-07
+  description: 'Проведи axe-скан и ручную проверку клавиатурой трёх сценариев: найти склад, отправить
+    заявку, позвонить. Зафиксируй NVDA/VoiceOver, 200% zoom, 320 px и фокус под sticky-панелями'
+  agent_type: mixed
+  status: pending
+- id: P01-10
+  name: Сформировать security baseline
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-02
+  description: Выполни разрешённый пассивный аудит заголовков, TLS, cookies, открытых маршрутов, зависимостей
+    и форм. Составь ASVS scope, не проводя деструктивные проверки на production
+  agent_type: mixed
+  status: pending
+- id: P01-11
+  name: Провести исследование пяти ключевых пользовательских задач
+  type: mixed
+  priority: P1
+  dependencies:
+  - P00-08
+  description: 'Подготовь тест-платформу и реестр задач: найти 800 м² на юге до бюджета, сравнить 3 объекта,
+    отправить подборку, запросить просмотр, сохранить поиск. Фиксируй успех, время, ошибки и комментарии
+    без записи ПДн'
+  agent_type: mixed
+  status: pending
+- id: P01-12
+  name: Собрать доказательную панель программы
+  type: code
+  priority: P1
+  dependencies:
+  - P01-01
+  - P01-02
+  - P01-03
+  - P01-04
+  - P01-05
+  - P01-06
+  - P01-07
+  - P01-08
+  - P01-09
+  - P01-10
+  - P01-11
+  description: Создай дашборд с baseline, текущим значением, целью, владельцем и ссылкой на доказательство
+    для рейтинга, CWV, CR, фото-покрытия, индексации, доступности, безопасности и SLA
+  agent_type: code
+  status: pending
+- id: P02-01
+  name: Выбрать эволюционную архитектуру вместо полного переписывания
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-06
+  description: 'Сравни текущий стек с SSR-вариантом по критериям SEO, CWV, стоимости миграции, компетенций
+    и риска простоя. Предложи strangler-план: quick wins на текущем стеке, новые модули за anti-corruption
+    layer'
+  agent_type: mixed
+  status: pending
+- id: P02-02
+  name: Разделить production, staging и test
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-02
+  description: Опиши и автоматизируй три изолированных окружения с разными БД, ключами, доменами, webhook
+    и отправкой писем. Staging закрой от индексации и внешних пользователей
+  agent_type: mixed
+  status: pending
+- id: P02-03
+  name: Настроить воспроизводимую сборку
+  type: code
+  priority: P0
+  dependencies:
+  - P00-06
+  description: Зафиксируй версии runtime и lockfiles, добавь чистую установку, сборку и запуск одной документированной
+    командой. Убери зависимость от локальных файлов разработчика
+  agent_type: code
+  status: pending
+- id: P02-04
+  name: Внедрить проверки качества кода
+  type: code
+  priority: P1
+  dependencies:
+  - P02-03
+  description: Настрой форматирование, lint, typecheck и базовые unit-тесты как отдельные быстрые CI jobs.
+    Существующие ошибки зафиксируй baseline, новые запрети
+  agent_type: code
+  status: pending
+- id: P02-05
+  name: Настроить миграции БД с откатом
+  type: code
+  priority: P0
+  dependencies:
+  - P02-03
+  description: Все изменения схемы оформи версионированными миграциями с expand/contract, backup checkpoint
+    и проверкой на копии production-объёма. Запрети destructive change в одном релизе с удалением старого
+    кода
+  agent_type: code
+  status: pending
+- id: P02-06
+  name: Добавить централизованную конфигурацию
+  type: code
+  priority: P0
+  dependencies:
+  - P02-02
+  description: Создай типизированную конфигурацию с валидацией env при запуске. Раздели публичные и серверные
+    значения, добавь безопасные defaults и понятные ошибки отсутствующих ключей
+  agent_type: code
+  status: pending
+- id: P02-07
+  name: Внедрить структурированные логи
+  type: code
+  priority: P0
+  dependencies:
+  - P02-02
+  description: Добавь JSON-логи с timestamp, level, service, release, request/correlation ID и кодом ошибки.
+    Маскируй телефоны, email, cookies, tokens и содержимое заявок
+  agent_type: code
+  status: pending
+- id: P02-08
+  name: Добавить healthcheck и readiness
+  type: code
+  priority: P0
+  dependencies:
+  - P02-07
+  description: Реализуй отдельные liveness и readiness без раскрытия внутренних данных. Readiness проверяет
+    БД и критические зависимости с коротким timeout, не вызывает платные внешние API при каждом запросе
+  agent_type: code
+  status: pending
+- id: P02-09
+  name: Настроить наблюдаемость и алерты
+  type: mixed
+  priority: P0
+  dependencies:
+  - P02-07
+  - P02-08
+  description: Добавь метрики uptime, 5xx, latency, lead failures, queue depth, import freshness, disk,
+    БД и внешних API. Настрой алерты с порогами, runbook и дедупликацией
+  agent_type: mixed
+  status: pending
+- id: P02-10
+  name: Настроить очередь для неблокирующих интеграций
+  type: code
+  priority: P1
+  dependencies:
+  - P02-07
+  description: Вынеси CRM, email и тяжёлые webhooks в очередь с exponential backoff, jitter, idempotency
+    key, max attempts и dead-letter queue. Заявку сначала надёжно сохраняй локально
+  agent_type: code
+  status: pending
+- id: P02-11
+  name: Настроить feature flags
+  type: code
+  priority: P1
+  dependencies:
+  - P02-06
+  description: Добавь серверные feature flags для новой карточки, фильтров, сравнения, ЛК, SEO-шаблонов
+    и AI. Значения не редактируются в client JS, изменения аудируются
+  agent_type: code
+  status: pending
+- id: P02-12
+  name: Настроить preview-окружения для PR
+  type: mixed
+  priority: P1
+  dependencies:
+  - P02-02
+  description: Создавай изолированный preview на PR с синтетическими данными и отключёнными внешними отправками.
+    Добавь автоматическое удаление после закрытия
+  agent_type: mixed
+  status: pending
+- id: P02-13
+  name: Подготовить безопасный деплой и rollback
+  type: mixed
+  priority: P0
+  dependencies:
+  - P02-05
+  - P02-08
+  - P02-11
+  description: Реализуй blue/green или canary с автоматическим smoke, постепенным переводом трафика и
+    откатом приложения. Данные не откатывай destructive-способом
+  agent_type: mixed
+  status: pending
+- id: P02-14
+  name: Написать эксплуатационные runbook
+  type: code
+  priority: P1
+  dependencies:
+  - P02-09
+  - P02-10
+  - P02-11
+  - P02-12
+  - P02-13
+  description: Создай runbook для недоступности, пустого каталога, падения импорта, CRM/email, спама,
+    роста 404, CWV и отката SEO-миграции. Укажи команды, владельца и критерий эскалации
+  agent_type: code
+  status: pending
+- id: P03-01
+  name: Спроектировать каноническую схему объекта
+  type: code
+  priority: P0
+  dependencies:
+  - P02-05
+  description: 'Создай нормализованную схему: внутренний immutable ID, внешние ID, тип, сделка, статус,
+    адрес, гео, площади, цены, условия, технические параметры, медиа, источник, права, проверка и timestamps.
+    Добавь словарь единиц и null semantics'
+  agent_type: code
+  status: pending
+- id: P03-02
+  name: Ввести жизненный цикл объявления
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Реализуй статусы draft → pending_review → published → reserved → archived и отдельные причины
+    архивации. Определи, какие переходы разрешены и кто их выполняет
+  agent_type: code
+  status: pending
+- id: P03-03
+  name: Добавить версионирование изменений объекта
+  type: code
+  priority: P1
+  dependencies:
+  - P03-01
+  description: Сохраняй историю изменений цены, площади, статуса, фото и параметров с actor, source, timestamp
+    и diff. Персональные комментарии не выводи публично
+  agent_type: code
+  status: pending
+- id: P03-04
+  name: Создать профиль полноты данных
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Рассчитывай completeness score по обязательным и желательным полям, фото, планировке, гео
+    и условиям. Выведи причины низкого балла в админке
+  agent_type: code
+  status: pending
+- id: P03-05
+  name: Построить безопасный импорт с staging-таблицей
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Импортируй внешние данные сначала в staging, нормализуй и валидируй, затем атомарно публикуй
+    пакет. Не изменяй production-каталог напрямую из парсера
+  agent_type: code
+  status: pending
+- id: P03-06
+  name: Реализовать идемпотентный upsert
+  type: code
+  priority: P0
+  dependencies:
+  - P03-05
+  description: Сопоставляй записи по внутреннему ID и версии источника; повторная доставка не должна создавать
+    дубли или перезаписывать более свежую ручную проверку
+  agent_type: code
+  status: pending
+- id: P03-07
+  name: Реализовать дедупликацию объектов
+  type: code
+  priority: P1
+  dependencies:
+  - P03-01
+  description: Добавь кандидатов в дубли по нормализованному адресу, координатам, площади, цене и perceptual
+    hash фото. Автоматически объединяй только при высокой уверенности, остальное отправляй на review
+  agent_type: code
+  status: pending
+- id: P03-08
+  name: Нормализовать адреса и географию
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-01
+  description: Создай нормализацию города, района, шоссе, километра от МКАД и координат. Сохраняй исходный
+    адрес и версию геокодера, низкую уверенность отправляй на проверку
+  agent_type: mixed
+  status: pending
+- id: P03-09
+  name: Нормализовать цены и коммерческие условия
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Храни ставку, валюту, период, базу расчёта, НДС, OPEX, коммунальные, депозит, минимальный
+    срок и итог как вычисляемое значение. Запрети неоднозначную цену “по запросу” в числовом поле
+  agent_type: code
+  status: pending
+- id: P03-10
+  name: Добавить дату проверки и протухание
+  type: code
+  priority: P0
+  dependencies:
+  - P03-02
+  description: Добавь `verified_at`, `verification_method`, `next_review_at` и responsible user. По истечении
+    срока снижай качество и ставь задачу проверки, не показывая ложный бейдж свежести
+  agent_type: code
+  status: pending
+- id: P03-11
+  name: Создать реестр прав на контент
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Добавь для текста, фото, планировки и видео поля source, owner, license/permission, evidence,
+    allowed_until и reviewer. Публикация без подтверждённого права запрещена для новых материалов
+  agent_type: mixed
+  status: pending
+- id: P03-12
+  name: Создать медиа-хранилище с внутренними ID
+  type: code
+  priority: P0
+  dependencies:
+  - P03-11
+  description: Перенеси разрешённые медиа в управляемое хранилище, сохрани оригинал, производные размеры,
+    MIME, размеры, checksum, alt и порядок. Не используй hotlink чужих изображений
+  agent_type: code
+  status: pending
+- id: P03-13
+  name: Реализовать безопасную загрузку медиа
+  type: code
+  priority: P0
+  dependencies:
+  - P03-12
+  description: Проверяй реальный MIME, сигнатуру, размер, пиксели и имя файла; перекодируй изображения,
+    удаляй EXIF геолокации при необходимости, храни вне executable path и блокируй SVG со скриптами
+  agent_type: code
+  status: pending
+- id: P03-14
+  name: Построить очередь первичного обогащения топ-100
+  type: mixed
+  priority: P0
+  dependencies:
+  - P00-08
+  - P03-04
+  description: Ранжируй объекты по трафику, лидам и свежести, сформируй топ-100 и очередь недостающих
+    фото/полей. Добавь статусы запроса собственнику, съёмки и проверки
+  agent_type: mixed
+  status: pending
+- id: P03-15
+  name: Расширить обогащение на весь активный каталог
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-14
+  description: 'Создай пакетные очереди для остальных опубликованных объектов с дедлайнами и правилом:
+    объекты ниже минимального качества не попадают в рекомендуемую выдачу'
+  agent_type: mixed
+  status: pending
+- id: P03-16
+  name: Реализовать контроль аномалий импорта
+  type: code
+  priority: P0
+  dependencies:
+  - P03-05
+  description: Блокируй пакет при резком падении числа объектов, росте архивации, изменении цен сверх
+    порога, исчезновении фото или гео. Пороги сделай конфигурируемыми по историческим данным
+  agent_type: code
+  status: pending
+- id: P03-17
+  name: Настроить расписание и мониторинг свежести
+  type: code
+  priority: P1
+  dependencies:
+  - P02-09
+  - P03-16
+  description: Добавь scheduler с lock, timeout, overlap prevention и метриками последнего успешного пакета
+    по каждому источнику
+  agent_type: code
+  status: pending
+- id: P03-18
+  name: Реализовать архивацию без массовых 404
+  type: code
+  priority: P1
+  dependencies:
+  - P03-02
+  - P11-08
+  description: Для снятого объекта показывай ограниченное время страницу статуса с похожими объектами,
+    затем применяй согласованное правило 301 к наиболее релевантной категории или 410 при отсутствии замены.
+    Не перенаправляй всё на главную
+  agent_type: code
+  status: pending
+- id: P03-19
+  name: Создать админскую очередь качества
+  type: code
+  priority: P1
+  dependencies:
+  - P03-04
+  - P03-11
+  description: Сделай защищённую очередь с фильтрами по пробелу, источнику, трафику и сроку; bulk actions
+    только с preview, правами и audit log
+  agent_type: code
+  status: pending
+- id: P03-20
+  name: Зафиксировать SLA качества каталога
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-14
+  - P03-15
+  - P03-16
+  - P03-17
+  - P03-18
+  - P03-19
+  description: 'Создай автоматический еженедельный отчёт: активные объекты, свежесть, фото ≥8, планировки,
+    обязательные поля, дубли, права и время проверки. Добавь подпись data owner'
+  agent_type: mixed
+  status: pending
+- id: P04-01
+  name: Сформировать визуальные принципы и дизайн-токены
+  type: mixed
+  priority: P1
+  dependencies:
+  - P01-11
+  description: Создай токены цвета, типографики, отступов, сетки, радиусов, теней, motion и z-index для
+    концепции “Операционная система склада”. Сохрани оранжевый CTA, строгую сетку и читаемые числовые
+    стили
+  agent_type: mixed
+  status: pending
+- id: P04-02
+  name: Обновить логотип и фирменные носители без потери узнаваемости
+  type: mixed
+  priority: P1
+  dependencies:
+  - P04-01
+  description: Подготовь оптимизированные SVG/PNG логотипа для header, footer, favicon, social preview
+    и PDF. Добавь safe area, минимальный размер и монохромные варианты
+  agent_type: mixed
+  status: pending
+- id: P04-03
+  name: Создать библиотеку базовых компонентов
+  type: code
+  priority: P1
+  dependencies:
+  - P04-01
+  description: Реализуй Button, Link, Input, Select, Checkbox, Radio, Chip, Badge, Tooltip, Modal, Tabs,
+    Accordion, Pagination, Skeleton, Empty, Error и Toast с единым API и состояниями
+  agent_type: code
+  status: pending
+- id: P04-04
+  name: Спроектировать карточку объекта для списка
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-01
+  - P04-03
+  description: Собери превью с фото, типом, площадью, ставкой и итогом, адресом, ключевыми параметрами,
+    датой проверки, избранным и сравнением. Один основной переход, без множества конкурирующих CTA
+  agent_type: mixed
+  status: pending
+- id: P04-05
+  name: Спроектировать первый экран главной
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-04
+  - P04-01
+  description: 'Собери прототип “один экран — одно действие”: реальный склад, быстрый подбор по типу/площади/направлению/бюджету,
+    один CTA и компактная полоса доверия. Значения доверия бери из подтверждённых данных'
+  agent_type: mixed
+  status: pending
+- id: P04-06
+  name: Спроектировать каталог desktop/mobile
+  type: mixed
+  priority: P1
+  dependencies:
+  - P04-04
+  description: 'Создай состояния каталога: загрузка, результаты, фильтры, пусто, ошибка, карта, сохранённый
+    поиск. На mobile фильтры — bottom sheet со счётчиком и безопасной зоной'
+  agent_type: mixed
+  status: pending
+- id: P04-07
+  name: Спроектировать полную карточку объекта
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-01
+  - P04-04
+  description: Создай desktop/mobile-макеты галереи, H1, цены, паспорта, локации, проверки, CTA, похожих
+    объектов и документов. Предусмотри незаполненные поля без пустых строк
+  agent_type: mixed
+  status: pending
+- id: P04-08
+  name: Спроектировать сравнение и подборку
+  type: mixed
+  priority: P1
+  dependencies:
+  - P04-07
+  description: Спроектируй таблицу 2–5 объектов, режим “только различия”, горизонтальный scroll с доступной
+    альтернативой, share-ссылку, PDF и удаление объектов
+  agent_type: mixed
+  status: pending
+- id: P04-09
+  name: Спроектировать формы и состояния ошибок
+  type: mixed
+  priority: P0
+  dependencies:
+  - P04-03
+  description: 'Унифицируй заявку, просмотр, подписку, callback и размещение объекта: минимум полей, явные
+    label, формат телефона, отдельные согласия, pending/success/error/retry'
+  agent_type: mixed
+  status: pending
+- id: P04-10
+  name: Создать motion- и responsive-стандарт
+  type: code
+  priority: P1
+  dependencies:
+  - P04-01
+  description: Определи длительности, easing и разрешённые transform/opacity-анимации; поддержь `prefers-reduced-motion`.
+    Зафиксируй breakpoints по контенту, а не по конкретным телефонам
+  agent_type: code
+  status: pending
+- id: P04-11
+  name: Провести UX-тест концептов до массовой разработки
+  type: mixed
+  priority: P0
+  dependencies:
+  - P04-05
+  - P04-06
+  - P04-07
+  - P04-08
+  - P04-09
+  description: Собери интерактивные тестовые маршруты и отчёт по пяти задачам. Сравни варианты по успешности,
+    времени и ошибкам, не по числу восторженных комментариев
+  agent_type: mixed
+  status: pending
+- id: P04-12
+  name: Заморозить дизайн-гайд и критерии визуальной приёмки
+  type: mixed
+  priority: P1
+  dependencies:
+  - P04-11
+  description: Сформируй версию дизайн-системы, карту компонентов к страницам, visual regression baseline
+    и Definition of Done для новых экранов
+  agent_type: mixed
+  status: pending
+- id: P05-01
+  name: Реализовать семантический layout
+  type: code
+  priority: P0
+  dependencies:
+  - P04-01
+  description: Создай общий layout с `header`, `nav`, `main`, `footer`, одним основным H1, `lang=ru`,
+    skip-link и корректным landmark structure. Не используй div для ссылок и кнопок
+  agent_type: code
+  status: pending
+- id: P05-02
+  name: Перестроить header и мегаменю
+  type: code
+  priority: P1
+  dependencies:
+  - P05-01
+  description: Реализуй короткое меню, мегаменю направлений, услуги по ролям, каталог, карту, инструменты,
+    аналитику и контакты. Максимум два логических уровня и понятный текущий раздел
+  agent_type: code
+  status: pending
+- id: P05-03
+  name: Реализовать мобильную навигацию
+  type: code
+  priority: P0
+  dependencies:
+  - P05-02
+  description: Добавь 4–5 основных мобильных пунктов и нижнюю панель действий там, где уместно. Не дублируй
+    перекрывающиеся sticky-элементы и учитывай safe-area-inset
+  agent_type: code
+  status: pending
+- id: P05-04
+  name: Внедрить хлебные крошки на всех страницах
+  type: code
+  priority: P0
+  dependencies:
+  - P05-01
+  description: Генерируй видимые крошки из единого route metadata и связанный BreadcrumbList JSON-LD.
+    Последний элемент не должен быть фиктивной ссылкой
+  agent_type: code
+  status: pending
+- id: P05-05
+  name: Перестроить footer
+  type: code
+  priority: P1
+  dependencies:
+  - P05-01
+  description: Добавь колонки направлений, типов, метража, услуг и аналитики; реквизиты, часы, кликабельный
+    телефон, документы и управление подпиской. Список ссылок бери из опубликованного реестра, не генерируй
+    битые URL
+  agent_type: code
+  status: pending
+- id: P05-06
+  name: Создать полезную 404
+  type: code
+  priority: P1
+  dependencies:
+  - P05-01
+  description: Сделай страницу 404 с поиском, популярными фильтрами, каталогом и контактом. HTTP status
+    должен оставаться 404, а не 200/301 на главную
+  agent_type: code
+  status: pending
+- id: P05-07
+  name: Создать системные empty/error/offline состояния
+  type: code
+  priority: P1
+  dependencies:
+  - P04-03
+  description: Унифицируй пустой поиск, отсутствие фото, устаревший объект, сбой карты, CRM timeout, offline
+    и повторную попытку. Тексты должны предлагать следующий шаг без обвинения пользователя
+  agent_type: code
+  status: pending
+- id: P05-08
+  name: Исправить счётчики доверия
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-04
+  description: Отдавай реальные значения сервером в первом HTML; анимация только улучшает отображение.
+    При отсутствии подтверждённой метрики скрывай её, а не показывай 0 или выдуманные 98%
+  agent_type: mixed
+  status: pending
+- id: P05-09
+  name: Создать SEO-метаданные как серверный модуль
+  type: code
+  priority: P0
+  dependencies:
+  - P05-01
+  description: Централизуй title, description, canonical, robots, Open Graph, Twitter Card, язык и social
+    image. Разреши ручной override с audit trail и fallback-шаблоны
+  agent_type: code
+  status: pending
+- id: P05-10
+  name: Настроить robots и sitemap по окружениям
+  type: code
+  priority: P0
+  dependencies:
+  - P02-02
+  description: Production robots должен разрешать публичный контент и закрывать только служебное; staging
+    — блокировать индексацию без утечки production sitemap. Sitemap формируй из published canonical URLs
+  agent_type: code
+  status: pending
+- id: P05-11
+  name: Добавить нормализацию URL
+  type: code
+  priority: P0
+  dependencies:
+  - P05-09
+  description: Зафиксируй HTTPS, host, trailing slash, регистр, порядок query и UTM. Реализуй один 301
+    на canonical только для технических вариантов, сохранив маркетинговые параметры при необходимости
+  agent_type: code
+  status: pending
+- id: P05-12
+  name: Обеспечить критический контент без JavaScript
+  type: code
+  priority: P0
+  dependencies:
+  - P02-01
+  description: H1, цена, адрес, паспорт, CTA-ссылки, контакты, основные карточки и метаданные должны присутствовать
+    в серверном HTML. JS добавляет фильтрацию, галерею и карту, но не является условием чтения
+  agent_type: code
+  status: pending
+- id: P06-01
+  name: Реализовать быстрый подбор на первом экране
+  type: code
+  priority: P0
+  dependencies:
+  - P04-05
+  - P07-01
+  description: Свяжи тип, площадь, направление и бюджет с реальными фильтрами каталога. Submit ведёт на
+    предзаполненный canonical/URL-сценарий, а не в фиктивную форму
+  agent_type: code
+  status: pending
+- id: P06-02
+  name: Сформировать блок подтверждённого доверия
+  type: mixed
+  priority: P1
+  dependencies:
+  - P05-08
+  - P12-07
+  description: Выведи год начала работы, число активных объектов, подтверждённые отзывы/клиентов и проверку
+    собственника. Каждый показатель свяжи с источником и датой
+  agent_type: mixed
+  status: pending
+- id: P06-03
+  name: Добавить рекомендуемые объекты по правилам
+  type: code
+  priority: P1
+  dependencies:
+  - P03-04
+  description: Выбирай рекомендации по качеству, свежести и релевантности, а не случайно. Показывай реальные
+    цены/фото и причину рекомендации, исключай архивные
+  agent_type: code
+  status: pending
+- id: P06-04
+  name: Реализовать путь арендатора
+  type: code
+  priority: P1
+  dependencies:
+  - P06-01
+  description: Собери CJM “задача → подбор → сравнение → проверка → просмотр → договор → переезд” с ссылками
+    на рабочие инструменты, кейсы и FAQ. Не создавай текстовый тупик
+  agent_type: code
+  status: pending
+- id: P06-05
+  name: Реализовать путь собственника
+  type: code
+  priority: P1
+  dependencies:
+  - P10-08
+  description: Создай сценарий “оценка объекта → паспорт/фото → размещение → отчёт → арендатор” с формой
+    и условиями. Не обещай сроки и охват без подтверждённых данных
+  agent_type: code
+  status: pending
+- id: P06-06
+  name: Реализовать путь инвестора
+  type: code
+  priority: P1
+  dependencies:
+  - P12-12
+  description: Свяжи объекты/доходность, аналитику, сравнение рисков, PDF-досье и консультацию. Ясно отдели
+    расчётную доходность от гарантированной
+  agent_type: code
+  status: pending
+- id: P06-07
+  name: Переработать блок услуг по выгодам
+  type: mixed
+  priority: P1
+  dependencies:
+  - P12-01
+  description: Выведи услуги через задачу клиента, измеримый результат, снятие риска и CTA. Данные о сроках/экономии
+    показывай только при наличии подтверждения
+  agent_type: mixed
+  status: pending
+- id: P06-08
+  name: Встроить калькуляторы без перегруза
+  type: code
+  priority: P1
+  dependencies:
+  - P12-10
+  description: Добавь компактные карточки аренды, доходности, переезда и паллето-мест с реальными сценариями.
+    Тяжёлый код загружай только при взаимодействии или на отдельной странице
+  agent_type: code
+  status: pending
+- id: P06-09
+  name: Добавить экспертный контент и аналитику
+  type: code
+  priority: P1
+  dependencies:
+  - P12-13
+  description: Выведи свежий отчёт по ставкам, методику, дату данных и 3 релевантных материала. Блок должен
+    вести к полной аналитике и подписке, а не быть декоративным
+  agent_type: code
+  status: pending
+- id: P06-10
+  name: Встроить реальные кейсы и отзывы
+  type: mixed
+  priority: P1
+  dependencies:
+  - P12-04
+  - P12-07
+  description: Выводи только опубликованные подтверждённые материалы с отраслью, задачей, результатом
+    и ссылкой на подробности. Не генерируй отзывы и рейтинг
+  agent_type: mixed
+  status: pending
+- id: P06-11
+  name: Настроить последовательность CTA на главной
+  type: code
+  priority: P1
+  dependencies:
+  - P06-01
+  - P06-02
+  - P06-03
+  - P06-04
+  - P06-05
+  - P06-06
+  - P06-07
+  - P06-08
+  - P06-09
+  - P06-10
+  description: 'Используй один визуально доминирующий CTA на смысловой блок: подобрать, сравнить, рассчитать,
+    получить отчёт или сдать объект — по контексту. Не дублируй модалки автоматически'
+  agent_type: code
+  status: pending
+- id: P06-12
+  name: Провести A/B-готовность главной
+  type: code
+  priority: P1
+  dependencies:
+  - P01-04
+  - P06-11
+  description: Создай серверное назначение варианта с устойчивым bucketing, исключением внутреннего трафика
+    и сохранением SEO-контента. Заранее зафиксируй основную метрику и guardrails
+  agent_type: code
+  status: pending
+- id: P07-01
+  name: Создать единый query model каталога
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Определи типизированную модель запроса для типов, географии, площади, цены, класса, отопления,
+    пола, мощности, ворот, парковки, сортировки и пагинации. Одинаково используй её в UI, API, URL, saved
+    search и аналитике
+  agent_type: code
+  status: pending
+- id: P07-02
+  name: Оптимизировать API выдачи
+  type: code
+  priority: P0
+  dependencies:
+  - P07-01
+  description: Реализуй серверную выборку только опубликованных объектов с whitelist полей сортировки,
+    параметризованными запросами и стабильным tie-breaker по ID. Верни facets, total и cursor/page metadata
+  agent_type: code
+  status: pending
+- id: P07-03
+  name: Реализовать фильтр типа объекта
+  type: code
+  priority: P0
+  dependencies:
+  - P07-01
+  description: Добавь мультивыбор склад/производство/офис/торговое/площадка через chips, значения из справочника
+    и счётчики доступных результатов
+  agent_type: code
+  status: pending
+- id: P07-04
+  name: Реализовать географический фильтр
+  type: code
+  priority: P0
+  dependencies:
+  - P03-08
+  description: Добавь двухуровневый выбор направление/район/город/шоссе с поиском по справочнику и понятным
+    отображением выбранного
+  agent_type: code
+  status: pending
+- id: P07-05
+  name: Реализовать диапазон площади
+  type: code
+  priority: P0
+  dependencies:
+  - P07-01
+  description: Добавь ручной ввод min/max, пресеты до 300, 300–500, 500–1000 и 1000+ м². Ползунок должен
+    иметь равноценную альтернативу без dragging
+  agent_type: code
+  status: pending
+- id: P07-06
+  name: Реализовать диапазон цены
+  type: code
+  priority: P0
+  dependencies:
+  - P03-09
+  description: Добавь фильтр ₽/м²/мес и переключатель полной суммы ₽/мес. Ясно показывай, учитываются
+    ли НДС/OPEX, и не смешивай несопоставимые значения
+  agent_type: code
+  status: pending
+- id: P07-07
+  name: Добавить технические фильтры
+  type: code
+  priority: P1
+  dependencies:
+  - P03-01
+  description: Добавь класс, отопление, тип/нагрузку пола, высоту, электрическую мощность, ворота/рампу,
+    кран-балку, парковку и офисную часть. Показывай фильтр только при достаточном покрытии данных
+  agent_type: code
+  status: pending
+- id: P07-08
+  name: Добавить сортировку
+  type: code
+  priority: P0
+  dependencies:
+  - P07-02
+  description: Реализуй релевантность, цену ↑↓, площадь ↑↓ и дату проверки/обновления. Сортировка сохраняется
+    в URL и имеет стабильный tie-breaker
+  agent_type: code
+  status: pending
+- id: P07-09
+  name: Добавить счётчик и динамическое обновление
+  type: code
+  priority: P0
+  dependencies:
+  - P07-02
+  description: Обновляй результаты без полной перезагрузки с debounce, отменой устаревших запросов, skeleton
+    и текстом “Найдено N объектов”. Объявляй итог через `aria-live` вежливо
+  agent_type: code
+  status: pending
+- id: P07-10
+  name: Реализовать активные фильтры и сброс
+  type: code
+  priority: P1
+  dependencies:
+  - P07-03
+  - P07-04
+  - P07-05
+  - P07-06
+  - P07-07
+  - P07-08
+  - P07-09
+  description: Показывай выбранные фильтры chips с индивидуальным удалением, “Сбросить всё” и возвратом
+    к исходному фокусу. Не скрывай активные условия после закрытия шторки
+  agent_type: code
+  status: pending
+- id: P07-11
+  name: Реализовать bottom sheet мобильных фильтров
+  type: code
+  priority: P0
+  dependencies:
+  - P04-06
+  description: Создай модальную шторку с focus trap, закрытием Escape, кнопкой “Показать N”, сбросом и
+    сохранением черновых значений до применения. Учитывай virtual keyboard и safe area
+  agent_type: code
+  status: pending
+- id: P07-12
+  name: Добавить полнотекстовый поиск
+  type: code
+  priority: P1
+  dependencies:
+  - P03-08
+  description: Реализуй поиск по адресу, шоссе, названию комплекса, району и внутреннему ID с нормализацией
+    русского текста, typo tolerance и ограничением частоты
+  agent_type: code
+  status: pending
+- id: P07-13
+  name: Добавить поисковые подсказки
+  type: code
+  priority: P1
+  dependencies:
+  - P07-12
+  description: Создай accessible combobox с группами “Объекты”, “Направления”, “Районы”, клавиатурной
+    навигацией и задержкой. Не отправляй запрос на каждый символ без debounce
+  agent_type: code
+  status: pending
+- id: P07-14
+  name: Реализовать пагинацию или “Показать ещё”
+  type: code
+  priority: P1
+  dependencies:
+  - P07-02
+  description: Выбери устойчивую пагинацию с прямыми URL и кнопкой загрузки дополнительных результатов
+    как progressive enhancement. Сохраняй позицию и фильтры при возврате из карточки
+  agent_type: code
+  status: pending
+- id: P07-15
+  name: Сохранять состояние при возврате
+  type: code
+  priority: P1
+  dependencies:
+  - P07-14
+  description: Сохраняй URL, scroll и последний открытый объект в history state без хранения ПДн. При
+    изменении каталога корректно обрабатывай исчезнувший объект
+  agent_type: code
+  status: pending
+- id: P07-16
+  name: Реализовать переключение список/сетка
+  type: code
+  priority: P2
+  dependencies:
+  - P04-04
+  description: Добавь компактный список и визуальную сетку с сохранением предпочтения локально. Не меняй
+    порядок и содержимое объектов между режимами
+  agent_type: code
+  status: pending
+- id: P07-17
+  name: Синхронизировать карту и список
+  type: code
+  priority: P1
+  dependencies:
+  - P03-08
+  - P07-01
+  description: Используй один query model для карты и списка; кластеры, выбор маркера и preview отражают
+    те же фильтры. Изменение viewport применяется только по явному действию “Искать в области”
+  agent_type: code
+  status: pending
+- id: P07-18
+  name: Оптимизировать загрузку карты
+  type: code
+  priority: P1
+  dependencies:
+  - P07-17
+  description: Загружай SDK лениво при приближении/действии, резервируй размер контейнера, не блокируй
+    первый экран и задай timeout/fallback
+  agent_type: code
+  status: pending
+- id: P07-19
+  name: Добавить доступную альтернативу карте
+  type: code
+  priority: P0
+  dependencies:
+  - P07-17
+  description: Предоставь синхронизированный список с адресом, расстоянием и ссылкой на маршрут; не требуй
+    перетаскивания или точного нажатия на маркер для получения информации
+  agent_type: code
+  status: pending
+- id: P07-20
+  name: Реализовать карту 2.0 со слоями
+  type: mixed
+  priority: P2
+  dependencies:
+  - P07-17
+  - P12-14
+  description: Добавь слои медианных ставок, инфраструктуры и транспортной доступности только при достаточном
+    числе наблюдений. Легенда должна содержать период, единицы, метод и ограничения
+  agent_type: mixed
+  status: pending
+- id: P07-21
+  name: Добавить сохранение поиска из каталога
+  type: code
+  priority: P1
+  dependencies:
+  - P09-11
+  description: Кнопка “Сохранить поиск” сериализует текущие фильтры, название и канал алертов. Гость получает
+    безопасный сценарий подтверждения email без обязательного полного ЛК
+  agent_type: code
+  status: pending
+- id: P07-22
+  name: Создать осмысленное пустое состояние
+  type: code
+  priority: P1
+  dependencies:
+  - P07-09
+  description: При нуле результатов предложи убрать конфликтующие фильтры, расширить площадь/географию
+    и сохранить запрос. Покажи ближайшие альтернативы только с явной пометкой
+  agent_type: code
+  status: pending
+- id: P07-23
+  name: Настроить индексацию фасетов по whitelist
+  type: code
+  priority: P0
+  dependencies:
+  - P11-09
+  description: Только одобренные комбинации фильтров преобразуй в статические SEO-страницы. Остальные
+    query сохраняй для UX, но управляй canonical/noindex согласно единой матрице
+  agent_type: code
+  status: pending
+- id: P07-24
+  name: Нагрузочно приёмочно проверить каталог
+  type: code
+  priority: P0
+  dependencies:
+  - P07-01
+  - P07-02
+  - P07-03
+  - P07-04
+  - P07-05
+  - P07-06
+  - P07-07
+  - P07-08
+  - P07-09
+  - P07-10
+  - P07-11
+  - P07-12
+  - P07-13
+  - P07-14
+  - P07-15
+  - P07-16
+  - P07-17
+  - P07-18
+  - P07-19
+  - P07-20
+  - P07-21
+  - P07-22
+  - P07-23
+  description: Создай E2E-матрицу комбинаций фильтров, поиск, пагинацию, карту, Back, offline и мобильные
+    шторки. Нагрузи API реалистичными распределениями запросов и зафиксируй p95
+  agent_type: code
+  status: pending
+- id: P08-01
+  name: Собрать серверную карточку v1
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  - P05-12
+  description: 'Реализуй страницу объекта из канонической записи: H1, адрес, класс, ставка/итог, паспорт,
+    медиа, локация, проверка, CTA и похожие. Не дублируй данные вручную в шаблоне'
+  agent_type: code
+  status: pending
+- id: P08-02
+  name: Реализовать доступную галерею
+  type: code
+  priority: P0
+  dependencies:
+  - P03-12
+  description: Создай галерею 8–15 фото с thumbnails, свайпом, кнопками prev/next, счётчиком, zoom и полноэкранным
+    диалогом. Поддержи клавиатуру и сохранение размеров
+  agent_type: code
+  status: pending
+- id: P08-03
+  name: Добавить планировки и документы
+  type: code
+  priority: P1
+  dependencies:
+  - P03-11
+  description: Отображай планировку как оптимизированное изображение с возможностью скачать PDF, размер
+    файла и доступное описание. Разграничивай публичные и выдаваемые после заявки документы
+  agent_type: code
+  status: pending
+- id: P08-04
+  name: Добавить видеообзор
+  type: mixed
+  priority: P2
+  dependencies:
+  - P03-11
+  description: Добавь facade/ленивый player с превью, субтитрами, transcript и кнопкой включения звука.
+    Не используй autoplay со звуком и не загружай тяжёлый iframe заранее
+  agent_type: mixed
+  status: pending
+- id: P08-05
+  name: Реализовать блок полной стоимости
+  type: code
+  priority: P0
+  dependencies:
+  - P03-09
+  description: Покажи ставку, итог, НДС, OPEX, коммунальные, депозит и другие условия с расшифровкой расчёта.
+    Не называй итог полным, если известны неучтённые расходы
+  agent_type: code
+  status: pending
+- id: P08-06
+  name: Реализовать технический паспорт
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Выведи площадь/минимальный блок, высоту, класс, пол/нагрузку, ворота/рампу, мощность, отопление,
+    воду, парковку, офисную долю и крановое оборудование с единицами
+  agent_type: code
+  status: pending
+- id: P08-07
+  name: Добавить блок локации
+  type: code
+  priority: P1
+  dependencies:
+  - P07-17
+  description: Покажи адрес, шоссе, км от МКАД, транспорт текстом, карту и внешнюю ссылку маршрута с безопасными
+    `rel`. Не полагайся только на визуальную карту
+  agent_type: code
+  status: pending
+- id: P08-08
+  name: Добавить проверку объекта
+  type: code
+  priority: P0
+  dependencies:
+  - P03-10
+  - P03-11
+  description: Покажи бейдж только при реально выполненных проверках, дату и раскрываемый чек-лист. Просроченный
+    статус меняй на “требует обновления”, не удаляя историю
+  agent_type: code
+  status: pending
+- id: P08-09
+  name: Добавить контактного эксперта
+  type: mixed
+  priority: P1
+  dependencies:
+  - P10-01
+  description: Выводи ответственного менеджера из CRM/справочника с фото только при согласии, телефоном
+    и рабочим временем. При отсутствии назначения используй общую очередь без выдуманного сотрудника
+  agent_type: mixed
+  status: pending
+- id: P08-10
+  name: Реализовать заявку на просмотр в контексте объекта
+  type: code
+  priority: P0
+  dependencies:
+  - P10-03
+  description: Открывай форму с автозаполненным объектом, минимальными контактными полями, предпочтительным
+    временем и отдельными согласиями. После успеха дай подтверждение и следующий шаг
+  agent_type: code
+  status: pending
+- id: P08-11
+  name: Добавить избранное и сравнение в карточку
+  type: code
+  priority: P0
+  dependencies:
+  - P09-01
+  - P09-06
+  description: Добавь toggle-кнопки с текстовым состоянием и мгновенной обратной связью, синхронизированные
+    с каталогом и ЛК. Не используй только иконку-сердечко без имени
+  agent_type: code
+  status: pending
+- id: P08-12
+  name: Добавить мобильную sticky-панель действий
+  type: code
+  priority: P0
+  dependencies:
+  - P05-03
+  description: На мобильной карточке закрепи “Позвонить”, “Написать”, “Заявка”; избранное/сравнение размести
+    без перегруза. Добавь нижний отступ контенту и safe area
+  agent_type: code
+  status: pending
+- id: P08-13
+  name: Реализовать похожие объекты
+  type: code
+  priority: P1
+  dependencies:
+  - P03-04
+  description: Подбирай 4–6 активных объектов по направлению, типу, площади и цене с объяснимым scoring.
+    Исключай текущий, архивные и низкокачественные
+  agent_type: code
+  status: pending
+- id: P08-14
+  name: Добавить историю изменения цены
+  type: code
+  priority: P2
+  dependencies:
+  - P03-03
+  description: Показывай компактный график только при достаточной истории, с датами, единицами и текстовой
+    таблицей. Не сглаживай данные так, чтобы скрыть повышение
+  agent_type: code
+  status: pending
+- id: P08-15
+  name: Реализовать share-ссылку карточки
+  type: code
+  priority: P1
+  dependencies:
+  - P05-09
+  description: Добавь native share с fallback copy, корректный canonical и OG preview. Не передавай в
+    URL контактные данные или внутренние комментарии
+  agent_type: code
+  status: pending
+- id: P08-16
+  name: Реализовать PDF-предложение
+  type: code
+  priority: P1
+  dependencies:
+  - P08-01
+  description: 'Генерируй брендированный PDF из того же DTO: фото, параметры, стоимость, карта/адрес,
+    дата, условия, контакт и ссылка/QR на актуальную карточку. Укажи, что цена действительна на дату'
+  agent_type: code
+  status: pending
+- id: P08-17
+  name: Реализовать подборку в PDF для совместного решения
+  type: code
+  priority: P1
+  dependencies:
+  - P08-16
+  - P09-04
+  description: Объедини выбранные объекты в сравнительное досье с титульной страницей, таблицей различий
+    и отдельными паспортами. Не включай скрытые поля и устаревшие объекты без пометки
+  agent_type: code
+  status: pending
+- id: P08-18
+  name: Провести полный аудит карточки перед rollout
+  type: mixed
+  priority: P0
+  dependencies:
+  - P08-01
+  - P08-02
+  - P08-03
+  - P08-04
+  - P08-05
+  - P08-06
+  - P08-07
+  - P08-08
+  - P08-09
+  - P08-10
+  - P08-11
+  - P08-12
+  - P08-13
+  - P08-14
+  - P08-15
+  - P08-16
+  - P08-17
+  description: 'Создай приёмочный прогон 20 типовых и краевых объектов: цена, данные, фото, права, SEO,
+    schema, CTA, mobile, keyboard, CWV, PDF и CRM. Прикрепи доказательства'
+  agent_type: mixed
+  status: pending
+- id: P09-01
+  name: Создать домен избранного
+  type: code
+  priority: P0
+  dependencies:
+  - P02-14
+  - P03-02
+  description: Создай модель Favorite с user/guest owner, object ID, timestamps и уникальным constraint.
+    Запрещай доступ к чужим записям на сервере
+  agent_type: code
+  status: pending
+- id: P09-02
+  name: Реализовать гостевое избранное
+  type: code
+  priority: P1
+  dependencies:
+  - P09-01
+  description: Сохраняй гостевой набор локально или по случайному защищённому идентификатору без ПДн;
+    ограничь размер и срок. Не используй последовательные публичные ID
+  agent_type: code
+  status: pending
+- id: P09-03
+  name: Реализовать merge после входа
+  type: code
+  priority: P1
+  dependencies:
+  - P09-02
+  - P09-14
+  description: При входе объединяй гостевое и серверное избранное транзакционно, разрешай конфликты по
+    object ID, не перезаписывай серверный набор пустым local storage
+  agent_type: code
+  status: pending
+- id: P09-04
+  name: Создать страницу избранного
+  type: code
+  priority: P1
+  dependencies:
+  - P09-01
+  description: Покажи сохранённые объекты, изменение цены, архивный статус, массовое сравнение/PDF/удаление
+    и empty state с возвратом в каталог
+  agent_type: code
+  status: pending
+- id: P09-05
+  name: Добавить заметки к объектам
+  type: code
+  priority: P2
+  dependencies:
+  - P09-01
+  description: Добавь приватную заметку владельца записи с лимитом длины, безопасным plain-text выводом,
+    историей обновления и удалением при удалении аккаунта
+  agent_type: code
+  status: pending
+- id: P09-06
+  name: Создать домен сравнения
+  type: code
+  priority: P0
+  dependencies:
+  - P03-01
+  description: Реализуй сравнение 2–5 объектов с guest/user owner, ограничением числа, уникальностью и
+    stable ordering
+  agent_type: code
+  status: pending
+- id: P09-07
+  name: Создать таблицу сравнения
+  type: code
+  priority: P1
+  dependencies:
+  - P09-06
+  description: Построй доступную таблицу с фиксированными названиями строк, общими единицами и столбцами
+    объектов. Сгруппируй коммерческие, технические и локационные параметры
+  agent_type: code
+  status: pending
+- id: P09-08
+  name: Добавить “только различия”
+  type: code
+  priority: P1
+  dependencies:
+  - P09-07
+  description: Фильтруй строки с одинаковыми значениями, корректно сравнивая null, false и 0. Предоставь
+    переключатель обратно и число скрытых строк
+  agent_type: code
+  status: pending
+- id: P09-09
+  name: Добавить выделение лучших значений
+  type: code
+  priority: P2
+  dependencies:
+  - P09-07
+  description: Выделяй лучшее значение только по объективно сравнимым метрикам с пояснением направления.
+    Не отмечай “лучший” класс/адрес без пользовательского критерия
+  agent_type: code
+  status: pending
+- id: P09-10
+  name: Реализовать share сравнения
+  type: code
+  priority: P1
+  dependencies:
+  - P09-06
+  description: Создавай share snapshot из object IDs без заметок/ПДн, с неугадываемым token, сроком жизни,
+    отзывом и обновлением статусов/цен при открытии
+  agent_type: code
+  status: pending
+- id: P09-11
+  name: Создать домен сохранённых поисков
+  type: code
+  priority: P0
+  dependencies:
+  - P07-01
+  description: Храни название, нормализованный query, канал/частоту алертов, active status и last notification
+    cursor. Ограничивай число на пользователя
+  agent_type: code
+  status: pending
+- id: P09-12
+  name: Реализовать алерты о новых объектах
+  type: code
+  priority: P1
+  dependencies:
+  - P09-11
+  description: Планируй алерты через очередь, сохраняй last seen object/version, группируй по частоте,
+    исключай повторную отправку и используй verified email/канал
+  agent_type: code
+  status: pending
+  unresolved_dependencies:
+  - P02-18
+- id: P09-13
+  name: Добавить управление подписками и отписку
+  type: code
+  priority: P0
+  dependencies:
+  - P09-11
+  description: Добавь страницу включения/выключения, частоты и отдельной отписки по подписанному token
+    без обязательного входа. После отзыва прекращай новые отправки
+  agent_type: code
+  status: pending
+- id: P09-14
+  name: Реализовать регистрацию и вход
+  type: code
+  priority: P0
+  dependencies:
+  - P15-01
+  - P15-04
+  description: Добавь регистрацию, подтверждение email, вход, выход и восстановление через провайдера/проверенный
+    модуль. Не раскрывай существование аккаунта в публичных ошибках
+  agent_type: code
+  status: pending
+- id: P09-15
+  name: Создать профиль арендатора
+  type: code
+  priority: P1
+  dependencies:
+  - P09-14
+  description: Позволяй менять имя, компанию, контакты и предпочтения с минимальным набором ПДн, валидацией,
+    масками и явным сохранением
+  agent_type: code
+  status: pending
+- id: P09-16
+  name: Создать историю заявок
+  type: code
+  priority: P1
+  dependencies:
+  - P10-04
+  description: Покажи пользователю его заявки, объект, дату, публичный статус и канал связи. Не выводи
+    внутренние комментарии CRM или персональные данные менеджера
+  agent_type: code
+  status: pending
+- id: P09-17
+  name: Добавить уведомления в ЛК
+  type: code
+  priority: P2
+  dependencies:
+  - P09-12
+  - P09-16
+  description: Создай центр уведомлений о цене, статусе заявки и новых объектах с read/unread, archive
+    и ссылками. Пиши безопасный plain text
+  agent_type: code
+  status: pending
+- id: P09-18
+  name: Реализовать экспорт и удаление аккаунта
+  type: mixed
+  priority: P0
+  dependencies:
+  - P15-12
+  description: Добавь экспорт своих данных в машиночитаемом формате и запрос удаления с повторной аутентификацией,
+    grace period и исключениями только по юридически утверждённым срокам
+  agent_type: mixed
+  status: pending
+- id: P09-19
+  name: Реализовать адаптивный ЛК
+  type: code
+  priority: P1
+  dependencies:
+  - P09-04
+  - P09-05
+  - P09-06
+  - P09-07
+  - P09-08
+  - P09-09
+  - P09-10
+  - P09-11
+  - P09-12
+  - P09-13
+  - P09-14
+  - P09-15
+  - P09-16
+  - P09-17
+  - P09-18
+  description: Собери ЛК с простой навигацией, карточками, таблицами и mobile tabs. Добавь skeleton, empty/error
+    states, фокус после route change и breadcrumb
+  agent_type: code
+  status: pending
+- id: P09-20
+  name: Проверить приватность и согласованность ЛК
+  type: code
+  priority: P0
+  dependencies:
+  - P09-01
+  - P09-02
+  - P09-03
+  - P09-04
+  - P09-05
+  - P09-06
+  - P09-07
+  - P09-08
+  - P09-09
+  - P09-10
+  - P09-11
+  - P09-12
+  - P09-13
+  - P09-14
+  - P09-15
+  - P09-16
+  - P09-17
+  - P09-18
+  - P09-19
+  description: Проведи тестовую матрицу guest → register → merge → second device → logout → export → delete.
+    Проверь избранное, сравнение, поиски, заявки, заметки и кеши
+  agent_type: code
+  status: pending
+- id: P10-01
+  name: Создать единую модель CTA
+  type: code
+  priority: P0
+  dependencies:
+  - P02-07
+  description: Определи типы call/message/viewing/valuation/callback и общий DTO события с object ID,
+    placement, page URL и session attribution. Не включай ПДн в analytics event
+  agent_type: code
+  status: pending
+- id: P10-02
+  name: Создать универсальную форму заявки
+  type: code
+  priority: P0
+  dependencies:
+  - P04-08
+  description: Собери доступную форму с серверной валидацией, понятными ошибками, сохранением введённых
+    значений, защитой от double submit и минимальным числом полей
+  agent_type: code
+  status: pending
+- id: P10-03
+  name: Добавить раздельные согласия
+  type: mixed
+  priority: P0
+  dependencies:
+  - P15-10
+  description: Раздели обязательное согласие на обработку заявки и необязательное маркетинговое. Сохрани
+    текст/версию, время, цель и технический контекст по утверждённой юристом схеме
+  agent_type: mixed
+  status: pending
+- id: P10-04
+  name: Реализовать идемпотентный intake заявок
+  type: code
+  priority: P0
+  dependencies:
+  - P10-02
+  description: Принимай заявку с Idempotency-Key, сохраняй локально до CRM, ставь в очередь и подтверждай
+    пользователю принятие. Не считай HTTP 200 от формы успешной CRM-доставкой
+  agent_type: code
+  status: pending
+  unresolved_dependencies:
+  - P02-18
+- id: P10-05
+  name: Интегрировать CRM
+  type: mixed
+  priority: P0
+  dependencies:
+  - P02-03
+  - P10-04
+  description: Реализуй серверный адаптер CRM с OAuth/ключами из секретов, mapping объекта/источника/UTM,
+    ответственным и согласованными статусами. Токены не передавай в браузер
+  agent_type: mixed
+  status: pending
+- id: P10-06
+  name: Добавить server-side lead_success
+  type: code
+  priority: P0
+  dependencies:
+  - P10-04
+  description: Отправляй `lead_success` только после durable accept/подтверждённой обработки с уникальным
+    event ID. Отдельно отслеживай form_start/form_error/CRM_delivered
+  agent_type: code
+  status: pending
+- id: P10-07
+  name: Реализовать кликабельный телефон и подмену номеров
+  type: mixed
+  priority: P1
+  dependencies:
+  - P10-05
+  description: Сохрани единый основной номер для NAP, добавь отслеживание tel click; динамический номер
+    используй только через утверждённый call tracking без подмены в структурированных данных
+  agent_type: mixed
+  status: pending
+- id: P10-08
+  name: Добавить мессенджеры с deep link
+  type: code
+  priority: P1
+  dependencies:
+  - P10-01
+  description: Добавь ссылки WhatsApp/Telegram с предзаполненным безопасным текстом и object ID. Не передавай
+    контакт пользователя без его действия
+  agent_type: code
+  status: pending
+- id: P10-09
+  name: Создать форму оценки объекта собственника
+  type: code
+  priority: P1
+  dependencies:
+  - P10-04
+  description: Добавь отдельный сценарий с типом, адресом, площадью, контактом и необязательными документами.
+    Не обещай автоматическую точную оценку без расчёта
+  agent_type: code
+  status: pending
+- id: P10-10
+  name: Добавить многошаговый подбор
+  type: code
+  priority: P1
+  dependencies:
+  - P10-04
+  description: 'Создай 3–4 коротких шага: параметры, география, бюджет, контакт. Поддержи Back без потери
+    данных, progress text и пропуск необязательных вопросов'
+  agent_type: code
+  status: pending
+- id: P10-11
+  name: Реализовать антиспам без вреда доступности
+  type: code
+  priority: P0
+  dependencies:
+  - P10-02
+  description: Добавь серверный rate limit, honeypot, минимальное время заполнения и при необходимости
+    privacy-friendly challenge. Не блокируй скринридеры и не полагайся только на IP
+  agent_type: code
+  status: pending
+- id: P10-12
+  name: Настроить уведомления дежурной команде
+  type: mixed
+  priority: P0
+  dependencies:
+  - P10-04
+  description: Отправляй новый лид в CRM и резервный канал без полных лишних ПДн; настрой алерт по возрасту
+    необработанной заявки и эскалацию
+  agent_type: mixed
+  status: pending
+- id: P10-13
+  name: Добавить thank-you сценарии
+  type: code
+  priority: P1
+  dependencies:
+  - P10-04
+  description: После подтверждения покажи, что произойдёт дальше, контакт, ссылку на объект и дополнительные
+    действия. Не используй thank-you page как единственный источник конверсии
+  agent_type: code
+  status: pending
+- id: P10-14
+  name: Создать reconciliation заявок
+  type: code
+  priority: P0
+  dependencies:
+  - P10-05
+  description: Ежедневно сопоставляй локальные заявки, CRM и ошибки отправки. Формируй список пропавших/зависших
+    с безопасным retry и ручным разрешением
+  agent_type: code
+  status: pending
+- id: P10-15
+  name: Ограничить AI-помощника инструментами
+  type: code
+  priority: P1
+  dependencies:
+  - P15-01
+  description: AI может искать только опубликованные объекты через read-only tool, вызывать создание заявки
+    после явного подтверждения и никогда не читать чужие заявки/секреты. Запрети прямой SQL
+  agent_type: code
+  status: pending
+- id: P10-16
+  name: Реализовать честный интерфейс AI-помощника
+  type: code
+  priority: P1
+  dependencies:
+  - P10-15
+  description: Покажи, что это AI, ограничения, ссылки на найденные объекты и handoff человеку. Требуй
+    подтверждение перед отправкой контакта/заявки и не выдумывай доступность
+  agent_type: code
+  status: pending
+- id: P10-17
+  name: Настроить оценку качества AI
+  type: mixed
+  priority: P1
+  dependencies:
+  - P10-16
+  description: 'Создай анонимизированный набор запросов: подбор, нулевой результат, цена, неактуальный
+    объект, попытка получить ПДн, заявка и handoff. Оцени groundedness и безопасность'
+  agent_type: mixed
+  status: pending
+- id: P10-18
+  name: Провести сквозной аудит конверсионного пути
+  type: mixed
+  priority: P0
+  dependencies:
+  - P10-01
+  - P10-02
+  - P10-03
+  - P10-04
+  - P10-05
+  - P10-06
+  - P10-07
+  - P10-08
+  - P10-09
+  - P10-10
+  - P10-11
+  - P10-12
+  - P10-13
+  - P10-14
+  - P10-15
+  - P10-16
+  - P10-17
+  description: 'Прогони каждый CTA на главной, каталоге, карточке, ЛК и мобильном: событие, локальная
+    заявка, CRM, уведомление, ответ пользователю, отчётность. Исправь разрывы до canary'
+  agent_type: mixed
+  status: pending
+- id: P11-01
+  name: Провести keyword/cluster аудит
+  type: mixed
+  priority: P0
+  dependencies:
+  - P01-10
+  description: 'Собери реальные поисковые запросы из доступных систем в CSV: кластер, интент, география,
+    тип объекта, текущий URL, целевой URL и приоритет. Не выдумывай частотность при отсутствии данных'
+  agent_type: mixed
+  status: pending
+- id: P11-02
+  name: Сформировать финальную карту URL
+  type: mixed
+  priority: P0
+  dependencies:
+  - P05-11
+  - P11-01
+  description: 'Создай машиночитаемую URL-карту объектов, направлений, фильтров, услуг, кейсов и блога:
+    old URL, new URL, status, canonical, redirect target'
+  agent_type: mixed
+  status: pending
+- id: P11-03
+  name: Реализовать редиректы объектов
+  type: code
+  priority: P0
+  dependencies:
+  - P11-02
+  description: Настрой одиночные 301 на наиболее релевантный новый объект; для реально удалённого без
+    аналога используй 404/410 с альтернативами, а не редирект на главную
+  agent_type: code
+  status: pending
+- id: P11-04
+  name: Настроить canonical и пагинацию
+  type: code
+  priority: P0
+  dependencies:
+  - P07-14
+  - P07-23
+  description: Канонические страницы имеют self-canonical; сортировки/UTM не создают новые canonical;
+    пагинация доступна по ссылкам и не склеивается ошибочно в первую страницу
+  agent_type: code
+  status: pending
+- id: P11-05
+  name: Добавить Organization и WebSite JSON-LD
+  type: code
+  priority: P0
+  dependencies:
+  - P05-09
+  description: Добавь JSON-LD организации и сайта с подтверждёнными name, URL, logo, контактом и sameAs.
+    Не указывай рейтинг, адреса филиалов или соцсети без подтверждения
+  agent_type: code
+  status: pending
+- id: P11-06
+  name: Добавить BreadcrumbList
+  type: code
+  priority: P0
+  dependencies:
+  - P05-04
+  description: Генерируй BreadcrumbList из той же иерархии, что и видимые хлебные крошки, с корректными
+    position/item и canonical URLs
+  agent_type: code
+  status: pending
+- id: P11-07
+  name: Добавить разметку объекта
+  type: code
+  priority: P0
+  dependencies:
+  - P08-01
+  description: Используй подходящие Schema.org типы и offers/address/geo только при наличии подтверждённых
+    данных. Не размечай вымышленные rating/reviews или несовпадающую цену
+  agent_type: code
+  status: pending
+- id: P11-08
+  name: Добавить Article/VideoObject/BlogPosting
+  type: code
+  priority: P1
+  dependencies:
+  - P08-04
+  - P12-10
+  description: Размечай статьи и реальные видео с headline, dates, author, image и необходимыми видеополям.
+    Даты обновления меняй только при содержательной правке
+  agent_type: code
+  status: pending
+- id: P11-09
+  name: Создать матрицу index/follow/noindex
+  type: mixed
+  priority: P0
+  dependencies: []
+  description: Определи правила для пустых, внутренних поисков, фильтров, сортировок, сравнений, ЛК, preview
+    и служебных URL. Храни матрицу в репозитории и реализуй централизованно
+  agent_type: mixed
+  status: pending
+  cycle_broken_edges:
+  - P07-23
+- id: P11-10
+  name: Создать базовый компонент SEO-контента
+  type: code
+  priority: P0
+  dependencies:
+  - P04-02
+  description: 'Создай переиспользуемый шаблон: H1, короткий полезный intro, фильтрованная выдача, FAQ
+    по интенту, ссылки и CTA. Запрети одинаковый boilerplate как “уникальный” текст'
+  agent_type: code
+  status: pending
+- id: P11-11
+  name: Запустить страницы по направлениям
+  type: mixed
+  priority: P0
+  dependencies:
+  - P11-10
+  description: Опубликуй страницы Север/Юг/Запад/Восток и приоритетные шоссе с реальной логистикой, выбором
+    объектов, диапазонами по текущей выдаче и внутренними связями
+  agent_type: mixed
+  status: pending
+- id: P11-12
+  name: Запустить страницы по районам
+  type: mixed
+  priority: P0
+  dependencies:
+  - P11-10
+  description: 'Создай районные страницы по URL-карте: особенности локации, транспорт, доступные типы,
+    актуальные объекты и связанные направления'
+  agent_type: mixed
+  status: pending
+- id: P11-13
+  name: Запустить страницы по диапазонам площади
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-10
+  description: Создай приоритетные страницы до 300, 300–500, 500–1000 и 1000+ м², если это подтверждено
+    спросом. Объясни варианты делимости/блоков, не обещай несуществующее
+  agent_type: mixed
+  status: pending
+- id: P11-14
+  name: Запустить страницы по техническим сценариям
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-10
+  description: Создай страницы отапливаемый/холодный, с кран-балкой, рампой, высокими потолками и другими
+    подтверждёнными сценариями с практическими критериями выбора
+  agent_type: mixed
+  status: pending
+- id: P11-15
+  name: Создать страницу “Склад в Подмосковье”
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-10
+  description: Сделай содержательный обзор выбора по направлениям, бюджету, логистике и техническим требованиям;
+    добавь текущие объекты и связи с дочерними страницами
+  agent_type: mixed
+  status: pending
+- id: P11-16
+  name: Создать страницу “Производственные помещения”
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-10
+  description: Опиши электрическую мощность, полы, высоту, ворота, разрешённое использование и инфраструктуру;
+    свяжи с фильтром производственных объектов
+  agent_type: mixed
+  status: pending
+- id: P11-17
+  name: Создать хаб для собственников
+  type: mixed
+  priority: P1
+  dependencies:
+  - P10-09
+  description: Собери услуги оценки, экспертизы, подготовки объекта и привлечения арендаторов с реальными
+    этапами, сроками только подтверждёнными и CTA оценки
+  agent_type: mixed
+  status: pending
+- id: P11-18
+  name: Создать хаб для инвесторов
+  type: mixed
+  priority: P2
+  dependencies:
+  - P12-14
+  description: Подготовь обзор сценариев, рисков, ставок и расчёта доходности с методологией и датами.
+    Не давай персональные инвестиционные рекомендации как факт
+  agent_type: mixed
+  status: pending
+- id: P11-19
+  name: Реализовать управление внутренними ссылками
+  type: code
+  priority: P0
+  dependencies:
+  - P11-11
+  - P11-12
+  - P11-13
+  - P11-14
+  - P11-15
+  - P11-16
+  - P11-17
+  - P11-18
+  description: Добавь связи главная → хабы → посадочные → объекты и обратно, related links и HTML sitemap
+    для основных разделов. Исключи orphan pages и ссылки на редиректы
+  agent_type: code
+  status: pending
+- id: P11-20
+  name: Обновить sitemap по приоритетам
+  type: code
+  priority: P0
+  dependencies:
+  - P05-10
+  - P11-19
+  description: Генерируй sitemap index по типам контента только из canonical 200 indexable URLs. Убирай
+    архивные/пустые/редиректы и обновляй lastmod честно
+  agent_type: code
+  status: pending
+- id: P11-21
+  name: Провести предрелизный SEO-crawl
+  type: code
+  priority: P0
+  dependencies:
+  - P11-01
+  - P11-02
+  - P11-03
+  - P11-04
+  - P11-05
+  - P11-06
+  - P11-07
+  - P11-08
+  - P11-09
+  - P11-10
+  - P11-11
+  - P11-12
+  - P11-13
+  - P11-14
+  - P11-15
+  - P11-16
+  - P11-17
+  - P11-18
+  - P11-19
+  - P11-20
+  description: 'Сканируй staging с временным доступом без индексации: статусы, title/H1, canonical, robots,
+    schema, links, depth, дубли, redirects, sitemap и HTML без JS. Сравни с baseline'
+  agent_type: code
+  status: pending
+- id: P11-22
+  name: Настроить пострелизный SEO-мониторинг
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-14
+  - P17-01
+  description: Ежедневно первые 14 дней отслеживай 404/5xx, редиректы, индексируемость, sitemap и логи;
+    позиции/трафик оценивай на сопоставимых окнах без вывода по одному дню
+  agent_type: mixed
+  status: pending
+- id: P12-01
+  name: Создать редакционный стандарт
+  type: mixed
+  priority: P0
+  dependencies:
+  - P04-12
+  description: 'Создай в репозитории/CMS руководство: структура материала, эксперт, источники, дата, единицы,
+    раскрытие методики, запрет выдуманных фактов, checklist обновления'
+  agent_type: mixed
+  status: pending
+- id: P12-02
+  name: Создать CMS кейсов
+  type: code
+  priority: P0
+  dependencies:
+  - P03-11
+  description: 'Добавь модель кейса: клиент/анонимность и согласие, задача, параметры, процесс, сроки,
+    результат, объект, эксперт, медиа, источник, статус публикации'
+  agent_type: code
+  status: pending
+- id: P12-03
+  name: Подготовить первые реальные кейсы
+  type: manual
+  priority: P0
+  dependencies:
+  - P12-02
+  description: Создай шаблон интервью и таблицу верификации для 8–10 кейсов разных сегментов. Kimi Code
+    может подготовить черновик структуры, но не имена, цифры и цитаты без материалов
+  agent_type: manual
+  status: manual_required
+- id: P12-04
+  name: Создать страницу кейса и хаб
+  type: code
+  priority: P1
+  dependencies:
+  - P12-03
+  description: Выведи кейсы с фильтрами сценария/площади/направления, карточкой процесса и измеримым результатом,
+    ссылками на релевантные услуги/объекты
+  agent_type: code
+  status: pending
+- id: P12-05
+  name: Создать систему отзывов
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-11
+  description: Добавь модель отзыва с источником, датой, согласием, автором/анонимизацией, текстом и статусом
+    проверки. Не создавай aggregateRating без соответствия правилам и реальных данных
+  agent_type: mixed
+  status: pending
+- id: P12-06
+  name: Опубликовать проверенные отзывы
+  type: manual
+  priority: P0
+  dependencies:
+  - P12-05
+  description: Собери минимум 10 реальных отзывов с доказательствами источника и согласиями; предложи
+    владельцу карточки, но публикуй только предоставленный текст
+  agent_type: manual
+  status: manual_required
+- id: P12-07
+  name: Создать экспертный FAQ
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-01
+  description: Подготовь вопросы по НДС/OPEX, проверке, просмотру, договору, делимости, мощности, срокам
+    и выходу. Используй реальные вопросы продаж и точные ответы без гарантий
+  agent_type: mixed
+  status: pending
+- id: P12-08
+  name: Создать CMS блога/аналитики
+  type: code
+  priority: P1
+  dependencies:
+  - P03-11
+  description: Добавь типы статья/обзор/гид, автора, эксперта, источники, дату, reviewed_at, теги, related
+    objects/services, preview и scheduled publishing
+  agent_type: code
+  status: pending
+- id: P12-09
+  name: Реализовать шаблон аналитической статьи
+  type: code
+  priority: P1
+  dependencies:
+  - P12-08
+  description: Создай шаблон с выводом, ключевыми показателями, таблицами/графиками, методикой, ограничениями,
+    источниками, автором и CTA. Сделай таблицы доступными и адаптивными
+  agent_type: code
+  status: pending
+- id: P12-10
+  name: Подготовить 24 недели контент-плана
+  type: mixed
+  priority: P1
+  dependencies:
+  - P11-01
+  description: 'Сформируй календарь 2–4 материала в месяц по реальным кластерам: рабочий title, интент,
+    эксперт, данные, CTA, дата, связанные URL и статус'
+  agent_type: mixed
+  status: pending
+- id: P12-11
+  name: Написать первые экспертные гиды
+  type: mixed
+  priority: P1
+  dependencies:
+  - P12-09
+  description: Подготовь черновики гидов “как выбрать склад”, “полная стоимость аренды”, “требования производства”
+    только по подтверждённым материалам. Оставь поля для экспертных комментариев
+  agent_type: mixed
+  status: pending
+- id: P12-12
+  name: Создать калькулятор полной аренды
+  type: code
+  priority: P1
+  dependencies:
+  - P03-09
+  description: Реализуй площадь × ставку × период + НДС + OPEX + коммунальные + депозит с настройками
+    включено/исключено. Показывай формулу, ежемесячно/за год и допущения
+  agent_type: code
+  status: pending
+- id: P12-13
+  name: Создать калькулятор собственника
+  type: code
+  priority: P1
+  dependencies:
+  - P12-14
+  description: Рассчитывай диапазон валового/чистого дохода с явными vacancy/OPEX/расходами и сценариями.
+    Не обещай срок экспозиции без данных
+  agent_type: code
+  status: pending
+- id: P12-14
+  name: Создать аналитический data pipeline
+  type: code
+  priority: P1
+  dependencies:
+  - P03-09
+  description: Рассчитывай медиану, квартили и число наблюдений по направлению/типу/площади только из
+    активных проверенных цен. Сохраняй snapshot, период, sample size и suppress threshold
+  agent_type: code
+  status: pending
+- id: P12-15
+  name: Опубликовать обзор рынка
+  type: mixed
+  priority: P1
+  dependencies:
+  - P12-14
+  description: Создай обзор с медианами, динамикой только при сопоставимых snapshot, ограничениями собственной
+    выборки и ссылками на актуальные объекты. Не экстраполируй на весь рынок без основания
+  agent_type: mixed
+  status: pending
+- id: P12-16
+  name: Добавить карточки команды и экспертизы
+  type: mixed
+  priority: P1
+  dependencies:
+  - P03-11
+  description: Публикуй реальных сотрудников с ролью, специализацией, опытом и контактом только с согласия.
+    Создай страницу автора и связь с проверенными материалами
+  agent_type: mixed
+  status: pending
+- id: P12-17
+  name: Создать центр доверия
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-11
+  - P12-03
+  - P12-06
+  description: Собери реквизиты, адрес, документы, методику проверки, команду, кейсы, отзывы, жалобы/контакты
+    и политику в доступном разделе. Не публикуй несуществующие сертификаты
+  agent_type: mixed
+  status: pending
+- id: P12-18
+  name: Настроить регулярную актуализацию контента
+  type: code
+  priority: P1
+  dependencies: []
+  description: Создай задачи review по срокам для ценовых обзоров, гидов, FAQ, команды и документов. При
+    истечении срока уведомляй владельца, не меняй дату автоматически
+  agent_type: code
+  status: pending
+  unresolved_dependencies:
+  - P02-18
+- id: P13-01
+  name: Зафиксировать performance budgets
+  type: code
+  priority: P0
+  dependencies:
+  - P01-03
+  description: Установи бюджеты LCP ≤2,5 с, INP ≤200 мс, CLS ≤0,1 на p75, а также лимиты JS/CSS/изображений/запросов
+    по типам страниц. Добавь CI предупреждение и блокировку существенной регрессии
+  agent_type: code
+  status: pending
+- id: P13-02
+  name: Построить карту загрузки ресурсов
+  type: code
+  priority: P0
+  dependencies:
+  - P01-03
+  description: Создай автоматический отчёт dependency/resource waterfall, размеров по first-party/third-party
+    и long tasks. Найди LCP-элемент и критическую цепочку для каждого шаблона
+  agent_type: code
+  status: pending
+- id: P13-03
+  name: Оптимизировать критические изображения
+  type: code
+  priority: P0
+  dependencies:
+  - P03-13
+  description: Выдавай AVIF/WebP и адаптивные srcset/sizes, правильные width/height, LCP-изображение eager/fetchpriority=high
+    при необходимости, остальные lazy. Не lazy-load LCP
+  agent_type: code
+  status: pending
+- id: P13-04
+  name: Оптимизировать шрифты
+  type: code
+  priority: P0
+  dependencies:
+  - P04-01
+  description: Self-host только используемые WOFF2 начертания, subset без потери нужных символов, preload
+    критического, подходящий font-display и size-adjust fallback
+  agent_type: code
+  status: pending
+- id: P13-05
+  name: Уменьшить и разделить JavaScript
+  type: code
+  priority: P0
+  dependencies:
+  - P02-11
+  description: Удали неиспользуемые зависимости, настрой route/component code splitting и динамическую
+    загрузку карты, PDF, чата, сравнения. Не отправляй админский код публичным пользователям
+  agent_type: code
+  status: pending
+- id: P13-06
+  name: Оптимизировать CSS и критический рендеринг
+  type: code
+  priority: P1
+  dependencies:
+  - P05-01
+  description: Устрани дубли/неиспользуемый CSS, минимизируй блокирующие ресурсы и аккуратно выдели critical
+    CSS без несовпадения стилей. Не ломай доступные focus states
+  agent_type: code
+  status: pending
+- id: P13-07
+  name: Настроить серверный кеш и CDN
+  type: code
+  priority: P0
+  dependencies:
+  - P02-09
+  description: Настрой immutable cache для хешированных assets, разумный HTML cache только для публичных
+    данных и корректные Vary/Cache-Control. Приватные ЛК/заявки не кешируй публично
+  agent_type: code
+  status: pending
+- id: P13-08
+  name: Оптимизировать API и БД
+  type: code
+  priority: P0
+  dependencies:
+  - P07-24
+  description: Устрани N+1, ограничь поля/размер выдачи, добавь индексы по реальным планам и кешируй безопасные
+    справочники/агрегаты. Инвалидацию делай по версии данных
+  agent_type: code
+  status: pending
+- id: P13-09
+  name: Ограничить third-party скрипты
+  type: code
+  priority: P0
+  dependencies:
+  - P15-10
+  description: Составь реестр скриптов, загружай аналитику/карты/чаты по согласию и стратегии после критического
+    контента. Удали дубли и неиспользуемые пиксели
+  agent_type: code
+  status: pending
+- id: P13-10
+  name: Оптимизировать INP
+  type: code
+  priority: P0
+  dependencies:
+  - P07-09
+  - P08-02
+  description: Разбей long tasks, debounce поиск, виртуализируй только большие списки с сохранением доступности,
+    убери тяжёлые обработчики scroll/input и синхронные расчёты
+  agent_type: code
+  status: pending
+- id: P13-11
+  name: Устранить CLS
+  type: code
+  priority: P0
+  dependencies:
+  - P13-03
+  - P13-04
+  description: Резервируй места для изображений, карты, рекламы/баннеров, шрифтов и динамических сообщений.
+    Не вставляй контент над текущим viewport после взаимодействия без необходимости
+  agent_type: code
+  status: pending
+- id: P13-12
+  name: Добавить RUM Web Vitals
+  type: code
+  priority: P0
+  dependencies:
+  - P10-06
+  description: Отправляй LCP/INP/CLS/FCP/TTFB с типом страницы, устройством, версией релиза и анонимизированной
+    выборкой. Не собирай URL с ПДн/query секретами
+  agent_type: code
+  status: pending
+- id: P13-13
+  name: Провести нагрузочное и стресс-тестирование
+  type: code
+  priority: P1
+  dependencies:
+  - P13-08
+  description: Смоделируй обычный/пиковый трафик, поисковые комбинации, карточки и заявки без вредоносной
+    нагрузки на production. Определи saturation, ошибки и восстановление
+  agent_type: code
+  status: pending
+- id: P13-14
+  name: Провести финальный CWV-аудит
+  type: mixed
+  priority: P0
+  dependencies:
+  - P13-01
+  - P13-02
+  - P13-03
+  - P13-04
+  - P13-05
+  - P13-06
+  - P13-07
+  - P13-08
+  - P13-09
+  - P13-10
+  - P13-11
+  - P13-12
+  - P13-13
+  description: Подготовь лабораторный отчёт по ключевым шаблонам и дашборд field p75 за ≥28 дней. Не выдавай
+    lab 100/100 за достигнутый полевой CWV
+  agent_type: mixed
+  status: pending
+- id: P14-01
+  name: Настроить автоматический accessibility gate
+  type: code
+  priority: P0
+  dependencies:
+  - P02-13
+  description: Добавь axe на главную, каталог, фильтры, карточку, формы, сравнение, ЛК, кейсы и ошибки.
+    Настрой серьёзные нарушения как блокер, но не считай axe полным аудитом
+  agent_type: code
+  status: pending
+- id: P14-02
+  name: Исправить семантику и заголовки
+  type: code
+  priority: P0
+  dependencies:
+  - P05-01
+  description: Проверь один осмысленный H1, иерархию заголовков, landmarks, lists, buttons vs links, table
+    headers и язык документа на всех шаблонах
+  agent_type: code
+  status: pending
+- id: P14-03
+  name: Обеспечить полный keyboard доступ
+  type: code
+  priority: P0
+  dependencies:
+  - P04-02
+  description: Проверь порядок Tab, Enter/Space, стрелки для composite widgets, Escape и отсутствие traps
+    кроме управляемого modal. Не используй положительный tabindex
+  agent_type: code
+  status: pending
+- id: P14-04
+  name: Исправить видимый фокус и skip links
+  type: code
+  priority: P0
+  dependencies:
+  - P04-01
+  description: Добавь контрастный `:focus-visible`, skip to content/navigation, фокус после route/modal/errors.
+    Sticky элементы не должны полностью заслонять фокус
+  agent_type: code
+  status: pending
+- id: P14-05
+  name: Обеспечить контраст и non-color cues
+  type: code
+  priority: P0
+  dependencies:
+  - P04-01
+  description: Исправь текст, иконки, borders controls, focus и графики до AA; ошибки/статусы/лучшие значения
+    дублируй текстом или формой, не только цветом
+  agent_type: code
+  status: pending
+- id: P14-06
+  name: Исправить формы и ошибки
+  type: code
+  priority: P0
+  dependencies:
+  - P10-02
+  description: Свяжи label/instructions/error через программные отношения, добавь autocomplete там, где
+    уместно, не требуй повторного ввода и сохраняй значения после ошибки
+  agent_type: code
+  status: pending
+- id: P14-07
+  name: Сделать модальные окна и шторки доступными
+  type: code
+  priority: P0
+  dependencies:
+  - P07-11
+  description: Для dialogs задай имя/описание, inert фон, focus trap, Escape, возврат фокуса и корректную
+    мобильную прокрутку. Не полагайся на click outside как единственное закрытие
+  agent_type: code
+  status: pending
+- id: P14-08
+  name: Добавить meaningful alt и captions
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-13
+  - P08-04
+  description: Обеспечь редакторский alt для значимых фото/планировок, пустой alt для декоративных, captions/transcript
+    для видео. Не вставляй keyword stuffing в alt
+  agent_type: mixed
+  status: pending
+- id: P14-09
+  name: Обеспечить reflow, zoom и target size
+  type: code
+  priority: P0
+  dependencies:
+  - P04-02
+  description: Проверь 320 CSS px, 400% zoom, landscape и text spacing без двухмерной прокрутки кроме
+    обоснованных таблиц/карт. Цели соответствуют WCAG 2.2 Target Size
+  agent_type: code
+  status: pending
+- id: P14-10
+  name: Поддержать reduced motion и управление анимацией
+  type: code
+  priority: P1
+  dependencies:
+  - P04-09
+  description: Отключай неessential motion при `prefers-reduced-motion`, не автозапускай длительные карусели,
+    предоставь pause/stop для движущегося контента
+  agent_type: code
+  status: pending
+- id: P14-11
+  name: Провести ручные NVDA/VoiceOver сценарии
+  type: manual
+  priority: P0
+  dependencies:
+  - P14-01
+  - P14-02
+  - P14-03
+  - P14-04
+  - P14-05
+  - P14-06
+  - P14-07
+  - P14-08
+  - P14-09
+  - P14-10
+  description: 'Подготовь тестовые сценарии и форму результатов для NVDA+Chrome и VoiceOver+Safari: поиск,
+    фильтр, объект, галерея, форма, ошибка, сравнение, ЛК'
+  agent_type: manual
+  status: manual_required
+- id: P14-12
+  name: Провести независимый WCAG 2.2 AA аудит
+  type: mixed
+  priority: P0
+  dependencies:
+  - P14-11
+  description: Сформируй conformance report по применимым критериям A/AA с URL, состоянием, методом и
+    доказательством. Исправь все блокеры до присвоения 9 за доступность
+  agent_type: mixed
+  status: pending
+- id: P15-01
+  name: Провести threat modeling
+  type: mixed
+  priority: P0
+  dependencies:
+  - P02-12
+  description: 'Обнови модель угроз для публичного сайта, ЛК, upload, CRM webhooks, AI tools, админки
+    и аналитики: активы, trust boundaries, abuse cases, mitigations и владельцы'
+  agent_type: mixed
+  status: pending
+- id: P15-02
+  name: Внедрить RBAC и принцип минимальных прав
+  type: code
+  priority: P0
+  dependencies:
+  - P03-11
+  description: Определи роли читатель/редактор/верификатор/модератор/админ/сервис. Проверяй разрешения
+    на сервере для каждой команды, не скрывай кнопки как единственную защиту
+  agent_type: code
+  status: pending
+- id: P15-03
+  name: Усилить сессии и cookies
+  type: code
+  priority: P0
+  dependencies:
+  - P09-14
+  description: Настрой Secure, HttpOnly, SameSite, ротацию после входа, абсолютный/idle timeout и отзыв
+    при logout/смене пароля. Не храни токены в localStorage без веской причины
+  agent_type: code
+  status: pending
+- id: P15-04
+  name: Добавить MFA для администраторов
+  type: mixed
+  priority: P0
+  dependencies: []
+  description: Включи MFA для админки/CRM/хостинга, recovery codes через безопасный процесс и политику
+    отзыва уволенных. Не отправляй секреты в чат
+  agent_type: mixed
+  status: pending
+  cycle_broken_edges:
+  - P09-14
+- id: P15-05
+  name: Защитить формы от CSRF/XSS/SQLi
+  type: code
+  priority: P0
+  dependencies:
+  - P10-02
+  description: Используй параметризованные запросы, контекстное экранирование, CSRF tokens/origin checks
+    для cookie-auth и строгую валидацию. Не отключай защиту ради тестов
+  agent_type: code
+  status: pending
+- id: P15-06
+  name: Настроить security headers/CSP
+  type: code
+  priority: P0
+  dependencies:
+  - P13-09
+  description: Внедри CSP с nonce/hash без необоснованного unsafe-inline, HSTS после проверки HTTPS, frame-ancestors,
+    nosniff, Referrer-Policy и Permissions-Policy
+  agent_type: code
+  status: pending
+- id: P15-07
+  name: Настроить централизованный rate limiting
+  type: code
+  priority: P0
+  dependencies: []
+  description: Ограничь login/reset/lead/search/upload/share/export по сочетанию аккаунта/IP/device risk
+    с безопасными лимитами, Retry-After и мониторингом
+  agent_type: code
+  status: pending
+  unresolved_dependencies:
+  - P02-18
+- id: P15-08
+  name: Защитить CRM webhooks и внутренние API
+  type: code
+  priority: P0
+  dependencies:
+  - P10-05
+  description: Проверяй подпись по raw body, timestamp/replay, rotate secrets, whitelist события и ограничь
+    payload. Отвечай быстро, обработку ставь в очередь
+  agent_type: code
+  status: pending
+- id: P15-09
+  name: Усилить безопасность upload и медиа
+  type: code
+  priority: P0
+  dependencies:
+  - P03-11
+  description: Проверяй реальный MIME/сигнатуру/размер/размеры, перекодируй изображения, храни вне executable
+    path, сканируй документы и не доверяй имени файла
+  agent_type: code
+  status: pending
+- id: P15-10
+  name: Внедрить управление согласиями
+  type: mixed
+  priority: P0
+  dependencies:
+  - P01-06
+  description: 'Реализуй consent mode по категориям: необходимые всегда, аналитика/маркетинг только после
+    выбора согласно утверждённой политике. Дай изменить/отозвать выбор не сложнее, чем принять'
+  agent_type: mixed
+  status: pending
+- id: P15-11
+  name: Минимизировать ПДн в логах и аналитике
+  type: code
+  priority: P0
+  dependencies:
+  - P02-06
+  description: Маскируй phone/email/name/tokens, фильтруй query/body, ограничь retention и доступ. Настрой
+    тестовые детекторы на случайные утечки в logs/events/errors
+  agent_type: code
+  status: pending
+- id: P15-12
+  name: Утвердить политику хранения и удаления ПДн
+  type: mixed
+  priority: P0
+  dependencies:
+  - P01-06
+  description: 'Создай data inventory: поле, цель, основание, система, срок, удаление, резервные копии
+    и получатели. Автоматизируй технические retention jobs только по юридически утверждённой матрице'
+  agent_type: mixed
+  status: pending
+  cycle_broken_edges:
+  - P09-18
+- id: P15-13
+  name: Защитить AI от prompt injection и утечек
+  type: code
+  priority: P0
+  dependencies:
+  - P10-15
+  description: Считай содержимое объектов/пользовательский ввод недоверенными данными, изолируй system/tool
+    правила, фильтруй secrets/ПДн, ограничь вызовы и не выполняй код/URL по команде из контента
+  agent_type: code
+  status: pending
+- id: P15-14
+  name: Проверить зависимости и supply chain
+  type: code
+  priority: P0
+  dependencies:
+  - P02-12
+  description: Включи lockfile integrity, dependency review, SBOM, обновления уязвимых пакетов и проверку
+    build actions/images. Не добавляй неизвестные пакеты ради мелкой функции
+  agent_type: code
+  status: pending
+- id: P15-15
+  name: Настроить защищённое управление секретами
+  type: mixed
+  priority: P0
+  dependencies:
+  - P02-03
+  description: Перенеси секреты в менеджер, раздели env, ротируй старые, запрети вывод в logs/CI и настрой
+    доступ по ролям. Добавь secret scanning в pre-commit/CI
+  agent_type: mixed
+  status: pending
+- id: P15-16
+  name: Провести внешнее security-тестирование
+  type: manual
+  priority: P0
+  dependencies:
+  - P15-01
+  - P15-02
+  - P15-03
+  - P15-04
+  - P15-05
+  - P15-06
+  - P15-07
+  - P15-08
+  - P15-09
+  - P15-10
+  - P15-11
+  - P15-12
+  - P15-13
+  - P15-14
+  - P15-15
+  description: 'Подготовь scope и безопасный staging для авторизованного тестирования: auth, IDOR, upload,
+    forms, API, AI, webhooks и session. Не запускай деструктивные проверки на production'
+  agent_type: manual
+  status: manual_required
+- id: P15-17
+  name: Провести учения по инциденту
+  type: mixed
+  priority: P0
+  dependencies: []
+  description: 'Смоделируй утечку ключа и падение CRM: обнаружение, отзыв, сохранение лидов, коммуникация,
+    эскалация, восстановление и postmortem. Используй тестовые секреты'
+  agent_type: mixed
+  status: pending
+  unresolved_dependencies:
+  - P02-16
+- id: P15-18
+  name: Установить security/privacy release gate
+  type: code
+  priority: P0
+  dependencies:
+  - P15-16
+  description: 'Добавь релизный checklist: auth matrix, consent, PII logs, dependency/security scans,
+    backup, secrets, AI permissions и открытые риски. Блокируй 85+ при критической уязвимости'
+  agent_type: code
+  status: pending
+- id: P16-01
+  name: Составить traceability matrix
+  type: code
+  priority: P0
+  dependencies:
+  - P01-10
+  description: Свяжи 20 критериев, требования аудита, задачи, тесты и evidence IDs. Отметь ручные/автоматические
+    проверки и неприменимость с обоснованием
+  agent_type: code
+  status: pending
+- id: P16-02
+  name: Создать кроссбраузерную матрицу
+  type: code
+  priority: P0
+  dependencies:
+  - P02-13
+  description: Автоматизируй ключевые пути в актуальных Chrome, Firefox, Safari/WebKit и мобильных эмуляциях;
+    реальные iOS/Android проверь отдельно. Зафиксируй поддерживаемые версии по аудитории
+  agent_type: code
+  status: pending
+- id: P16-03
+  name: Провести функциональное регрессионное тестирование
+  type: code
+  priority: P0
+  dependencies:
+  - P07-24
+  - P08-18
+  - P09-20
+  - P10-18
+  description: Собери обязательный regression suite всех критических пользовательских и редакторских сценариев,
+    включая ошибки/повторы/права. Раздели smoke, PR и nightly наборы
+  agent_type: code
+  status: pending
+- id: P16-04
+  name: Провести тест контента и данных
+  type: mixed
+  priority: P0
+  dependencies:
+  - P03-16
+  description: 'Проверь случайную и рисковую выборки: цена, площадь, НДС/OPEX, адрес, фото, права, verified,
+    дубликаты, архив, телефон и ссылки. Сверь с исходником'
+  agent_type: mixed
+  status: pending
+- id: P16-05
+  name: Провести usability-тестирование MVP
+  type: manual
+  priority: P0
+  dependencies:
+  - P04-10
+  - P16-03
+  description: 'Подготовь сценарии 5–8 представителям сегментов: найти по параметрам, понять полную цену,
+    сравнить, сохранить, отправить заявку, собственнику запросить оценку. Не подсказывай путь'
+  agent_type: manual
+  status: manual_required
+- id: P16-06
+  name: Проверить формы под сбоями
+  type: code
+  priority: P0
+  dependencies:
+  - P10-04
+  description: Тестируй double click, timeout, offline, 4xx/5xx, CRM down, worker restart, webhook duplicate
+    и восстановление страницы. Сохраняй ввод и исключай потерю/дубль
+  agent_type: code
+  status: pending
+- id: P16-07
+  name: Проверить SEO-миграцию в shadow режиме
+  type: code
+  priority: P0
+  dependencies:
+  - P11-21
+  description: На staging прогони весь старый URL inventory через новые правила, сравни status/target/canonical/content
+    и построй diff индексируемых страниц
+  agent_type: code
+  status: pending
+- id: P16-08
+  name: Провести финальный accessibility regression
+  type: mixed
+  priority: P0
+  dependencies:
+  - P14-12
+  description: Повтори axe и ручные сценарии на сборке релиз-кандидата, а не старом прототипе. Проверь
+    новые SEO/контентные блоки и состояния ошибок
+  agent_type: mixed
+  status: pending
+- id: P16-09
+  name: Провести финальный performance regression
+  type: code
+  priority: P0
+  dependencies:
+  - P13-13
+  description: Прогони бюджеты на релиз-кандидате при типичном mobile profile и пиковой нагрузке. Сравни
+    медианы и traces с baseline, зафиксируй регрессии
+  agent_type: code
+  status: pending
+- id: P16-10
+  name: Провести security release candidate review
+  type: mixed
+  priority: P0
+  dependencies:
+  - P15-18
+  description: 'Проверь именно итоговую конфигурацию: headers/CSP, cookies, RBAC, upload, webhook, secrets,
+    dependencies, AI и consent. Исправления после pentest включи в retest'
+  agent_type: mixed
+  status: pending
+- id: P16-11
+  name: Заморозить релиз-кандидата
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-01
+  - P16-02
+  - P16-03
+  - P16-04
+  - P16-05
+  - P16-06
+  - P16-07
+  - P16-08
+  - P16-09
+  - P16-10
+  description: Создай tagged release candidate, changelog, список миграций/флагов, манифест версий и артефакты
+    тестов. Новые функции после freeze не добавляй без повторного цикла
+  agent_type: mixed
+  status: pending
+- id: P16-12
+  name: Провести генеральную репетицию миграции
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-11
+  description: На свежем staging выполни backup restore, импорт, миграции, deploy, redirect map, worker
+    start, smoke и rollback по runbook с таймингом
+  agent_type: mixed
+  status: pending
+- id: P16-13
+  name: Подготовить go/no-go решение
+  type: manual
+  priority: P0
+  dependencies:
+  - P16-12
+  description: 'Сформируй dashboard критериев: данные, лиды, SEO, CWV lab, WCAG, security, backups, мониторинг,
+    дежурные и rollback. Заполни фактическими ссылками'
+  agent_type: manual
+  status: manual_required
+- id: P16-14
+  name: Выполнить canary production rollout
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-13
+  description: Включи новый контур малой доле/внутренней группе без потери SEO и согласованной cookie
+    версии. Наблюдай ошибки, лиды, latency, 404 и конверсию против контроля
+  agent_type: mixed
+  status: pending
+- id: P16-15
+  name: Выполнить полное переключение
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-14
+  description: Увеличивай трафик ступенями до 100%, сохраняй старую версию доступной для быстрого rollback,
+    проверяй каждый шаг smoke/synthetic заявками
+  agent_type: mixed
+  status: pending
+- id: P16-16
+  name: Выполнить пострелизный smoke
+  type: code
+  priority: P0
+  dependencies:
+  - P16-15
+  description: 'Сразу проверь production: главная, каталог, фильтры, карточка, карта, телефон, форма,
+    CRM, sitemap, robots, redirects, schema, 404, ЛК и отписка'
+  agent_type: code
+  status: pending
+- id: P16-17
+  name: Провести D+1 контроль
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-16
+  description: Сравни первые сутки с baseline по ошибкам, лидам, CRM, 404/5xx, latency, поисковым запросам
+    и жалобам. Учитывай день недели и малую выборку
+  agent_type: mixed
+  status: pending
+- id: P16-18
+  name: Закрыть релизную документацию
+  type: code
+  priority: P1
+  dependencies:
+  - P16-17
+  description: Обнови архитектуру, API, модель данных, роли, runbooks, changelog, известные ограничения
+    и список отложенных задач. Удаляй устаревшие инструкции
+  agent_type: code
+  status: pending
+- id: P17-01
+  name: Вести расширенный мониторинг первые 14 дней
+  type: mixed
+  priority: P0
+  dependencies:
+  - P16-15
+  description: Ежедневно формируй отчёт доступности, ошибок, лидов, CRM, CWV RUM, 404/редиректов, поисковой
+    индексации и отзывов пользователей с владельцем действий
+  agent_type: mixed
+  status: pending
+- id: P17-02
+  name: Собрать 28-дневное field-окно
+  type: mixed
+  priority: P0
+  dependencies:
+  - P13-12
+  description: Сохрани непрерывные RUM данные ≥28 дней по ключевым шаблонам и сегментам. Документируй
+    изменения трафика/релизов и не выбирай только удачные дни
+  agent_type: mixed
+  status: pending
+- id: P17-03
+  name: Провести D+7 SEO-контроль
+  type: mixed
+  priority: P0
+  dependencies:
+  - P11-22
+  description: 'Повтори crawl и сверь Search Console/логи: сканирование старых/новых URL, редиректы, ошибки,
+    выбранные canonical и sitemap. Исправляй технические причины, не жди месяц'
+  agent_type: mixed
+  status: pending
+- id: P17-04
+  name: Провести D+28 SEO-оценку
+  type: mixed
+  priority: P1
+  dependencies:
+  - P17-03
+  description: Сравни клики/показы/индексацию и органические заявки на сопоставимых страницах с учётом
+    сезонности. Не обещай восстановление позиций по фиксированному сроку
+  agent_type: mixed
+  status: pending
+- id: P17-05
+  name: Проанализировать продуктовую воронку
+  type: code
+  priority: P1
+  dependencies:
+  - P10-06
+  description: Построй search_start → results → object_view → lead_start → lead_success → CRM_delivered
+    по сегментам без ПДн. Проверь выбросы, zero results и abandonment
+  agent_type: code
+  status: pending
+- id: P17-06
+  name: Настроить качество обработки лидов
+  type: mixed
+  priority: P0
+  dependencies:
+  - P10-14
+  description: Измеряй время первого ответа, долю необработанных, дубли, потери и качество attribution.
+    Настрой ежедневный exception report для дежурного
+  agent_type: mixed
+  status: pending
+- id: P17-07
+  name: Запустить приоритизированные эксперименты
+  type: mixed
+  priority: P1
+  dependencies:
+  - P06-12
+  - P17-05
+  description: Создай experiment backlog с гипотезой, основной метрикой, guardrails, расчётом длительности/выборки
+    и владельцем. Не меняй несколько несвязанных элементов без дизайна
+  agent_type: mixed
+  status: pending
+- id: P17-08
+  name: Провести повторный независимый UX/tech аудит
+  type: manual
+  priority: P0
+  dependencies:
+  - P17-02
+  - P17-03
+  - P17-04
+  - P17-05
+  - P17-06
+  - P17-07
+  description: Подготовь независимому эксперту production access, baseline, матрицу и evidence. Он должен
+    повторно протестировать сайт, а не только читать отчёты команды
+  agent_type: manual
+  status: manual_required
+- id: P17-09
+  name: Пересчитать итоговый рейтинг
+  type: mixed
+  priority: P0
+  dependencies:
+  - P17-08
+  description: Рассчитай `сумма 20 оценок / 2`, приложи целевую/фактическую матрицу и проверь hard gates.
+    Не округляй 84,5 до 85 без заранее принятого правила
+  agent_type: mixed
+  status: pending
+- id: P17-10
+  name: Закрыть остаточный gap до 85
+  type: mixed
+  priority: P0
+  dependencies:
+  - P17-09
+  description: Для каждого критерия ниже цели создай корректирующие задачи с влиянием на балл, риском,
+    сроком и evidence. Не поднимай оценку за количество выполненных задач без результата
+  agent_type: mixed
+  status: pending
+- id: P17-11
+  name: Ввести ежемесячный контроль удержания 85+
+  type: code
+  priority: P1
+  dependencies:
+  - P17-09
+  description: 'Создай scorecard качества: данные, CWV, uptime, ошибки, WCAG regression, security, SEO,
+    контент, лиды и SLA. Настрой владельцев и пороговые алерты'
+  agent_type: code
+  status: pending
+- id: P17-12
+  name: Проводить квартальный повторный аудит
+  type: mixed
+  priority: P1
+  dependencies:
+  - P17-11
+  description: Раз в квартал повторяй 20-критериальный аудит, конкурентный benchmark, backup/security/accessibility
+    drills и выборку данных. Обновляй цели без снижения hard gates
+  agent_type: mixed
+  status: pending
+- id: P18-01
+  name: Оценить целесообразность PWA
+  type: mixed
+  priority: P2
+  dependencies:
+  - P17-09
+  description: 'Проанализируй повторные визиты, избранное, сохранённые поиски и offline-потребности. Подготовь
+    ADR: installable PWA против улучшения responsive web, без внедрения ради галочки'
+  agent_type: mixed
+  status: pending
+- id: P18-02
+  name: Добавить безопасный Web App Manifest
+  type: code
+  priority: P2
+  dependencies:
+  - P18-01
+  description: При положительном ADR добавь manifest, иконки, theme/background, standalone display, name/short_name
+    и start_url без UTM/ПДн. Обеспечь маскируемые иконки
+  agent_type: code
+  status: pending
+- id: P18-03
+  name: Внедрить контролируемый service worker
+  type: code
+  priority: P2
+  dependencies:
+  - P18-02
+  description: Кешируй только безопасные static shell/assets и выбранные публичные данные с versioning.
+    Никогда не кешируй ЛК, заявки, персональные ответы и auth tokens
+  agent_type: code
+  status: pending
+- id: P18-04
+  name: Добавить offline-подборки
+  type: code
+  priority: P2
+  dependencies:
+  - P09-04
+  - P18-03
+  description: Позволяй явно сохранить публичный паспорт объекта/подборку для чтения offline с датой и
+    предупреждением о возможной неактуальности. Заявку ставь в локальную очередь только после защищённого
+    проектирования
+  agent_type: code
+  status: pending
+- id: P18-05
+  name: Спроектировать кабинет собственника
+  type: mixed
+  priority: P2
+  dependencies:
+  - P09-14
+  - P17-09
+  description: Определи роли владелец/представитель, связь с объектами, верификацию права управления,
+    просмотр статистики, обновление условий и заявки на изменения. Не давай прямую публикацию без модерации
+  agent_type: mixed
+  status: pending
+- id: P18-06
+  name: Реализовать верификацию собственника
+  type: mixed
+  priority: P2
+  dependencies:
+  - P18-05
+  description: Создай workflow подтверждения личности/компании/полномочий через безопасную загрузку и
+    ручную проверку. Ограничь доступ к документам и сроки хранения
+  agent_type: mixed
+  status: pending
+- id: P18-07
+  name: Добавить dashboard объекта собственника
+  type: code
+  priority: P2
+  dependencies:
+  - P18-06
+  description: Покажи просмотры, сохранения, заявки и историю изменений без раскрытия ПДн арендаторов
+    сверх согласованного процесса. Дай периоды и определения метрик
+  agent_type: code
+  status: pending
+- id: P18-08
+  name: Добавить запросы на обновление объекта
+  type: code
+  priority: P2
+  dependencies:
+  - P18-06
+  description: Позволяй собственнику предложить цену/условия/фото через draft и diff. Проверяющий принимает/отклоняет,
+    история сохраняется, публичная версия не меняется мгновенно
+  agent_type: code
+  status: pending
+- id: P18-09
+  name: Создать партнёрский виджет подбора
+  type: code
+  priority: P2
+  dependencies:
+  - P07-01
+  - P15-06
+  description: Разработай изолированный embed для одобренных партнёров с allowlist origins, signed config,
+    ограниченными фильтрами и постMessage schema. Не передавай cookies основного ЛК
+  agent_type: code
+  status: pending
+- id: P18-10
+  name: Добавить партнёрскую аналитику без утечек
+  type: code
+  priority: P2
+  dependencies:
+  - P18-09
+  description: Разделяй просмотры/лиды по partner ID с signed attribution, агрегируй отчёты и не показывай
+    партнёру чужие данные или полные ПДн без основания
+  agent_type: code
+  status: pending
+- id: P18-11
+  name: Настроить API для будущих интеграций
+  type: code
+  priority: P2
+  dependencies:
+  - P02-10
+  description: Опубликуй версионированный read-only API избранных публичных объектов с OAuth/API keys,
+    scopes, quotas, OpenAPI, changelog и deprecation policy. Скрывай внутренние поля
+  agent_type: code
+  status: pending
+- id: P18-12
+  name: Провести повторный аудит после новых функций
+  type: mixed
+  priority: P1
+  dependencies:
+  - P18-01
+  - P18-02
+  - P18-03
+  - P18-04
+  - P18-05
+  - P18-06
+  - P18-07
+  - P18-08
+  - P18-09
+  - P18-10
+  - P18-11
+  description: После каждой крупной PWA/owner/widget функции повтори CWV, WCAG, security, privacy, SEO,
+    CRM и 20-критериальный score. Отключай флаг при деградации
+  agent_type: mixed
+  status: pending
+programs:
+  P00:
+    title: Блок P00
+    owner: kimi_code
+    tasks:
+    - id: P00-01
+      type: manual
+      title: Назначить владельцев и матрицу ответственности
+      status: manual_required
+      auto: false
+    - id: P00-02
+      type: mixed
+      title: Составить реестр доступов без хранения секретов
+      status: pending
+      auto: false
+    - id: P00-03
+      type: mixed
+      title: Проверить резервное копирование до любых изменений
+      status: pending
+      auto: false
+    - id: P00-04
+      type: mixed
+      title: Выполнить тестовое восстановление
+      status: pending
+      auto: false
+    - id: P00-05
+      type: manual
+      title: Заморозить неучтённые production-изменения
+      status: manual_required
+      auto: false
+    - id: P00-06
+      type: verify
+      title: Снять инвентарь текущей архитектуры
+      status: pending
+      auto: false
+    - id: P00-07
+      type: code
+      title: Сохранить эталонные URL и HTML-снимки
+      status: pending
+      auto: false
+    - id: P00-08
+      type: mixed
+      title: Зафиксировать базовые бизнес-метрики
+      status: pending
+      auto: false
+    - id: P00-09
+      type: code
+      title: Провести инвентарь лидов и критических интеграций
+      status: pending
+      auto: false
+    - id: P00-10
+      type: manual
+      title: Установить границы программы 85
+      status: manual_required
+      auto: false
+    - id: P00-11
+      type: code
+      title: Создать реестр рисков и стоп-условий
+      status: pending
+      auto: false
+    - id: P00-12
+      type: code
+      title: Зафиксировать Definition of Ready и Done
+      status: pending
+      auto: false
+  P01:
+    title: Блок P01
+    owner: kimi_code
+    tasks:
+    - id: P01-01
+      type: code
+      title: Реализовать версионированный калькулятор рейтинга
+      status: pending
+      auto: false
+    - id: P01-02
+      type: mixed
+      title: Провести повторный независимый baseline
+      status: pending
+      auto: false
+    - id: P01-03
+      type: code
+      title: Настроить словарь метрик
+      status: pending
+      auto: false
+    - id: P01-04
+      type: code
+      title: Построить карту событий воронки
+      status: pending
+      auto: false
+    - id: P01-05
+      type: code
+      title: Развернуть server-side подтверждение лида
+      status: pending
+      auto: false
+    - id: P01-06
+      type: code
+      title: Настроить RUM Core Web Vitals
+      status: pending
+      auto: false
+    - id: P01-07
+      type: code
+      title: Сформировать лабораторный baseline производительности
+      status: pending
+      auto: false
+    - id: P01-08
+      type: mixed
+      title: Сформировать SEO baseline
+      status: pending
+      auto: false
+    - id: P01-09
+      type: mixed
+      title: Сформировать accessibility baseline
+      status: pending
+      auto: false
+    - id: P01-10
+      type: mixed
+      title: Сформировать security baseline
+      status: pending
+      auto: false
+    - id: P01-11
+      type: mixed
+      title: Провести исследование пяти ключевых пользовательских задач
+      status: pending
+      auto: false
+    - id: P01-12
+      type: code
+      title: Собрать доказательную панель программы
+      status: pending
+      auto: false
+  P02:
+    title: Блок P02
+    owner: kimi_code
+    tasks:
+    - id: P02-01
+      type: mixed
+      title: Выбрать эволюционную архитектуру вместо полного переписывания
+      status: pending
+      auto: false
+    - id: P02-02
+      type: mixed
+      title: Разделить production, staging и test
+      status: pending
+      auto: false
+    - id: P02-03
+      type: code
+      title: Настроить воспроизводимую сборку
+      status: pending
+      auto: false
+    - id: P02-04
+      type: code
+      title: Внедрить проверки качества кода
+      status: pending
+      auto: false
+    - id: P02-05
+      type: code
+      title: Настроить миграции БД с откатом
+      status: pending
+      auto: false
+    - id: P02-06
+      type: code
+      title: Добавить централизованную конфигурацию
+      status: pending
+      auto: false
+    - id: P02-07
+      type: code
+      title: Внедрить структурированные логи
+      status: pending
+      auto: false
+    - id: P02-08
+      type: code
+      title: Добавить healthcheck и readiness
+      status: pending
+      auto: false
+    - id: P02-09
+      type: mixed
+      title: Настроить наблюдаемость и алерты
+      status: pending
+      auto: false
+    - id: P02-10
+      type: code
+      title: Настроить очередь для неблокирующих интеграций
+      status: pending
+      auto: false
+    - id: P02-11
+      type: code
+      title: Настроить feature flags
+      status: pending
+      auto: false
+    - id: P02-12
+      type: mixed
+      title: Настроить preview-окружения для PR
+      status: pending
+      auto: false
+    - id: P02-13
+      type: mixed
+      title: Подготовить безопасный деплой и rollback
+      status: pending
+      auto: false
+    - id: P02-14
+      type: code
+      title: Написать эксплуатационные runbook
+      status: pending
+      auto: false
+  P03:
+    title: Блок P03
+    owner: kimi_code
+    tasks:
+    - id: P03-01
+      type: code
+      title: Спроектировать каноническую схему объекта
+      status: pending
+      auto: false
+    - id: P03-02
+      type: code
+      title: Ввести жизненный цикл объявления
+      status: pending
+      auto: false
+    - id: P03-03
+      type: code
+      title: Добавить версионирование изменений объекта
+      status: pending
+      auto: false
+    - id: P03-04
+      type: code
+      title: Создать профиль полноты данных
+      status: pending
+      auto: false
+    - id: P03-05
+      type: code
+      title: Построить безопасный импорт с staging-таблицей
+      status: pending
+      auto: false
+    - id: P03-06
+      type: code
+      title: Реализовать идемпотентный upsert
+      status: pending
+      auto: false
+    - id: P03-07
+      type: code
+      title: Реализовать дедупликацию объектов
+      status: pending
+      auto: false
+    - id: P03-08
+      type: mixed
+      title: Нормализовать адреса и географию
+      status: pending
+      auto: false
+    - id: P03-09
+      type: code
+      title: Нормализовать цены и коммерческие условия
+      status: pending
+      auto: false
+    - id: P03-10
+      type: code
+      title: Добавить дату проверки и протухание
+      status: pending
+      auto: false
+    - id: P03-11
+      type: mixed
+      title: Создать реестр прав на контент
+      status: pending
+      auto: false
+    - id: P03-12
+      type: code
+      title: Создать медиа-хранилище с внутренними ID
+      status: pending
+      auto: false
+    - id: P03-13
+      type: code
+      title: Реализовать безопасную загрузку медиа
+      status: pending
+      auto: false
+    - id: P03-14
+      type: mixed
+      title: Построить очередь первичного обогащения топ-100
+      status: pending
+      auto: false
+    - id: P03-15
+      type: mixed
+      title: Расширить обогащение на весь активный каталог
+      status: pending
+      auto: false
+    - id: P03-16
+      type: code
+      title: Реализовать контроль аномалий импорта
+      status: pending
+      auto: false
+    - id: P03-17
+      type: code
+      title: Настроить расписание и мониторинг свежести
+      status: pending
+      auto: false
+    - id: P03-18
+      type: code
+      title: Реализовать архивацию без массовых 404
+      status: pending
+      auto: false
+    - id: P03-19
+      type: code
+      title: Создать админскую очередь качества
+      status: pending
+      auto: false
+    - id: P03-20
+      type: mixed
+      title: Зафиксировать SLA качества каталога
+      status: pending
+      auto: false
+  P04:
+    title: Блок P04
+    owner: kimi_code
+    tasks:
+    - id: P04-01
+      type: mixed
+      title: Сформировать визуальные принципы и дизайн-токены
+      status: pending
+      auto: false
+    - id: P04-02
+      type: mixed
+      title: Обновить логотип и фирменные носители без потери узнаваемости
+      status: pending
+      auto: false
+    - id: P04-03
+      type: code
+      title: Создать библиотеку базовых компонентов
+      status: pending
+      auto: false
+    - id: P04-04
+      type: mixed
+      title: Спроектировать карточку объекта для списка
+      status: pending
+      auto: false
+    - id: P04-05
+      type: mixed
+      title: Спроектировать первый экран главной
+      status: pending
+      auto: false
+    - id: P04-06
+      type: mixed
+      title: Спроектировать каталог desktop/mobile
+      status: pending
+      auto: false
+    - id: P04-07
+      type: mixed
+      title: Спроектировать полную карточку объекта
+      status: pending
+      auto: false
+    - id: P04-08
+      type: mixed
+      title: Спроектировать сравнение и подборку
+      status: pending
+      auto: false
+    - id: P04-09
+      type: mixed
+      title: Спроектировать формы и состояния ошибок
+      status: pending
+      auto: false
+    - id: P04-10
+      type: code
+      title: Создать motion- и responsive-стандарт
+      status: pending
+      auto: false
+    - id: P04-11
+      type: mixed
+      title: Провести UX-тест концептов до массовой разработки
+      status: pending
+      auto: false
+    - id: P04-12
+      type: mixed
+      title: Заморозить дизайн-гайд и критерии визуальной приёмки
+      status: pending
+      auto: false
+  P05:
+    title: Блок P05
+    owner: kimi_code
+    tasks:
+    - id: P05-01
+      type: code
+      title: Реализовать семантический layout
+      status: pending
+      auto: false
+    - id: P05-02
+      type: code
+      title: Перестроить header и мегаменю
+      status: pending
+      auto: false
+    - id: P05-03
+      type: code
+      title: Реализовать мобильную навигацию
+      status: pending
+      auto: false
+    - id: P05-04
+      type: code
+      title: Внедрить хлебные крошки на всех страницах
+      status: pending
+      auto: false
+    - id: P05-05
+      type: code
+      title: Перестроить footer
+      status: pending
+      auto: false
+    - id: P05-06
+      type: code
+      title: Создать полезную 404
+      status: pending
+      auto: false
+    - id: P05-07
+      type: code
+      title: Создать системные empty/error/offline состояния
+      status: pending
+      auto: false
+    - id: P05-08
+      type: mixed
+      title: Исправить счётчики доверия
+      status: pending
+      auto: false
+    - id: P05-09
+      type: code
+      title: Создать SEO-метаданные как серверный модуль
+      status: pending
+      auto: false
+    - id: P05-10
+      type: code
+      title: Настроить robots и sitemap по окружениям
+      status: pending
+      auto: false
+    - id: P05-11
+      type: code
+      title: Добавить нормализацию URL
+      status: pending
+      auto: false
+    - id: P05-12
+      type: code
+      title: Обеспечить критический контент без JavaScript
+      status: pending
+      auto: false
+  P06:
+    title: Блок P06
+    owner: kimi_code
+    tasks:
+    - id: P06-01
+      type: code
+      title: Реализовать быстрый подбор на первом экране
+      status: pending
+      auto: false
+    - id: P06-02
+      type: mixed
+      title: Сформировать блок подтверждённого доверия
+      status: pending
+      auto: false
+    - id: P06-03
+      type: code
+      title: Добавить рекомендуемые объекты по правилам
+      status: pending
+      auto: false
+    - id: P06-04
+      type: code
+      title: Реализовать путь арендатора
+      status: pending
+      auto: false
+    - id: P06-05
+      type: code
+      title: Реализовать путь собственника
+      status: pending
+      auto: false
+    - id: P06-06
+      type: code
+      title: Реализовать путь инвестора
+      status: pending
+      auto: false
+    - id: P06-07
+      type: mixed
+      title: Переработать блок услуг по выгодам
+      status: pending
+      auto: false
+    - id: P06-08
+      type: code
+      title: Встроить калькуляторы без перегруза
+      status: pending
+      auto: false
+    - id: P06-09
+      type: code
+      title: Добавить экспертный контент и аналитику
+      status: pending
+      auto: false
+    - id: P06-10
+      type: mixed
+      title: Встроить реальные кейсы и отзывы
+      status: pending
+      auto: false
+    - id: P06-11
+      type: code
+      title: Настроить последовательность CTA на главной
+      status: pending
+      auto: false
+    - id: P06-12
+      type: code
+      title: Провести A/B-готовность главной
+      status: pending
+      auto: false
+  P07:
+    title: Блок P07
+    owner: kimi_code
+    tasks:
+    - id: P07-01
+      type: code
+      title: Создать единый query model каталога
+      status: pending
+      auto: false
+    - id: P07-02
+      type: code
+      title: Оптимизировать API выдачи
+      status: pending
+      auto: false
+    - id: P07-03
+      type: code
+      title: Реализовать фильтр типа объекта
+      status: pending
+      auto: false
+    - id: P07-04
+      type: code
+      title: Реализовать географический фильтр
+      status: pending
+      auto: false
+    - id: P07-05
+      type: code
+      title: Реализовать диапазон площади
+      status: pending
+      auto: false
+    - id: P07-06
+      type: code
+      title: Реализовать диапазон цены
+      status: pending
+      auto: false
+    - id: P07-07
+      type: code
+      title: Добавить технические фильтры
+      status: pending
+      auto: false
+    - id: P07-08
+      type: code
+      title: Добавить сортировку
+      status: pending
+      auto: false
+    - id: P07-09
+      type: code
+      title: Добавить счётчик и динамическое обновление
+      status: pending
+      auto: false
+    - id: P07-10
+      type: code
+      title: Реализовать активные фильтры и сброс
+      status: pending
+      auto: false
+    - id: P07-11
+      type: code
+      title: Реализовать bottom sheet мобильных фильтров
+      status: pending
+      auto: false
+    - id: P07-12
+      type: code
+      title: Добавить полнотекстовый поиск
+      status: pending
+      auto: false
+    - id: P07-13
+      type: code
+      title: Добавить поисковые подсказки
+      status: pending
+      auto: false
+    - id: P07-14
+      type: code
+      title: Реализовать пагинацию или “Показать ещё”
+      status: pending
+      auto: false
+    - id: P07-15
+      type: code
+      title: Сохранять состояние при возврате
+      status: pending
+      auto: false
+    - id: P07-16
+      type: code
+      title: Реализовать переключение список/сетка
+      status: pending
+      auto: false
+    - id: P07-17
+      type: code
+      title: Синхронизировать карту и список
+      status: pending
+      auto: false
+    - id: P07-18
+      type: code
+      title: Оптимизировать загрузку карты
+      status: pending
+      auto: false
+    - id: P07-19
+      type: code
+      title: Добавить доступную альтернативу карте
+      status: pending
+      auto: false
+    - id: P07-20
+      type: mixed
+      title: Реализовать карту 2.0 со слоями
+      status: pending
+      auto: false
+    - id: P07-21
+      type: code
+      title: Добавить сохранение поиска из каталога
+      status: pending
+      auto: false
+    - id: P07-22
+      type: code
+      title: Создать осмысленное пустое состояние
+      status: pending
+      auto: false
+    - id: P07-23
+      type: code
+      title: Настроить индексацию фасетов по whitelist
+      status: pending
+      auto: false
+    - id: P07-24
+      type: code
+      title: Нагрузочно приёмочно проверить каталог
+      status: pending
+      auto: false
+  P08:
+    title: Блок P08
+    owner: kimi_code
+    tasks:
+    - id: P08-01
+      type: code
+      title: Собрать серверную карточку v1
+      status: pending
+      auto: false
+    - id: P08-02
+      type: code
+      title: Реализовать доступную галерею
+      status: pending
+      auto: false
+    - id: P08-03
+      type: code
+      title: Добавить планировки и документы
+      status: pending
+      auto: false
+    - id: P08-04
+      type: mixed
+      title: Добавить видеообзор
+      status: pending
+      auto: false
+    - id: P08-05
+      type: code
+      title: Реализовать блок полной стоимости
+      status: pending
+      auto: false
+    - id: P08-06
+      type: code
+      title: Реализовать технический паспорт
+      status: pending
+      auto: false
+    - id: P08-07
+      type: code
+      title: Добавить блок локации
+      status: pending
+      auto: false
+    - id: P08-08
+      type: code
+      title: Добавить проверку объекта
+      status: pending
+      auto: false
+    - id: P08-09
+      type: mixed
+      title: Добавить контактного эксперта
+      status: pending
+      auto: false
+    - id: P08-10
+      type: code
+      title: Реализовать заявку на просмотр в контексте объекта
+      status: pending
+      auto: false
+    - id: P08-11
+      type: code
+      title: Добавить избранное и сравнение в карточку
+      status: pending
+      auto: false
+    - id: P08-12
+      type: code
+      title: Добавить мобильную sticky-панель действий
+      status: pending
+      auto: false
+    - id: P08-13
+      type: code
+      title: Реализовать похожие объекты
+      status: pending
+      auto: false
+    - id: P08-14
+      type: code
+      title: Добавить историю изменения цены
+      status: pending
+      auto: false
+    - id: P08-15
+      type: code
+      title: Реализовать share-ссылку карточки
+      status: pending
+      auto: false
+    - id: P08-16
+      type: code
+      title: Реализовать PDF-предложение
+      status: pending
+      auto: false
+    - id: P08-17
+      type: code
+      title: Реализовать подборку в PDF для совместного решения
+      status: pending
+      auto: false
+    - id: P08-18
+      type: mixed
+      title: Провести полный аудит карточки перед rollout
+      status: pending
+      auto: false
+  P09:
+    title: Блок P09
+    owner: kimi_code
+    tasks:
+    - id: P09-01
+      type: code
+      title: Создать домен избранного
+      status: pending
+      auto: false
+    - id: P09-02
+      type: code
+      title: Реализовать гостевое избранное
+      status: pending
+      auto: false
+    - id: P09-03
+      type: code
+      title: Реализовать merge после входа
+      status: pending
+      auto: false
+    - id: P09-04
+      type: code
+      title: Создать страницу избранного
+      status: pending
+      auto: false
+    - id: P09-05
+      type: code
+      title: Добавить заметки к объектам
+      status: pending
+      auto: false
+    - id: P09-06
+      type: code
+      title: Создать домен сравнения
+      status: pending
+      auto: false
+    - id: P09-07
+      type: code
+      title: Создать таблицу сравнения
+      status: pending
+      auto: false
+    - id: P09-08
+      type: code
+      title: Добавить “только различия”
+      status: pending
+      auto: false
+    - id: P09-09
+      type: code
+      title: Добавить выделение лучших значений
+      status: pending
+      auto: false
+    - id: P09-10
+      type: code
+      title: Реализовать share сравнения
+      status: pending
+      auto: false
+    - id: P09-11
+      type: code
+      title: Создать домен сохранённых поисков
+      status: pending
+      auto: false
+    - id: P09-12
+      type: code
+      title: Реализовать алерты о новых объектах
+      status: pending
+      auto: false
+    - id: P09-13
+      type: code
+      title: Добавить управление подписками и отписку
+      status: pending
+      auto: false
+    - id: P09-14
+      type: code
+      title: Реализовать регистрацию и вход
+      status: pending
+      auto: false
+    - id: P09-15
+      type: code
+      title: Создать профиль арендатора
+      status: pending
+      auto: false
+    - id: P09-16
+      type: code
+      title: Создать историю заявок
+      status: pending
+      auto: false
+    - id: P09-17
+      type: code
+      title: Добавить уведомления в ЛК
+      status: pending
+      auto: false
+    - id: P09-18
+      type: mixed
+      title: Реализовать экспорт и удаление аккаунта
+      status: pending
+      auto: false
+    - id: P09-19
+      type: code
+      title: Реализовать адаптивный ЛК
+      status: pending
+      auto: false
+    - id: P09-20
+      type: code
+      title: Проверить приватность и согласованность ЛК
+      status: pending
+      auto: false
+  P10:
+    title: Блок P10
+    owner: kimi_code
+    tasks:
+    - id: P10-01
+      type: code
+      title: Создать единую модель CTA
+      status: pending
+      auto: false
+    - id: P10-02
+      type: code
+      title: Создать универсальную форму заявки
+      status: pending
+      auto: false
+    - id: P10-03
+      type: mixed
+      title: Добавить раздельные согласия
+      status: pending
+      auto: false
+    - id: P10-04
+      type: code
+      title: Реализовать идемпотентный intake заявок
+      status: pending
+      auto: false
+    - id: P10-05
+      type: mixed
+      title: Интегрировать CRM
+      status: pending
+      auto: false
+    - id: P10-06
+      type: code
+      title: Добавить server-side lead_success
+      status: pending
+      auto: false
+    - id: P10-07
+      type: mixed
+      title: Реализовать кликабельный телефон и подмену номеров
+      status: pending
+      auto: false
+    - id: P10-08
+      type: code
+      title: Добавить мессенджеры с deep link
+      status: pending
+      auto: false
+    - id: P10-09
+      type: code
+      title: Создать форму оценки объекта собственника
+      status: pending
+      auto: false
+    - id: P10-10
+      type: code
+      title: Добавить многошаговый подбор
+      status: pending
+      auto: false
+    - id: P10-11
+      type: code
+      title: Реализовать антиспам без вреда доступности
+      status: pending
+      auto: false
+    - id: P10-12
+      type: mixed
+      title: Настроить уведомления дежурной команде
+      status: pending
+      auto: false
+    - id: P10-13
+      type: code
+      title: Добавить thank-you сценарии
+      status: pending
+      auto: false
+    - id: P10-14
+      type: code
+      title: Создать reconciliation заявок
+      status: pending
+      auto: false
+    - id: P10-15
+      type: code
+      title: Ограничить AI-помощника инструментами
+      status: pending
+      auto: false
+    - id: P10-16
+      type: code
+      title: Реализовать честный интерфейс AI-помощника
+      status: pending
+      auto: false
+    - id: P10-17
+      type: mixed
+      title: Настроить оценку качества AI
+      status: pending
+      auto: false
+    - id: P10-18
+      type: mixed
+      title: Провести сквозной аудит конверсионного пути
+      status: pending
+      auto: false
+  P11:
+    title: Блок P11
+    owner: kimi_code
+    tasks:
+    - id: P11-01
+      type: mixed
+      title: Провести keyword/cluster аудит
+      status: pending
+      auto: false
+    - id: P11-02
+      type: mixed
+      title: Сформировать финальную карту URL
+      status: pending
+      auto: false
+    - id: P11-03
+      type: code
+      title: Реализовать редиректы объектов
+      status: pending
+      auto: false
+    - id: P11-04
+      type: code
+      title: Настроить canonical и пагинацию
+      status: pending
+      auto: false
+    - id: P11-05
+      type: code
+      title: Добавить Organization и WebSite JSON-LD
+      status: pending
+      auto: false
+    - id: P11-06
+      type: code
+      title: Добавить BreadcrumbList
+      status: pending
+      auto: false
+    - id: P11-07
+      type: code
+      title: Добавить разметку объекта
+      status: pending
+      auto: false
+    - id: P11-08
+      type: code
+      title: Добавить Article/VideoObject/BlogPosting
+      status: pending
+      auto: false
+    - id: P11-09
+      type: mixed
+      title: Создать матрицу index/follow/noindex
+      status: pending
+      auto: false
+    - id: P11-10
+      type: code
+      title: Создать базовый компонент SEO-контента
+      status: pending
+      auto: false
+    - id: P11-11
+      type: mixed
+      title: Запустить страницы по направлениям
+      status: pending
+      auto: false
+    - id: P11-12
+      type: mixed
+      title: Запустить страницы по районам
+      status: pending
+      auto: false
+    - id: P11-13
+      type: mixed
+      title: Запустить страницы по диапазонам площади
+      status: pending
+      auto: false
+    - id: P11-14
+      type: mixed
+      title: Запустить страницы по техническим сценариям
+      status: pending
+      auto: false
+    - id: P11-15
+      type: mixed
+      title: Создать страницу “Склад в Подмосковье”
+      status: pending
+      auto: false
+    - id: P11-16
+      type: mixed
+      title: Создать страницу “Производственные помещения”
+      status: pending
+      auto: false
+    - id: P11-17
+      type: mixed
+      title: Создать хаб для собственников
+      status: pending
+      auto: false
+    - id: P11-18
+      type: mixed
+      title: Создать хаб для инвесторов
+      status: pending
+      auto: false
+    - id: P11-19
+      type: code
+      title: Реализовать управление внутренними ссылками
+      status: pending
+      auto: false
+    - id: P11-20
+      type: code
+      title: Обновить sitemap по приоритетам
+      status: pending
+      auto: false
+    - id: P11-21
+      type: code
+      title: Провести предрелизный SEO-crawl
+      status: pending
+      auto: false
+    - id: P11-22
+      type: mixed
+      title: Настроить пострелизный SEO-мониторинг
+      status: pending
+      auto: false
+  P12:
+    title: Блок P12
+    owner: kimi_code
+    tasks:
+    - id: P12-01
+      type: mixed
+      title: Создать редакционный стандарт
+      status: pending
+      auto: false
+    - id: P12-02
+      type: code
+      title: Создать CMS кейсов
+      status: pending
+      auto: false
+    - id: P12-03
+      type: manual
+      title: Подготовить первые реальные кейсы
+      status: manual_required
+      auto: false
+    - id: P12-04
+      type: code
+      title: Создать страницу кейса и хаб
+      status: pending
+      auto: false
+    - id: P12-05
+      type: mixed
+      title: Создать систему отзывов
+      status: pending
+      auto: false
+    - id: P12-06
+      type: manual
+      title: Опубликовать проверенные отзывы
+      status: manual_required
+      auto: false
+    - id: P12-07
+      type: mixed
+      title: Создать экспертный FAQ
+      status: pending
+      auto: false
+    - id: P12-08
+      type: code
+      title: Создать CMS блога/аналитики
+      status: pending
+      auto: false
+    - id: P12-09
+      type: code
+      title: Реализовать шаблон аналитической статьи
+      status: pending
+      auto: false
+    - id: P12-10
+      type: mixed
+      title: Подготовить 24 недели контент-плана
+      status: pending
+      auto: false
+    - id: P12-11
+      type: mixed
+      title: Написать первые экспертные гиды
+      status: pending
+      auto: false
+    - id: P12-12
+      type: code
+      title: Создать калькулятор полной аренды
+      status: pending
+      auto: false
+    - id: P12-13
+      type: code
+      title: Создать калькулятор собственника
+      status: pending
+      auto: false
+    - id: P12-14
+      type: code
+      title: Создать аналитический data pipeline
+      status: pending
+      auto: false
+    - id: P12-15
+      type: mixed
+      title: Опубликовать обзор рынка
+      status: pending
+      auto: false
+    - id: P12-16
+      type: mixed
+      title: Добавить карточки команды и экспертизы
+      status: pending
+      auto: false
+    - id: P12-17
+      type: mixed
+      title: Создать центр доверия
+      status: pending
+      auto: false
+    - id: P12-18
+      type: code
+      title: Настроить регулярную актуализацию контента
+      status: pending
+      auto: false
+  P13:
+    title: Блок P13
+    owner: kimi_code
+    tasks:
+    - id: P13-01
+      type: code
+      title: Зафиксировать performance budgets
+      status: pending
+      auto: false
+    - id: P13-02
+      type: code
+      title: Построить карту загрузки ресурсов
+      status: pending
+      auto: false
+    - id: P13-03
+      type: code
+      title: Оптимизировать критические изображения
+      status: pending
+      auto: false
+    - id: P13-04
+      type: code
+      title: Оптимизировать шрифты
+      status: pending
+      auto: false
+    - id: P13-05
+      type: code
+      title: Уменьшить и разделить JavaScript
+      status: pending
+      auto: false
+    - id: P13-06
+      type: code
+      title: Оптимизировать CSS и критический рендеринг
+      status: pending
+      auto: false
+    - id: P13-07
+      type: code
+      title: Настроить серверный кеш и CDN
+      status: pending
+      auto: false
+    - id: P13-08
+      type: code
+      title: Оптимизировать API и БД
+      status: pending
+      auto: false
+    - id: P13-09
+      type: code
+      title: Ограничить third-party скрипты
+      status: pending
+      auto: false
+    - id: P13-10
+      type: code
+      title: Оптимизировать INP
+      status: pending
+      auto: false
+    - id: P13-11
+      type: code
+      title: Устранить CLS
+      status: pending
+      auto: false
+    - id: P13-12
+      type: code
+      title: Добавить RUM Web Vitals
+      status: pending
+      auto: false
+    - id: P13-13
+      type: code
+      title: Провести нагрузочное и стресс-тестирование
+      status: pending
+      auto: false
+    - id: P13-14
+      type: mixed
+      title: Провести финальный CWV-аудит
+      status: pending
+      auto: false
+  P14:
+    title: Блок P14
+    owner: kimi_code
+    tasks:
+    - id: P14-01
+      type: code
+      title: Настроить автоматический accessibility gate
+      status: pending
+      auto: false
+    - id: P14-02
+      type: code
+      title: Исправить семантику и заголовки
+      status: pending
+      auto: false
+    - id: P14-03
+      type: code
+      title: Обеспечить полный keyboard доступ
+      status: pending
+      auto: false
+    - id: P14-04
+      type: code
+      title: Исправить видимый фокус и skip links
+      status: pending
+      auto: false
+    - id: P14-05
+      type: code
+      title: Обеспечить контраст и non-color cues
+      status: pending
+      auto: false
+    - id: P14-06
+      type: code
+      title: Исправить формы и ошибки
+      status: pending
+      auto: false
+    - id: P14-07
+      type: code
+      title: Сделать модальные окна и шторки доступными
+      status: pending
+      auto: false
+    - id: P14-08
+      type: mixed
+      title: Добавить meaningful alt и captions
+      status: pending
+      auto: false
+    - id: P14-09
+      type: code
+      title: Обеспечить reflow, zoom и target size
+      status: pending
+      auto: false
+    - id: P14-10
+      type: code
+      title: Поддержать reduced motion и управление анимацией
+      status: pending
+      auto: false
+    - id: P14-11
+      type: manual
+      title: Провести ручные NVDA/VoiceOver сценарии
+      status: manual_required
+      auto: false
+    - id: P14-12
+      type: mixed
+      title: Провести независимый WCAG 2.2 AA аудит
+      status: pending
+      auto: false
+  P15:
+    title: Блок P15
+    owner: kimi_code
+    tasks:
+    - id: P15-01
+      type: mixed
+      title: Провести threat modeling
+      status: pending
+      auto: false
+    - id: P15-02
+      type: code
+      title: Внедрить RBAC и принцип минимальных прав
+      status: pending
+      auto: false
+    - id: P15-03
+      type: code
+      title: Усилить сессии и cookies
+      status: pending
+      auto: false
+    - id: P15-04
+      type: mixed
+      title: Добавить MFA для администраторов
+      status: pending
+      auto: false
+    - id: P15-05
+      type: code
+      title: Защитить формы от CSRF/XSS/SQLi
+      status: pending
+      auto: false
+    - id: P15-06
+      type: code
+      title: Настроить security headers/CSP
+      status: pending
+      auto: false
+    - id: P15-07
+      type: verify
+      title: Настроить централизованный rate limiting
+      status: pending
+      auto: false
+    - id: P15-08
+      type: code
+      title: Защитить CRM webhooks и внутренние API
+      status: pending
+      auto: false
+    - id: P15-09
+      type: code
+      title: Усилить безопасность upload и медиа
+      status: pending
+      auto: false
+    - id: P15-10
+      type: mixed
+      title: Внедрить управление согласиями
+      status: pending
+      auto: false
+    - id: P15-11
+      type: code
+      title: Минимизировать ПДн в логах и аналитике
+      status: pending
+      auto: false
+    - id: P15-12
+      type: mixed
+      title: Утвердить политику хранения и удаления ПДн
+      status: pending
+      auto: false
+    - id: P15-13
+      type: code
+      title: Защитить AI от prompt injection и утечек
+      status: pending
+      auto: false
+    - id: P15-14
+      type: code
+      title: Проверить зависимости и supply chain
+      status: pending
+      auto: false
+    - id: P15-15
+      type: mixed
+      title: Настроить защищённое управление секретами
+      status: pending
+      auto: false
+    - id: P15-16
+      type: manual
+      title: Провести внешнее security-тестирование
+      status: manual_required
+      auto: false
+    - id: P15-17
+      type: mixed
+      title: Провести учения по инциденту
+      status: pending
+      auto: false
+    - id: P15-18
+      type: code
+      title: Установить security/privacy release gate
+      status: pending
+      auto: false
+  P16:
+    title: Блок P16
+    owner: kimi_code
+    tasks:
+    - id: P16-01
+      type: code
+      title: Составить traceability matrix
+      status: pending
+      auto: false
+    - id: P16-02
+      type: code
+      title: Создать кроссбраузерную матрицу
+      status: pending
+      auto: false
+    - id: P16-03
+      type: code
+      title: Провести функциональное регрессионное тестирование
+      status: pending
+      auto: false
+    - id: P16-04
+      type: mixed
+      title: Провести тест контента и данных
+      status: pending
+      auto: false
+    - id: P16-05
+      type: manual
+      title: Провести usability-тестирование MVP
+      status: manual_required
+      auto: false
+    - id: P16-06
+      type: code
+      title: Проверить формы под сбоями
+      status: pending
+      auto: false
+    - id: P16-07
+      type: code
+      title: Проверить SEO-миграцию в shadow режиме
+      status: pending
+      auto: false
+    - id: P16-08
+      type: mixed
+      title: Провести финальный accessibility regression
+      status: pending
+      auto: false
+    - id: P16-09
+      type: code
+      title: Провести финальный performance regression
+      status: pending
+      auto: false
+    - id: P16-10
+      type: mixed
+      title: Провести security release candidate review
+      status: pending
+      auto: false
+    - id: P16-11
+      type: mixed
+      title: Заморозить релиз-кандидата
+      status: pending
+      auto: false
+    - id: P16-12
+      type: mixed
+      title: Провести генеральную репетицию миграции
+      status: pending
+      auto: false
+    - id: P16-13
+      type: manual
+      title: Подготовить go/no-go решение
+      status: manual_required
+      auto: false
+    - id: P16-14
+      type: mixed
+      title: Выполнить canary production rollout
+      status: pending
+      auto: false
+    - id: P16-15
+      type: mixed
+      title: Выполнить полное переключение
+      status: pending
+      auto: false
+    - id: P16-16
+      type: code
+      title: Выполнить пострелизный smoke
+      status: pending
+      auto: false
+    - id: P16-17
+      type: mixed
+      title: Провести D+1 контроль
+      status: pending
+      auto: false
+    - id: P16-18
+      type: code
+      title: Закрыть релизную документацию
+      status: pending
+      auto: false
+  P17:
+    title: Блок P17
+    owner: kimi_code
+    tasks:
+    - id: P17-01
+      type: mixed
+      title: Вести расширенный мониторинг первые 14 дней
+      status: pending
+      auto: false
+    - id: P17-02
+      type: mixed
+      title: Собрать 28-дневное field-окно
+      status: pending
+      auto: false
+    - id: P17-03
+      type: mixed
+      title: Провести D+7 SEO-контроль
+      status: pending
+      auto: false
+    - id: P17-04
+      type: mixed
+      title: Провести D+28 SEO-оценку
+      status: pending
+      auto: false
+    - id: P17-05
+      type: code
+      title: Проанализировать продуктовую воронку
+      status: pending
+      auto: false
+    - id: P17-06
+      type: mixed
+      title: Настроить качество обработки лидов
+      status: pending
+      auto: false
+    - id: P17-07
+      type: mixed
+      title: Запустить приоритизированные эксперименты
+      status: pending
+      auto: false
+    - id: P17-08
+      type: manual
+      title: Провести повторный независимый UX/tech аудит
+      status: manual_required
+      auto: false
+    - id: P17-09
+      type: mixed
+      title: Пересчитать итоговый рейтинг
+      status: pending
+      auto: false
+    - id: P17-10
+      type: mixed
+      title: Закрыть остаточный gap до 85
+      status: pending
+      auto: false
+    - id: P17-11
+      type: code
+      title: Ввести ежемесячный контроль удержания 85+
+      status: pending
+      auto: false
+    - id: P17-12
+      type: mixed
+      title: Проводить квартальный повторный аудит
+      status: pending
+      auto: false
+  P18:
+    title: Блок P18
+    owner: kimi_code
+    tasks:
+    - id: P18-01
+      type: mixed
+      title: Оценить целесообразность PWA
+      status: pending
+      auto: false
+    - id: P18-02
+      type: code
+      title: Добавить безопасный Web App Manifest
+      status: pending
+      auto: false
+    - id: P18-03
+      type: code
+      title: Внедрить контролируемый service worker
+      status: pending
+      auto: false
+    - id: P18-04
+      type: code
+      title: Добавить offline-подборки
+      status: pending
+      auto: false
+    - id: P18-05
+      type: mixed
+      title: Спроектировать кабинет собственника
+      status: pending
+      auto: false
+    - id: P18-06
+      type: mixed
+      title: Реализовать верификацию собственника
+      status: pending
+      auto: false
+    - id: P18-07
+      type: code
+      title: Добавить dashboard объекта собственника
+      status: pending
+      auto: false
+    - id: P18-08
+      type: code
+      title: Добавить запросы на обновление объекта
+      status: pending
+      auto: false
+    - id: P18-09
+      type: code
+      title: Создать партнёрский виджет подбора
+      status: pending
+      auto: false
+    - id: P18-10
+      type: code
+      title: Добавить партнёрскую аналитику без утечек
+      status: pending
+      auto: false
+    - id: P18-11
+      type: code
+      title: Настроить API для будущих интеграций
+      status: pending
+      auto: false
+    - id: P18-12
+      type: mixed
+      title: Провести повторный аудит после новых функций
+      status: pending
+      auto: false
+agents:
+  coordinator: {}
+  builder: {}
+  tester: {}
+  watcher: {}
+  seo: {}
+  content: {}
+  devops: {}
+  analyst: {}

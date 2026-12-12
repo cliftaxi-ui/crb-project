@@ -1,0 +1,62 @@
+updated_at: '2026-12-12'
+source_plan: /opt/crb/program85/plan.yaml
+pending:
+- id: P00-06
+  type: code
+  title: Снять инвентарь текущей архитектуры
+  priority: P0
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+- id: P11-09
+  type: code
+  title: Создать матрицу index/follow/noindex
+  priority: P0
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+- id: P12-18
+  type: code
+  title: Настроить регулярную актуализацию контента
+  priority: P1
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+- id: P15-04
+  type: code
+  title: Добавить MFA для администраторов
+  priority: P0
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+- id: P15-07
+  type: code
+  title: Настроить централизованный rate limiting
+  priority: P0
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+- id: P15-17
+  type: code
+  title: Провести учения по инциденту
+  priority: P0
+  dependencies: []
+  status: pending
+  assigned_to: kimi_code
+  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+in_progress: []
+done:
+- id: P01-01
+  type: verify
+  result: success
+  notes: smoke 6/6
+- id: P16-01
+  type: verify
+  result: success
+  notes: smoke 6/6
+failed: []
