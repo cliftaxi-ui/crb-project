@@ -1,62 +1,2420 @@
-updated_at: '2026-12-12'
-source_plan: /opt/crb/program85/plan.yaml
 pending:
-- id: P00-06
+- id: B-01
   type: code
-  title: Снять инвентарь текущей архитектуры
-  priority: P0
-  dependencies: []
+  title: Добавить фильтр «Только с фото» в каталог
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
-- id: P11-09
-  type: code
-  title: Создать матрицу index/follow/noindex
-  priority: P0
   dependencies: []
+- id: B-02
+  type: code
+  title: Добавить фильтр «Только от собственника»
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
-- id: P12-18
-  type: code
-  title: Настроить регулярную актуализацию контента
-  priority: P1
   dependencies: []
+- id: B-03
+  type: code
+  title: Добавить сортировку по дате добавления
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
-- id: P15-04
-  type: code
-  title: Добавить MFA для администраторов
-  priority: P0
   dependencies: []
+- id: B-04
+  type: code
+  title: Добавить сортировку по популярности
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
-- id: P15-07
-  type: code
-  title: Настроить централизованный rate limiting
-  priority: P0
   dependencies: []
+- id: B-05
+  type: code
+  title: 'Добавить быстрые фильтры (чипы): «до 500 м²», «500-1000 м²», «1000+ м²»'
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
-- id: P15-17
-  type: code
-  title: Провести учения по инциденту
-  priority: P0
   dependencies: []
+- id: B-06
+  type: code
+  title: 'Добавить быстрые фильтры: «до 100 000 ₽», «100-300 тыс.», «300+ тыс.»'
+  agent: builder
+  category: Каталог
   status: pending
   assigned_to: kimi_code
-  note: Требует генерации кода Kimi Code; run-команды добавляются отдельной задачей
+  dependencies: []
+- id: B-07
+  type: code
+  title: 'Добавить быстрые фильтры: «С отоплением», «Без отопления»'
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-08
+  type: code
+  title: 'Добавить быстрые фильтры: «1 этаж», «2+ этажа»'
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-09
+  type: code
+  title: Добавить сохранение фильтров в URL
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-10
+  type: code
+  title: Добавить кнопку «Сбросить все фильтры»
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-11
+  type: code
+  title: Добавить счётчик результатов в реальном времени
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-12
+  type: code
+  title: Добавить пагинацию «Загрузить ещё» вместо страниц
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-13
+  type: code
+  title: Добавить ленивую загрузку фото в списке
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-14
+  type: code
+  title: Добавить skeleton loading при загрузке
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-15
+  type: code
+  title: Добавить анимацию появления карточек
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-16
+  type: code
+  title: Добавить hover эффект на карточки
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-17
+  type: code
+  title: Добавить кнопку «В избранное» на карточке в списке
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-18
+  type: code
+  title: Добавить кнопку «В сравнение» на карточке в списке
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-19
+  type: code
+  title: Добавить бейдж «Новый» на свежих объектах (< 7 дней)
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-20
+  type: code
+  title: Добавить бейдж «Проверенный» на верифицированных
+  agent: builder
+  category: Каталог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-21
+  type: code
+  title: Добавить галерею с зумом на фото
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-22
+  type: code
+  title: Добавить видео в карточку (если есть)
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-23
+  type: code
+  title: Добавить 3D-панораму (если есть)
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-24
+  type: code
+  title: Добавить планировку в PDF
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-25
+  type: code
+  title: Добавить схему расположения на этаже
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-26
+  type: code
+  title: Добавить блок «Расположение» с картой
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-27
+  type: code
+  title: Добавить блок «Инфраструктура рядом»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-28
+  type: code
+  title: Добавить блок «Транспортная доступность»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-29
+  type: code
+  title: Добавить расчёт времени до МКАД
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-30
+  type: code
+  title: Добавить расчёт времени до метро
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-31
+  type: code
+  title: Добавить блок «Похожие объекты» (6 штук)
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-32
+  type: code
+  title: Добавить блок «Объекты рядом» на карте
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-33
+  type: code
+  title: Добавить кнопку «Поделиться» (соцсети, мессенджеры)
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-34
+  type: code
+  title: Добавить кнопку «Скачать PDF»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-35
+  type: code
+  title: Добавить кнопку «Распечатать»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-36
+  type: code
+  title: Добавить форму «Задать вопрос» на карточке
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-37
+  type: code
+  title: Добавить форму «Записаться на просмотр»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-38
+  type: code
+  title: Добавить виджет «Онлайн-консультант»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-39
+  type: code
+  title: Добавить историю просмотров (recently viewed)
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-40
+  type: code
+  title: Добавить «Возможно вас заинтересует»
+  agent: builder
+  category: Карточка объекта
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-41
+  type: code
+  title: Добавить страницу /favorites
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-42
+  type: code
+  title: Добавить страницу /compare
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-43
+  type: code
+  title: Добавить merge гостевого и серверного избранного
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-44
+  type: code
+  title: Добавить share-ссылку на подборку
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-45
+  type: code
+  title: Добавить отправку подборки на email
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-46
+  type: code
+  title: Добавить PDF-выгрузку подборки
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-47
+  type: code
+  title: Добавить сравнение до 4 объектов
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-48
+  type: code
+  title: Добавить таблицу сравнения с подсветкой лучшего
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-49
+  type: code
+  title: Добавить сохранение сравнения в PDF
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-50
+  type: code
+  title: Добавить кнопку «Запросить все объекты из подборки»
+  agent: builder
+  category: Избранное и сравнение
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-51
+  type: code
+  title: Добавить страницу /lk
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-52
+  type: code
+  title: Добавить регистрацию по email
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-53
+  type: code
+  title: Добавить вход через Telegram
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-54
+  type: code
+  title: Добавить профиль пользователя
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-55
+  type: code
+  title: Добавить историю заявок
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-56
+  type: code
+  title: Добавить историю просмотров в ЛК
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-57
+  type: code
+  title: Добавить сохранённые поиски
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-58
+  type: code
+  title: Добавить подписки на новые объекты
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-59
+  type: code
+  title: Добавить уведомления в ЛК
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-60
+  type: code
+  title: Добавить настройки уведомлений
+  agent: builder
+  category: ЛК и заявки
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-61
+  type: code
+  title: Добавить страницу /quiz (квиз подбора)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-62
+  type: code
+  title: Добавить страницу /calculator/rent
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-63
+  type: code
+  title: Добавить страницу /calculator/yield
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-64
+  type: code
+  title: Добавить страницу /calculator/move
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-65
+  type: code
+  title: Добавить страницу /map (полноэкранная карта)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-66
+  type: code
+  title: Добавить страницу /analytics (ставки рынка)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-67
+  type: code
+  title: Добавить страницу /cases (кейсы)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-68
+  type: code
+  title: Добавить страницу /reviews (отзывы)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-69
+  type: code
+  title: Добавить страницу /faq
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-70
+  type: code
+  title: Добавить страницу /blog
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-71
+  type: code
+  title: Добавить страницу /about
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-72
+  type: code
+  title: Добавить страницу /contacts
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-73
+  type: code
+  title: Добавить страницу /privacy
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-74
+  type: code
+  title: Добавить страницу /terms
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-75
+  type: code
+  title: Добавить страницу /sitemap (HTML)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-76
+  type: code
+  title: Добавить страницу 404 с поиском
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-77
+  type: code
+  title: Добавить страницу 500 с контактами
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-78
+  type: code
+  title: Добавить cookie consent баннер
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-79
+  type: code
+  title: Добавить возрастное ограничение (если нужно)
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: B-80
+  type: code
+  title: Добавить кнопку «Наверх» при скролле
+  agent: builder
+  category: Прочее
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-05
+  type: verify
+  title: Тест фильтров
+  agent: tester
+  category: Smoke тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-06
+  type: verify
+  title: Тест формы заявки
+  agent: tester
+  category: Smoke тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-07
+  type: verify
+  title: Тест страницы контактов
+  agent: tester
+  category: Smoke тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-08
+  type: verify
+  title: Тест 404 страницы
+  agent: tester
+  category: Smoke тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-11
+  type: verify
+  title: 'E2E: Поиск → Фильтр → Карточка → Заявка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-12
+  type: verify
+  title: 'E2E: Каталог → Избранное → Подборка → Email'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-13
+  type: verify
+  title: 'E2E: Каталог → Сравнение → PDF'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-14
+  type: verify
+  title: 'E2E: Регистрация → ЛК → Заявка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-15
+  type: verify
+  title: 'E2E: Квиз → Результат → Заявка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-16
+  type: verify
+  title: 'E2E: Калькулятор → Расчёт → Заявка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-17
+  type: verify
+  title: 'E2E: Карта → Фильтр → Карточка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-18
+  type: verify
+  title: 'E2E: Мобильная версия полный цикл'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-19
+  type: verify
+  title: 'E2E: SEO посадочная → Карточка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-20
+  type: verify
+  title: 'E2E: Блог → Каталог → Заявка'
+  agent: tester
+  category: E2E тесты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-21
+  type: verify
+  title: Тест LCP < 2.5с
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-22
+  type: verify
+  title: Тест INP < 200мс
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-23
+  type: verify
+  title: Тест CLS < 0.1
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-24
+  type: verify
+  title: Тест TTFB < 600мс
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-25
+  type: verify
+  title: Тест веса страницы < 1.5 МБ
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-26
+  type: verify
+  title: Тест количества запросов < 60
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-28
+  type: verify
+  title: Нагрузочный тест 1000 запросов
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-30
+  type: verify
+  title: Тест API p99 < 1000мс
+  agent: tester
+  category: Производительность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-31
+  type: verify
+  title: Тест контраста всех цветов
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-32
+  type: verify
+  title: Тест alt на всех изображениях
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-33
+  type: verify
+  title: Тест навигации с клавиатуры
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-34
+  type: verify
+  title: Тест ARIA атрибутов
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-35
+  type: verify
+  title: Тест форм (labels, errors)
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-36
+  type: verify
+  title: Тест skip-link
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-37
+  type: verify
+  title: Тест focus видимости
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-38
+  type: verify
+  title: Тест screen reader (NVDA)
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-39
+  type: verify
+  title: Тест screen reader (VoiceOver)
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: T-40
+  type: verify
+  title: Тест WCAG 2.2 AA полный аудит
+  agent: tester
+  category: Доступность
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-01
+  type: monitor
+  title: Мониторинг аптайма каждую минуту
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-02
+  type: monitor
+  title: Мониторинг API каждые 5 минут
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-03
+  type: monitor
+  title: Мониторинг SSL сертификата
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-04
+  type: monitor
+  title: Мониторинг домена
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-05
+  type: monitor
+  title: Мониторинг дискового пространства
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-06
+  type: monitor
+  title: Мониторинг CPU
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-07
+  type: monitor
+  title: Мониторинг памяти
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-08
+  type: monitor
+  title: Мониторинг PostgreSQL
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-09
+  type: monitor
+  title: Мониторинг nginx
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-10
+  type: monitor
+  title: Мониторинг Node.js процессов
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-11
+  type: monitor
+  title: Мониторинг бэкапов
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-12
+  type: monitor
+  title: Мониторинг DNS записей
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-13
+  type: monitor
+  title: Мониторинг CWV метрик
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-14
+  type: monitor
+  title: Мониторинг ошибок в логах
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-15
+  type: monitor
+  title: Мониторинг безопасности (фейлы входа)
+  agent: watcher
+  category: Мониторинг
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-16
+  type: monitor
+  title: 'Алерт: сайт недоступен 3 минуты'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-17
+  type: monitor
+  title: 'Алерт: API не отвечает'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-18
+  type: monitor
+  title: 'Алерт: SSL истекает через 30 дней'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-19
+  type: monitor
+  title: 'Алерт: диск > 90%'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-20
+  type: monitor
+  title: 'Алерт: CPU > 90% 10 минут'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-21
+  type: monitor
+  title: 'Алерт: память > 90%'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-22
+  type: monitor
+  title: 'Алерт: бэкап не делался 24 часа'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-23
+  type: monitor
+  title: 'Алерт: CWV просели'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-24
+  type: monitor
+  title: 'Алерт: ошибки в логах растут'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-25
+  type: monitor
+  title: 'Алерт: попытки взлома'
+  agent: watcher
+  category: Алерты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-26
+  type: monitor
+  title: Ежедневная сводка в Telegram
+  agent: watcher
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-27
+  type: monitor
+  title: Еженедельный отчёт
+  agent: watcher
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-28
+  type: monitor
+  title: Ежемесячный отчёт
+  agent: watcher
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-29
+  type: monitor
+  title: Отчёт при инциденте
+  agent: watcher
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: W-30
+  type: monitor
+  title: Годовой отчёт
+  agent: watcher
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-01
+  type: seo
+  title: Аудит всех title на сайте
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-02
+  type: seo
+  title: Аудит всех description
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-03
+  type: seo
+  title: Аудит всех H1
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-04
+  type: seo
+  title: Проверка canonical на всех страницах
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-05
+  type: seo
+  title: Проверка robots.txt
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-06
+  type: seo
+  title: Обновление sitemap.xml
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-07
+  type: seo
+  title: Удаление 404 из sitemap
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-08
+  type: seo
+  title: Удаление 301 из sitemap
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-09
+  type: seo
+  title: Добавление новых страниц в sitemap
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-10
+  type: seo
+  title: Проверка скорости индексации
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-11
+  type: seo
+  title: Проверка мобильной индексации
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-12
+  type: seo
+  title: Исправление дублей контента
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-13
+  type: seo
+  title: Исправление цепочек редиректов
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-14
+  type: seo
+  title: Настройка hreflang (если нужно)
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-15
+  type: seo
+  title: Оптимизация скорости для SEO
+  agent: seo
+  category: Техническое SEO
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-16
+  type: seo
+  title: Добавить Organization на всех страницах
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-17
+  type: seo
+  title: Добавить WebSite + SearchAction
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-18
+  type: seo
+  title: Добавить BreadcrumbList везде
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-19
+  type: seo
+  title: Добавить RealEstateListing на карточках
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-20
+  type: seo
+  title: Добавить Offer на карточках
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-21
+  type: seo
+  title: Добавить PostalAddress на карточках
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-22
+  type: seo
+  title: Добавить FAQPage на FAQ
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-23
+  type: seo
+  title: Добавить Review на отзывах
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-24
+  type: seo
+  title: Добавить Article на блоге
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-25
+  type: seo
+  title: Валидация Schema.org
+  agent: seo
+  category: Schema.org
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-26
+  type: seo
+  title: Создать /sklady/arenda/krasnogorsk
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-27
+  type: seo
+  title: Создать /sklady/arenda/khimki
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-28
+  type: seo
+  title: Создать /sklady/arenda/zelenograd
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-29
+  type: seo
+  title: Создать /sklady/arenda/istra
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-30
+  type: seo
+  title: Создать /sklady/arenda/solnechnogorsk
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-31
+  type: seo
+  title: Создать /sklady/arenda/volokolamsk
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-32
+  type: seo
+  title: Создать /sklady/arenda/klin
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-33
+  type: seo
+  title: Создать /sklady/arenda/zvenigorod
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-34
+  type: seo
+  title: Создать /sklady/arenda/odintsovo
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-35
+  type: seo
+  title: Создать /sklady/arenda/nahabino
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-36
+  type: seo
+  title: Создать /sklady/arenda/dedovsk
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-37
+  type: seo
+  title: Создать /sklady/arenda/tushino
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-38
+  type: seo
+  title: Создать /sklady/arenda/mitino
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-39
+  type: seo
+  title: Создать /sklady/arenda/svetlye-gory
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-40
+  type: seo
+  title: Создать /sklady/arenda/brehovo
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-41
+  type: seo
+  title: Создать /sklady/arenda/yurlovo
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-42
+  type: seo
+  title: Создать /sklady/arenda/snegiri
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-43
+  type: seo
+  title: Создать /sklady/arenda/putilkovo
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-44
+  type: seo
+  title: Создать /sklady/arenda/aristovo
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-45
+  type: seo
+  title: Создать /sklady/arenda/pavlovskaya-sloboda
+  agent: seo
+  category: Посадочные страницы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-46
+  type: seo
+  title: Создать /tipy/sklady
+  agent: seo
+  category: Типы объектов
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-47
+  type: seo
+  title: Создать /tipy/proizvodstva
+  agent: seo
+  category: Типы объектов
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-48
+  type: seo
+  title: Создать /tipy/avtoservisy
+  agent: seo
+  category: Типы объектов
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-49
+  type: seo
+  title: Создать /tipy/pischevye-proizvodstva
+  agent: seo
+  category: Типы объектов
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: S-50
+  type: seo
+  title: Создать /tipy/tsody
+  agent: seo
+  category: Типы объектов
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-01
+  type: content
+  title: Написать кейс «Склад 800 м² Красногорск за 5 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-02
+  type: content
+  title: Написать кейс «Производство 1200 м² Истра за 14 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-03
+  type: content
+  title: Написать кейс «Автосервис 300 м² Химки за 7 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-04
+  type: content
+  title: Написать кейс «Пищёвка 500 м² Зеленоград за 10 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-05
+  type: content
+  title: Написать кейс «Склад 2000 м² Солнечногорск за 21 день»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-06
+  type: content
+  title: Написать кейс «E-commerce фулфилмент 1000 м²»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-07
+  type: content
+  title: Написать кейс «Металлообработка с кран-балкой 800 м²»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-08
+  type: content
+  title: Написать кейс «Типография 400 м² переезд за 14 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-09
+  type: content
+  title: Написать кейс «Автосервис 200 м² открытие за 7 дней»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-10
+  type: content
+  title: Написать кейс «Склад 5000 м² BTS за 6 месяцев»
+  agent: content
+  category: Кейсы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-11
+  type: content
+  title: Собрать отзыв от логистической компании
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-12
+  type: content
+  title: Собрать отзыв от производственной компании
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-13
+  type: content
+  title: Собрать отзыв от e-commerce компании
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-14
+  type: content
+  title: Собрать отзыв от автосервиса
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-15
+  type: content
+  title: Собрать отзыв от типографии
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-16
+  type: content
+  title: Собрать отзыв от пищёвого производства
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-17
+  type: content
+  title: Собрать отзыв от фулфилмента
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-18
+  type: content
+  title: Собрать отзыв от металлообработки
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-19
+  type: content
+  title: Собрать отзыв от строительной компании
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-20
+  type: content
+  title: Собрать отзыв от оптовой компании
+  agent: content
+  category: Отзывы
+  status: manual_required
+  assigned_to: manual
+  dependencies: []
+- id: C-21
+  type: content
+  title: Статья «Как выбрать склад для e-commerce»
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-22
+  type: content
+  title: 'Статья «Ставки на склады класса C: где дешевле»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-23
+  type: content
+  title: 'Статья «Субаренда склада: 5 условий»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-24
+  type: content
+  title: 'Статья «Склад 100 м² vs 500 м²: считаем стоимость»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-25
+  type: content
+  title: Статья «Высота потолков влияет на ставку»
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-26
+  type: content
+  title: 'Статья «Ж/Д ветка на складе: когда окупается»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-27
+  type: content
+  title: Статья «Холодный или тёплый склад для пищёвки»
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-28
+  type: content
+  title: Статья «Индекс агломерации за месяц»
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-29
+  type: content
+  title: 'Статья «Красногорск vs Химки: сравнение»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-30
+  type: content
+  title: 'Статья «Электрическая мощность: как не ошибиться»'
+  agent: content
+  category: Блог
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-31
+  type: content
+  title: 'FAQ: Сколько стоит аренда склада в Москве?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-32
+  type: content
+  title: 'FAQ: Какие дополнительные расходы кроме аренды?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-33
+  type: content
+  title: 'FAQ: Что такое OPEX?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-34
+  type: content
+  title: 'FAQ: Какой минимальный срок аренды?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-35
+  type: content
+  title: 'FAQ: Можно ли получить каникулы?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-36
+  type: content
+  title: 'FAQ: Как работает индексация?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-37
+  type: content
+  title: 'FAQ: Что такое обеспечительный платёж?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-38
+  type: content
+  title: 'FAQ: Можно ли субарендовать?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-39
+  type: content
+  title: 'FAQ: Какие документы нужны для аренды?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: C-40
+  type: content
+  title: 'FAQ: Как быстро можно заехать?'
+  agent: content
+  category: FAQ
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-01
+  type: infra
+  title: Настроить бэкап БД каждые 6 часов
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-02
+  type: infra
+  title: Настроить бэкап файлов каждые 6 часов
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-03
+  type: infra
+  title: Настроить бэкап конфигов каждый день
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-04
+  type: infra
+  title: Настроить бэкап на S3 (Яндекс.Облако)
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-05
+  type: infra
+  title: Настроить бэкап на S3 (Selectel)
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-06
+  type: infra
+  title: Проверить восстановление из бэкапа
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-07
+  type: infra
+  title: Настроить автоматическую проверку бэкапов
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-08
+  type: infra
+  title: Настроить алерт при ошибке бэкапа
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-09
+  type: infra
+  title: Настроить ротацию бэкапов (30 дней)
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-10
+  type: infra
+  title: Настроить шифрование бэкапов
+  agent: devops
+  category: Бэкапы
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-11
+  type: infra
+  title: Настроить GitHub Actions для тестов
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-12
+  type: infra
+  title: Настроить GitHub Actions для деплоя
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-13
+  type: infra
+  title: Настроить автоматический деплой на staging
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-14
+  type: infra
+  title: Настроить автоматический деплой на prod (по кнопке)
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-15
+  type: infra
+  title: Настроить rollback по кнопке
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-16
+  type: infra
+  title: Настроить health check после деплоя
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-17
+  type: infra
+  title: Настроить автоматический rollback при ошибке
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-18
+  type: infra
+  title: Настроить уведомление о деплое в Telegram
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-19
+  type: infra
+  title: Настроить версионирование релизов
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-20
+  type: infra
+  title: Настроить changelog автоматический
+  agent: devops
+  category: CI/CD
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-21
+  type: infra
+  title: Настроить CDN для статики
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-22
+  type: infra
+  title: Настроить CDN для фото
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-23
+  type: infra
+  title: Настроить кэширование nginx
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-24
+  type: infra
+  title: Настроить кэширование Redis
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-25
+  type: infra
+  title: Настроить балансировку (если нужно)
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-26
+  type: infra
+  title: Настроить автомасштабирование (если нужно)
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-27
+  type: infra
+  title: Обновить все зависимости npm
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-28
+  type: infra
+  title: Обновить все зависимости системные
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-29
+  type: infra
+  title: Настроить логирование централизованное
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: D-30
+  type: infra
+  title: Настроить мониторинг логов
+  agent: devops
+  category: Инфраструктура
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-01
+  type: analysis
+  title: Настроить сбор метрик трафика
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-02
+  type: analysis
+  title: Настроить сбор метрик конверсии
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-03
+  type: analysis
+  title: Настроить сбор метрик CWV
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-04
+  type: analysis
+  title: Настроить сбор метрик API
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-05
+  type: analysis
+  title: Настроить сбор метрик БД
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-06
+  type: analysis
+  title: Настроить сбор метрик сервера
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-07
+  type: analysis
+  title: Настроить сбор метрик SEO
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-08
+  type: analysis
+  title: Настроить сбор метрик контента
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-09
+  type: analysis
+  title: Настроить сбор метрик рекламы
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-10
+  type: analysis
+  title: Настроить сбор метрик email
+  agent: analyst
+  category: Метрики
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-11
+  type: analysis
+  title: Ежедневный отчёт трафик
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-12
+  type: analysis
+  title: Ежедневный отчёт заявки
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-13
+  type: analysis
+  title: Ежедневный отчёт CWV
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-14
+  type: analysis
+  title: Еженедельный отчёт SEO
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-15
+  type: analysis
+  title: Еженедельный отчёт контент
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-16
+  type: analysis
+  title: Еженедельный отчёт конверсия
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-17
+  type: analysis
+  title: Ежемесячный отчёт трафик
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-18
+  type: analysis
+  title: Ежемесячный отчёт заявки
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-19
+  type: analysis
+  title: Ежемесячный отчёт CWV
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-20
+  type: analysis
+  title: Ежемесячный отчёт SEO
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-21
+  type: analysis
+  title: Ежемесячный отчёт контент
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-22
+  type: analysis
+  title: Ежемесячный отчёт конверсия
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-23
+  type: analysis
+  title: Ежемесячный отчёт реклама
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-24
+  type: analysis
+  title: Ежемесячный отчёт email
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-25
+  type: analysis
+  title: Квартальный стратегический отчёт
+  agent: analyst
+  category: Отчёты
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-26
+  type: analysis
+  title: Анализ воронки конверсии
+  agent: analyst
+  category: Аналитика
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-27
+  type: analysis
+  title: Анализ источников трафика
+  agent: analyst
+  category: Аналитика
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-28
+  type: analysis
+  title: Анализ поведения на сайте
+  agent: analyst
+  category: Аналитика
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-29
+  type: analysis
+  title: Анализ эффективности посадочных
+  agent: analyst
+  category: Аналитика
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
+- id: A-30
+  type: analysis
+  title: Прогноз трафика на 3 месяца
+  agent: analyst
+  category: Аналитика
+  status: pending
+  assigned_to: kimi_code
+  dependencies: []
 in_progress: []
 done:
-- id: P01-01
+- completed_at: '2026-12-12T18:04:15+00:00'
+  id: P01-01
+  notes: smoke 6/6
+  result: success
   type: verify
+- completed_at: '2026-12-12T18:04:16+00:00'
+  id: P16-01
+  notes: smoke 6/6
+  result: success
+  type: verify
+- completed_at: '2026-12-12T18:25:15+00:00'
+  id: P00-06
+  notes: выполнено 1 команд (инвентарь архитектуры)
+  result: success
+  type: code
+- completed_at: '2026-12-12T18:25:15+00:00'
+  id: P11-09
+  notes: выполнено 1 команд (матрица index/noindex)
+  result: success
+  type: seo
+- completed_at: '2026-12-12T18:25:16+00:00'
+  id: P12-18
+  notes: cron пн 09:00 + content_refresh.sh установлены
+  result: success
+  type: content
+- completed_at: '2026-12-12T18:25:15+00:00'
+  id: P15-04
+  notes: дизайн MFA готов; внедрение требует approval
+  result: success
+  type: infra
+- completed_at: '2026-12-12T18:25:15+00:00'
+  id: P15-07
+  notes: дизайн rate limiting готов; применение требует approval
+  result: success
+  type: infra
+- completed_at: '2026-12-12T18:25:11+00:00'
+  id: P15-17
+  notes: сценарий учений готов
+  result: success
+  type: analysis
+- id: T-01
+  type: verify
+  completed_at: '2026-12-12T18:44:14+00:00'
   result: success
   notes: smoke 6/6
-- id: P16-01
+- id: T-02
   type: verify
+  completed_at: '2026-12-12T18:44:16+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-03
+  type: verify
+  completed_at: '2026-12-12T18:44:18+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-04
+  type: verify
+  completed_at: '2026-12-12T18:44:20+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-09
+  type: verify
+  completed_at: '2026-12-12T18:44:23+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-10
+  type: verify
+  completed_at: '2026-12-12T18:44:25+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-27
+  type: verify
+  completed_at: '2026-12-12T18:44:27+00:00'
+  result: success
+  notes: smoke 6/6
+- id: T-29
+  type: verify
+  completed_at: '2026-12-12T18:44:29+00:00'
   result: success
   notes: smoke 6/6
 failed: []
