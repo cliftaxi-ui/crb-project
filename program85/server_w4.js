@@ -50,6 +50,7 @@ const extendedCatalogReady = pool.query(
   .then(result => result.rows[0].count === 7)
   .catch(() => false)
 const app = express()
+app.disable('x-powered-by')
 // За Nginx: доверяем одному прокси-слою, чтобы req.ip = реальный IP клиента
 // (иначе rate-limit считал бы всех посетителей одним IP 127.0.0.1).
 app.set('trust proxy', 1)
@@ -994,11 +995,6 @@ app.get('/api/sitemap.xml', asyncRoute(async (_req, res) => {
   // node-pg: TIMESTAMPTZ -> Date, DATE -> строка 'YYYY-MM-DD'.
   const day = (v) => !v ? null : (v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10))
   const today = new Date().toISOString().slice(0, 10)
-  // P11: районные и направленческие посадочные страницы
-  for (const slug of 'krasnogorsk nahabino dedovsk mitino tushino zelenograd solnechnogorsk brekhovo yurlovo istra khimki svetlye-gory'.split(' ')) {
-    urls.push({ loc: `${SITE_ORIGIN}/districts/${slug}`, priority: '0.8', changefreq: 'weekly', lastmod: today })
-    urls.push({ loc: `${SITE_ORIGIN}/sklady/arenda/${slug}/`, priority: '0.8', changefreq: 'weekly', lastmod: today })
-  }
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly', lastmod: today },
     { loc: `${SITE_ORIGIN}/catalog`, priority: '0.9', changefreq: 'daily', lastmod: today },
@@ -1022,6 +1018,11 @@ app.get('/api/sitemap.xml', asyncRoute(async (_req, res) => {
       lastmod: day(r.updated_at) || day(r.published_at) || day(r.fetched_at) || day(r.created_at) || today,
     })),
   ]
+
+  // P11: районные и направленческие посадочные страницы
+  for (const slug of 'krasnogorsk nahabino dedovsk mitino tushino zelenograd solnechnogorsk brekhovo yurlovo istra khimki svetlye-gory'.split(' ')) {
+    urls.push({ loc: `${SITE_ORIGIN}/sklady/arenda/${slug}/`, priority: '0.8', changefreq: 'weekly', lastmod: today })
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
