@@ -1,0 +1,17 @@
+# Реестр доступов БЕЗ секретов. Пароли/токены — только в .env на сервере (chmod 600) или менеджере секретов.
+updated_at: "2026-12-12"
+environments:
+  production:
+    - {system: dns_reg_ru, account_id: TBD, owner: TBD, role: admin, mfa: TBD, last_verified: TBD, domain_expiry: "2027-11-17"}
+    - {system: vps_hosting, account_id: vdska_5.39.253.142, owner: TBD, role: root_ssh, mfa: TBD, last_verified: "2026-12-12"}
+    - {system: github_cliftaxi_ui, account_id: cliftaxi-ui/crb-project, owner: TBD, role: repo_admin, mfa: TBD, last_verified: TBD}
+    - {system: postgres_crb_db, account_id: crb_user, owner: backend, role: app_rw, mfa: n/a_localhost, last_verified: "2026-12-12"}
+    - {system: yandex_metrika_webmaster, account_id: "114766906", owner: TBD, role: owner, mfa: TBD, last_verified: TBD}
+    - {system: google_search_console, account_id: TBD, owner: TBD, role: owner, mfa: TBD, last_verified: TBD}
+    - {system: unisender, account_id: ID8429946, owner: Сергей, role: owner_free_plan, mfa: TBD, last_verified: "2026-12-10"}
+    - {system: smtp_mail_ru, account_id: vip-makler@list.ru, owner: Сергей, role: sender, mfa: app_password, last_verified: "2026-12-10"}
+    - {system: yandex_maps_js_api, account_id: "6adc64ce-...", owner: TBD, role: js_widget_key, mfa: n/a, last_verified: "2026-12-08"}
+    - {system: yandex_geocoder_http, account_id: MISSING, owner: TBD, role: server_key_needed, mfa: n/a, last_verified: "2026-12-08"}
+    - {system: telegram_bot, account_id: "@crb_vladimir_bot", owner: TBD, role: bot_admin, mfa: n/a, last_verified: "2026-12-06"}
+  staging:
+    - {system: staging_env, account_id: MISSING, owner: TBD, role: isolated_staging_needed, mfa: TBD, last_verified: TBD}

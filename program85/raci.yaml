@@ -1,0 +1,16 @@
+program: vip-makler-85
+version: 1
+updated_at: "2026-12-12"
+zones:
+  - {zone: product, owner: TBD, approver: TBD, deputy: TBD, sla: "24h", contact: TBD}
+  - {zone: design, owner: TBD, approver: product, deputy: TBD, sla: "48h", contact: TBD}
+  - {zone: frontend, owner: TBD, approver: product, deputy: TBD, sla: "24h", contact: TBD}
+  - {zone: backend, owner: TBD, approver: product, deputy: TBD, sla: "24h", contact: TBD}
+  - {zone: qa, owner: TBD, approver: product, deputy: TBD, sla: "24h", contact: TBD}
+  - {zone: seo, owner: TBD, approver: product, deputy: TBD, sla: "48h", contact: TBD}
+  - {zone: content, owner: TBD, approver: product, deputy: TBD, sla: "48h", contact: TBD}
+  - {zone: legal, owner: TBD, approver: owner, deputy: TBD, sla: "72h", contact: TBD}
+  - {zone: security, owner: TBD, approver: owner, deputy: TBD, sla: "24h", contact: TBD}
+  - {zone: devops, owner: TBD, approver: owner, deputy: TBD, sla: "4h", contact: TBD}
+  - {zone: sales, owner: TBD, approver: owner, deputy: TBD, sla: "4h_business", contact: TBD}
+  - {zone: data_owner, owner: TBD, approver: owner, deputy: TBD, sla: "24h", contact: TBD}

@@ -1,0 +1,7 @@
+version: 1
+risks:
+  - {id: R1, risk: mass_404_after_deploy, probability: medium, impact: critical, indicator: "4xx > 2% в sitemap-baseline", rollback_trigger: ">1% массовых 404", action: "rollback фронтенда"}
+  - {id: R2, risk: empty_catalog_import, probability: medium, impact: high, indicator: "новых записей <30% от прошлого пакета", rollback_trigger: "падение выдачи >30%", action: "блокировка пакета, восстановление из snapshot"}
+  - {id: R3, risk: avito_ip_ban, probability: high, impact: medium, indicator: "HTTP 403/429 в mass_runner.log", rollback_trigger: "403/429", action: "пауза 3600с, ротация прокси"}
+  - {id: R4, risk: lead_loss_smtp_limit, probability: medium, impact: critical, indicator: "failed в mail_recipients / leads без уведомления", rollback_trigger: ">5 ошибок отправки подряд", action: "переключение на резервный SMTP"}
+  - {id: R5, risk: broken_next_chunks, probability: medium, impact: critical, indicator: "ChunkLoadError / 404 css после build", rollback_trigger: "любой 404 на static/css при smoke", action: "чистая detached-сборка, рестарт pm2"}

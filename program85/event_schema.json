@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CRB Funnel Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event", "occurred_at", "route", "release", "correlation_id", "params"],
+  "properties": {
+    "event": {
+      "enum": ["catalog_view","filter_apply","object_view","favorite_add","favorite_remove","compare_add","compare_remove","share","lead_start","lead_submit","lead_success","lead_error","phone_click","messenger_click","ai_handoff","crm_status_change"]
+    },
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "route": {"type": "string", "pattern": "^/[^?#]*$"},
+    "release": {"type": "string", "minLength": 1, "maxLength": 40},
+    "correlation_id": {"type": "string", "pattern": "^[a-zA-Z0-9-]{8,64}$"},
+    "params": {
+      "type": "object",
+      "not": {
+        "anyOf": [
+          {"required": ["phone"]},
+          {"required": ["email"]},
+          {"required": ["name"]},
+          {"required": ["comment"]},
+          {"propertyNames": {"pattern": "^(\\+?7|8)[\\d\\s()-]{10,}$"}}
+        ]
+      },
+      "properties": {
+        "object_id": {"type": "string"},
+        "object_type": {"type": "string"},
+        "district": {"type": "string"},
+        "lead_id": {"type": "string"},
+        "error_code": {"type": "string"},
+        "filter_count": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
+}
