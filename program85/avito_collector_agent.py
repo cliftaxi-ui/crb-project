@@ -215,6 +215,8 @@ def item_to_row(item: dict) -> dict | None:
         return None
     url = urllib.request.urljoin("https://www.avito.ru", raw_url)
     title = re.sub(r"\s+", " ", str(item.get("title") or "")).strip()
+    if "/prodazha-" in url.lower() or re.search(r"\bпродажа\b|\bпродам\b", title.lower()):
+        return None
     desc = str(item.get("description") or "").strip()
     det = item.get("addressDetailed") or {}
     geo = item.get("geo") or {}
@@ -364,7 +366,7 @@ def run_live_batch(mode: str) -> dict:
             break
         with tempfile.TemporaryDirectory(prefix="avito_collector_") as tmp:
             env = dict(os.environ, AVITO_QUERY=q, AVITO_LOCATION_ID=loc,
-                       AVITO_PAGES=str(pages), AVITO_SAVE_ALL_RESPONSES="1", AVITO_TIMEOUT="30")
+                       AVITO_PAGES=str(pages), AVITO_SAVE_ALL_RESPONSES="1", AVITO_TIMEOUT="30", AVITO_CAPTURE_DIR=tmp)
             # Прокси опционально: если задан AVITO_PROXY, движок использует его; иначе прямой выход.
             try:
                 p = subprocess.run([PARSER_PY, str(PARSER_DIR / "main.py")], cwd=str(PARSER_DIR),
