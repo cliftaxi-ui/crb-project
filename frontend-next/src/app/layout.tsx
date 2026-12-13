@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
@@ -53,10 +53,11 @@ const websiteLd = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#1b5e20" };
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://vip-makler.online"),
   manifest: "/manifest.webmanifest",
-  themeColor: "#1b5e20",
   verification: { yandex: "36e353fa254cabad" },
   title: "Центр Развития Бизнеса — аренда и продажа складов в Москве и области",
   description:
