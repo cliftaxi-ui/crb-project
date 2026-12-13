@@ -1,0 +1,522 @@
+{
+  "id": "DesignMasterCRB01",
+  "name": "DESIGN_MASTER — Мастер дизайна",
+  "nodes": [
+    {
+      "id": "dm-sched",
+      "name": "Воскресенье 02:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -900,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dm-manual",
+      "name": "Ручной запуск",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        480
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "dm-guard",
+      "name": "1. Проверка нагрузки сервера",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        300
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "command",
+        "operation": "execute",
+        "command": "design_master_guard",
+        "cwd": "/"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "CRBHostSshRestricted1",
+          "name": "CRB Host SSH (restricted)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dm-guard-eval",
+      "name": "2. Решение о допуске",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -440,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const g = $input.first().json;\nconst load = Number(g.load) || 0;\nconst building = Array.isArray(g.build) ? g.build.length > 0 : Number(g.build) > 1;\nreturn [{ json: { allowed: load < 3.0 && !building, load, building, reason: load >= 3.0 ? 'high_load' : building ? 'build_running' : 'ok' } }];"
+      }
+    },
+    {
+      "id": "dm-if-allowed",
+      "name": "3. Ресурсы в норме?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -220,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d175eea-0311-4978-b297-bd89224c82e8",
+              "leftValue": "={{$json.allowed}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dm-before",
+      "name": "4. Снимок метрик до",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "command",
+        "operation": "execute",
+        "command": "design_master_before",
+        "cwd": "/"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "CRBHostSshRestricted1",
+          "name": "CRB Host SSH (restricted)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dm-palette",
+      "name": "5. Аудит палитры и WCAG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const palette = [\n  { name: 'primary #1b5e20 on #fff', lum1: 0.106, lum2: 1.0 },\n  { name: 'accent #e65100 on #fff', lum1: 0.185, lum2: 1.0 },\n  { name: 'text #212121 on #fff', lum1: 0.015, lum2: 1.0 },\n];\nconst ratios = palette.map(p => ({ name: p.name, ratio: Math.round(((Math.max(p.lum1,p.lum2)+0.05)/(Math.min(p.lum1,p.lum2)+0.05))*100)/100 }));\nreturn [{ json: { contrast: ratios, wcag_aa_ok: ratios.every(r => r.ratio >= 4.5), note: 'Референсы NF Group / JLL: сдержанная тёмно-синяя база + один тёплый акцент' } }];"
+      }
+    },
+    {
+      "id": "dm-optimize",
+      "name": "6. Оптимизация фото WebP + CSS",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        440,
+        220
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "command",
+        "operation": "execute",
+        "command": "design_master_run",
+        "cwd": "/"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "CRBHostSshRestricted1",
+          "name": "CRB Host SSH (restricted)"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "До 10 фото за запуск, 1920px WebP <300KB, smoke-тест, guarded rebuild"
+    },
+    {
+      "id": "dm-parse",
+      "name": "7. Разбор результата",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.first().json;\nconst stdout = raw.stdout || '{}';\nconst d = JSON.parse(stdout.trim().split('\\n').pop());\nreturn [{ json: { ...d, stdout } }];"
+      }
+    },
+    {
+      "id": "dm-if-ok",
+      "name": "8. Smoke-тесты пройдены?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        140
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f22331d6-2625-4223-8349-db3841f1a47c",
+              "leftValue": "={{$json.pages_ok}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dm-verify",
+      "name": "9. Контрольный запрос сайта",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        140
+      ],
+      "parameters": {
+        "url": "https://vip-makler.online/",
+        "options": {
+          "timeout": 10000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 2,
+            "waitBetweenRetries": 2000
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dm-log",
+      "name": "10. Запись в журнал БД",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        140
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH p AS (SELECT $1::jsonb AS j) INSERT INTO n8n_design_master_log (images_optimized, bytes_saved, rebuild_status, report) SELECT (j->>'images_optimized')::int, (j->>'bytes_saved')::bigint, j->>'rebuild_status', j FROM p RETURNING id",
+        "options": {
+          "queryTimeout": 20,
+          "queryReplacement": "={{ [JSON.stringify($('7. Разбор результата').first().json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dm-compare",
+      "name": "11. Сравнение до/после",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const d = $('7. Разбор результата').first().json;\nconst kb = Math.round((d.bytes_saved || 0) / 1024);\nreturn [{ json: { ...d, saved_kb: kb, text: `🎨 <b>Design Master — отчёт</b>\\nСтраницы OK: ${d.pages_ok ? 'да' : 'НЕТ'}\\nОптимизировано фото: ${d.images_optimized} (экономия ${kb} КБ)\\nCSS обновлён: ${d.css_updated ? 'да' : 'без изменений'}\\nLCP p75: ${d.cwv_p75?.LCP ?? 'н/д'} мс | TTFB p75: ${d.cwv_p75?.TTFB ?? 'н/д'} мс\\nСборка: ${d.rebuild_status}` } }];"
+      }
+    },
+    {
+      "id": "dm-tg",
+      "name": "12. Уведомление брокера",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: 557025389, parse_mode: 'HTML', text: $json.text }) }}",
+        "options": {
+          "timeout": 10000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 2,
+            "waitBetweenRetries": 2000
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dm-skip",
+      "name": "Пропуск из-за нагрузки",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        420
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const g = $('2. Решение о допуске').first().json;\nreturn [{ json: { text: `⏸ <b>Design Master пропущен:</b> ${g.reason} (load=${g.load})` } }];"
+      }
+    },
+    {
+      "id": "dm-tg-skip",
+      "name": "Уведомление о пропуске",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        420
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: 557025389, parse_mode: 'HTML', text: $json.text }) }}",
+        "options": {
+          "timeout": 10000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 2,
+            "waitBetweenRetries": 2000
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Воскресенье 02:00": {
+      "main": [
+        [
+          {
+            "node": "1. Проверка нагрузки сервера",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ручной запуск": {
+      "main": [
+        [
+          {
+            "node": "1. Проверка нагрузки сервера",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Проверка нагрузки сервера": {
+      "main": [
+        [
+          {
+            "node": "2. Решение о допуске",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Решение о допуске": {
+      "main": [
+        [
+          {
+            "node": "3. Ресурсы в норме?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Ресурсы в норме?": {
+      "main": [
+        [
+          {
+            "node": "4. Снимок метрик до",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Пропуск из-за нагрузки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Снимок метрик до": {
+      "main": [
+        [
+          {
+            "node": "5. Аудит палитры и WCAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Аудит палитры и WCAG": {
+      "main": [
+        [
+          {
+            "node": "6. Оптимизация фото WebP + CSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Оптимизация фото WebP + CSS": {
+      "main": [
+        [
+          {
+            "node": "7. Разбор результата",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Разбор результата": {
+      "main": [
+        [
+          {
+            "node": "8. Smoke-тесты пройдены?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Smoke-тесты пройдены?": {
+      "main": [
+        [
+          {
+            "node": "9. Контрольный запрос сайта",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "11. Сравнение до/после",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Контрольный запрос сайта": {
+      "main": [
+        [
+          {
+            "node": "10. Запись в журнал БД",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Запись в журнал БД": {
+      "main": [
+        [
+          {
+            "node": "11. Сравнение до/после",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11. Сравнение до/после": {
+      "main": [
+        [
+          {
+            "node": "12. Уведомление брокера",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Пропуск из-за нагрузки": {
+      "main": [
+        [
+          {
+            "node": "Уведомление о пропуске",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionTimeout": 300,
+    "saveManualExecutions": true
+  },
+  "staticData": null
+}

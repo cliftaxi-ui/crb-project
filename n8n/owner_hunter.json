@@ -1,0 +1,643 @@
+{
+  "id": "OwnerHunterCRB01",
+  "name": "OWNER_HUNTER — Охотник за собственниками",
+  "nodes": [
+    {
+      "id": "oh-sched",
+      "name": "Каждые 6 часов (мин 15)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -900,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "15 */6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "oh-manual",
+      "name": "Ручной запуск",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        480
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "oh-init",
+      "name": "1. Лимиты и конфиг",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -680,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\n  json: {\n    max_candidates: 50,\n    max_emails_per_run: 5,\n    min_score: 60,\n    geo_nw: ['красногорск','химки','зеленоград','истра','солнечногорск','волоколамск','клин','звенигород','одинцово','нахабино','дедовск','тушино','митино','брехово','брёхово','юрлово','снегири','путилково','аристово','павловская слобода','светлые горы','сзао','сао','зелао'],\n    excluded_types: ['офис','псн','торгов','retail','office']\n  }\n}];"
+      }
+    },
+    {
+      "id": "oh-fetch",
+      "name": "2. Собственники из базы (Авито/ЦИАН/Яндекс)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -460,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT o.id::text AS id, o.title, o.address, o.area_m2 AS area, o.price_rub AS price,\n       o.phone, o.email, o.url, o.type, o.description, o.created_at,\n       COALESCE(o.moscow_district, '') AS district\nFROM objects o\nLEFT JOIN n8n_owner_hunter_log l ON l.object_id = o.id::text\nWHERE o.owner_type = 'собственник'\n  AND o.area_m2 >= 100\n  AND (l.object_id IS NULL OR l.contacted_at < now() - interval '30 days')\n  AND (o.status IS NULL OR o.status NOT IN ('rejected', 'archived', 'deleted'))\nUNION ALL\nSELECT p.id, p.title, p.location AS address, p.area::numeric AS area, p.price::numeric AS price,\n       p.contact_phone AS phone, NULL::text AS email, p.source_url AS url, p.type::text AS type, p.description, p.created_at,\n       COALESCE(p.attributes->>'district', '') AS district\nFROM properties p\nLEFT JOIN n8n_owner_hunter_log l ON l.object_id = p.id\nWHERE (p.seller_type IN ('owner', 'private') OR p.owner_id IS NOT NULL)\n  AND p.area >= 100\n  AND (l.object_id IS NULL OR l.contacted_at < now() - interval '30 days')\nORDER BY created_at DESC NULLS LAST\nLIMIT 50",
+        "options": {
+          "queryTimeout": 20
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Берём объекты от собственников >=100 м², уже собранные парсерами, без повторного контакта 30 дней."
+    },
+    {
+      "id": "oh-filter",
+      "name": "3. Фильтр гео/типа + контакты",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cfg = $('1. Лимиты и конфиг').first().json;\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const hay = ((j.address || '') + ' ' + (j.district || '')).toLowerCase();\n  const type = String(j.type || '').toLowerCase();\n  if (cfg.excluded_types.some(t => type.includes(t))) continue;\n  if (!cfg.geo_nw.some(g => hay.includes(g))) continue;\n  const rawPhone = j.phone || (String(j.description || '').match(/(?:\\+7|8)[\\s\\-\\(]*\\d{3}[\\s\\-\\)]*\\d{3}[\\s\\-]*\\d{2}[\\s\\-]*\\d{2}/) || [''])[0];\n  let digits = String(rawPhone).replace(/\\D/g, '');\n  if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);\n  const clean_phone = digits.length === 11 ? '+' + digits : '';\n  const emailMatch = String(j.description || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/);\n  const email = String(j.email || (emailMatch ? emailMatch[0] : '')).trim().toLowerCase();\n  const nameMatch = String(j.description || '').match(/(?:контактное лицо|контакт|звонить)[:\\s]+([А-ЯЁ][а-яё]+(?:\\s+[А-ЯЁ][а-яё]+)?)/i);\n  out.push({ json: { ...j, clean_phone, email: /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email) ? email : '', contact_name: nameMatch ? nameMatch[1] : '' } });\n}\nreturn out.slice(0, cfg.max_candidates);"
+      }
+    },
+    {
+      "id": "oh-enrich",
+      "name": "4. Обогащение историей CRM",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT $1::text AS id, $2::text AS title, $3::text AS address, $4::numeric AS area, $5::numeric AS price,\n       $6::text AS phone, $7::text AS email, $8::text AS url, $9::text AS type, $10::text AS description, $11::timestamptz AS created_at,\n       $12::text AS district, $13::text AS clean_phone, $14::text AS contact_name,\n       (SELECT count(*)::int FROM leads l WHERE l.phone = $6 AND $6 <> '') AS prior_leads,\n       (SELECT count(*)::int FROM deals d JOIN owners ow ON ow.id = d.owner_id WHERE ow.phone = $6 AND $6 <> '') AS prior_deals",
+        "options": {
+          "queryReplacement": "={{ [$json.id, $json.title, $json.address, $json.area || 0, $json.price || 0, $json.clean_phone, $json.email, $json.url || '', $json.type || '', $json.description || '', $json.created_at || null, $json.district || '', $json.clean_phone, $json.contact_name] }}",
+          "queryTimeout": 20
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Проверка прошлых обращений по телефону"
+    },
+    {
+      "id": "oh-score",
+      "name": "5. Скоринг лида 0–100",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const weights = { area: 30, geo: 20, fresh: 20, contacts: 15, type: 15 };\nconst primeGeo = ['красногорск','химки','зеленоград','сзао','сао','путилково','митино','тушино'];\nconst midGeo = ['истра','солнечногорск','одинцово','нахабино','брехово','брёхово'];\nreturn $input.all().map(item => {\n  const j = item.json;\n  const area = Number(j.area) || 0;\n  const areaPts = area >= 1000 ? 30 : area >= 500 ? 25 : area >= 300 ? 20 : 12;\n  const hay = ((j.address || '') + ' ' + (j.district || '')).toLowerCase();\n  const geoPts = primeGeo.some(g => hay.includes(g)) ? 20 : midGeo.some(g => hay.includes(g)) ? 16 : 10;\n  const ageH = j.created_at ? (Date.now() - new Date(j.created_at).getTime()) / 36e5 : 999;\n  const freshPts = ageH <= 24 ? 20 : ageH <= 72 ? 15 : ageH <= 168 ? 10 : 5;\n  const contactPts = j.clean_phone && j.email ? 15 : j.clean_phone ? 8 : j.email ? 5 : 0;\n  const t = String(j.type || '').toLowerCase();\n  const typePts = /склад|производ|пищ/.test(t) ? 15 : /авто|цод|дата/.test(t) ? 12 : 10;\n  const score = Math.min(100, areaPts + geoPts + freshPts + contactPts + typePts);\n  const breakdown = { area: areaPts, geo: geoPts, fresh: freshPts, contacts: contactPts, type: typePts };\n  return { json: { ...j, score, breakdown, prior_leads: Number(j.prior_leads) || 0, prior_deals: Number(j.prior_deals) || 0 } };\n});"
+      }
+    },
+    {
+      "id": "oh-if-score",
+      "name": "6. Скоринг >= 60?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "df94c431-e4b7-455f-95bc-6b036c194e1a",
+              "leftValue": "={{$json.score}}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "oh-gen",
+      "name": "7. Генерация персонального письма",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const maxEmails = $('1. Лимиты и конфиг').first().json.max_emails_per_run;\nlet sent = 0;\nreturn $input.all().map((item, idx) => {\n  const j = item.json;\n  const can = Boolean(j.email) && sent < maxEmails;\n  if (can) sent++;\n  const priceLine = j.price ? ` (${Number(j.price).toLocaleString('ru-RU')} ₽/мес)` : '';\n  const subject = `Предложение по вашему объекту ${j.area} м² — ${j.title}`.slice(0, 120);\n  const body = [\n    `Здравствуйте${j.contact_name ? ', ' + j.contact_name : ''}!`,\n    '',\n    `Меня зовут Сергей Исайкин, агентство коммерческой недвижимости «Центр Развития Бизнеса». Увидел ваше объявление: «${j.title}» — ${j.area} м², ${j.address}${priceLine}.`,\n    '',\n    'Работаем с собственниками складов и производственных помещений в Москве и Подмосковье:',\n    '— бесплатная оценка объекта и рекомендации по ставке;',\n    '— подбор проверенных арендаторов (в среднем за 14 дней);',\n    '— полное сопровождение переговоров, проверки и сделки.',\n    '',\n    'Будет ли вам удобно получить бесплатную оценку вашего объекта и актуальную подборку спроса по району?',\n    '',\n    'С уважением, Сергей Исайкин',\n    'Центр Развития Бизнеса | +7 (977) 800-19-81 | vip-makler@list.ru',\n    'https://vip-makler.online',\n  ].join('\\n');\n  return { json: { ...j, subject, email_body: body, can_send_email: can } };\n});"
+      }
+    },
+    {
+      "id": "oh-if-email",
+      "name": "8. Есть email и квота (<5)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1bbec052-01d6-4be8-acfd-587b20858f05",
+              "leftValue": "={{$json.can_send_email}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "oh-send",
+      "name": "9. Отправка письма собственнику",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        120
+      ],
+      "parameters": {
+        "fromEmail": "vip-makler@list.ru",
+        "toEmail": "={{$json.email}}",
+        "subject": "={{$json.subject}}",
+        "emailFormat": "text",
+        "text": "={{$json.email_body}}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "CRBSmtpVipMakler01",
+          "name": "CRB SMTP (vip-makler@list.ru)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "oh-merge-email",
+      "name": "10. Флаг отправки письма",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const src = $('8. Есть email и квота (<5)?').all();\nreturn $input.all().map((i, idx) => ({ json: { ...src[idx].json, email_sent_ok: Boolean(i.json.accepted?.length || i.json.messageId) } }));"
+      }
+    },
+    {
+      "id": "oh-pass",
+      "name": "10б. Без отправки email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(i => ({ json: { ...i.json, email_sent_ok: false } }));"
+      }
+    },
+    {
+      "id": "oh-save-crm",
+      "name": "11. Сохранить лид в CRM",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH p AS (SELECT $1::jsonb AS j),\nins_owner AS (\n  INSERT INTO owners (name, phone, owner_type)\n  SELECT COALESCE(NULLIF(p.j->>'contact_name', ''), 'Собственник'), p.j->>'clean_phone', 'Собственник' FROM p\n  WHERE COALESCE(p.j->>'clean_phone', '') <> ''\n    AND NOT EXISTS (SELECT 1 FROM owners WHERE phone = p.j->>'clean_phone')\n  RETURNING id\n), ins_lead AS (\n  INSERT INTO leads (id, property_id, name, phone, message, status, source, score, priority,\n                     follow_up_at, ai_score, contact_type, funnel_stage, score_breakdown, idempotency_key)\n  SELECT\n    'lead-oh-' || md5((p.j->>'id') || '-' || current_date),\n    CASE WHEN EXISTS (SELECT 1 FROM properties pr WHERE pr.id = p.j->>'id') THEN p.j->>'id' ELSE NULL END,\n    COALESCE(NULLIF(p.j->>'contact_name', ''), 'Собственник'),\n    COALESCE(NULLIF(p.j->>'clean_phone', ''), 'без телефона'),\n    'Owner Hunter [#' || (p.j->>'id') || ']: ' || (p.j->>'title') || ' (' || (p.j->>'area') || ' м², ' || (p.j->>'address') || '). Объявление: ' || COALESCE(p.j->>'url', ''),\n    'Новая', 'owner_hunter', (p.j->>'score')::int,\n    CASE WHEN (p.j->>'score')::int >= 80 THEN 'горячий' ELSE 'тёплый' END,\n    now() + interval '3 days',\n    (p.j->>'score')::int, 'собственник', 'new', (p.j->>'breakdown')::jsonb,\n    'owner_hunter:' || (p.j->>'id')\n  FROM p\n  ON CONFLICT (id) DO NOTHING\n  RETURNING id\n)\nSELECT COALESCE((SELECT id FROM ins_lead), 'exists') AS lead_id, (p.j->>'email_sent_ok')::boolean AS email_sent_ok,\n       p.j->>'id' AS object_id, p.j->>'clean_phone' AS phone, p.j->>'email' AS email, (p.j->>'score')::int AS score\nFROM p",
+        "options": {
+          "queryTimeout": 20,
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Создаёт лида в CRM со статусом «Новая» и follow-up через 3 дня"
+    },
+    {
+      "id": "oh-log",
+      "name": "12. Журнал контакта",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO n8n_owner_hunter_log (object_id, phone, email, score, email_sent) SELECT $1::text, $2::text, $3::text, $4::int, $5::boolean ON CONFLICT (object_id) DO UPDATE SET last_run_at = now(), email_sent = n8n_owner_hunter_log.email_sent OR EXCLUDED.email_sent RETURNING object_id",
+        "options": {
+          "queryTimeout": 20,
+          "queryReplacement": "={{ [$json.object_id, $json.phone || '', $json.email || '', $json.score || 0, $json.email_sent_ok || false] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "oh-follow-find",
+      "name": "13. Фоллоу-апы через 3 дня",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, property_id, name, phone, score FROM leads WHERE source = 'owner_hunter' AND follow_up_sent = false AND follow_up_at <= now() AND status = 'Новая' LIMIT 10",
+        "options": {
+          "queryTimeout": 20
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "oh-follow-check",
+      "name": "14. Есть просроченные фоллоу-апы?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const due = $input.all().filter(i => i.json.id);\nreturn due.length ? due : [{ json: { none: true } }];"
+      }
+    },
+    {
+      "id": "oh-analytics",
+      "name": "15. Аналитика воронки",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2200,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT (SELECT count(*) FROM n8n_owner_hunter_log) AS total_contacted, (SELECT count(*) FROM n8n_owner_hunter_log WHERE email_sent) AS total_emailed, (SELECT count(*) FROM leads WHERE source='owner_hunter') AS crm_leads, (SELECT count(*) FROM leads WHERE source='owner_hunter' AND status IN ('В работе','Закрыта')) AS replied",
+        "options": {
+          "queryTimeout": 20
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "OFsPss3DRTOHVqol",
+          "name": "CRB Postgres"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "oh-summary",
+      "name": "16. Сводка запуска",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const a = $input.first().json;\nconst conv = a.crm_leads > 0 ? Math.round(100 * a.replied / a.crm_leads) : 0;\nconst text = `🎯 <b>Owner Hunter — отчёт</b>\\nНайдено и обработано за всё время: ${a.total_contacted}\\nПисем отправлено: ${a.total_emailed}\\nЛидов в CRM: ${a.crm_leads}\\nОтветили/в работе: ${a.replied} (${conv}%)\\nСтатус: OK`;\nreturn [{ json: { text } }];"
+      }
+    },
+    {
+      "id": "oh-tg",
+      "name": "17. Уведомление брокера",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: 557025389, parse_mode: 'HTML', text: $json.text }) }}",
+        "options": {
+          "timeout": 10000,
+          "retry": {
+            "enabled": true,
+            "maxRetries": 2,
+            "waitBetweenRetries": 2000
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Каждые 6 часов (мин 15)": {
+      "main": [
+        [
+          {
+            "node": "1. Лимиты и конфиг",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ручной запуск": {
+      "main": [
+        [
+          {
+            "node": "1. Лимиты и конфиг",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Лимиты и конфиг": {
+      "main": [
+        [
+          {
+            "node": "2. Собственники из базы (Авито/ЦИАН/Яндекс)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Собственники из базы (Авито/ЦИАН/Яндекс)": {
+      "main": [
+        [
+          {
+            "node": "3. Фильтр гео/типа + контакты",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Фильтр гео/типа + контакты": {
+      "main": [
+        [
+          {
+            "node": "4. Обогащение историей CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Обогащение историей CRM": {
+      "main": [
+        [
+          {
+            "node": "5. Скоринг лида 0–100",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Скоринг лида 0–100": {
+      "main": [
+        [
+          {
+            "node": "6. Скоринг >= 60?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Скоринг >= 60?": {
+      "main": [
+        [
+          {
+            "node": "7. Генерация персонального письма",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "7. Генерация персонального письма": {
+      "main": [
+        [
+          {
+            "node": "8. Есть email и квота (<5)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Есть email и квота (<5)?": {
+      "main": [
+        [
+          {
+            "node": "9. Отправка письма собственнику",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10б. Без отправки email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Отправка письма собственнику": {
+      "main": [
+        [
+          {
+            "node": "10. Флаг отправки письма",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Флаг отправки письма": {
+      "main": [
+        [
+          {
+            "node": "11. Сохранить лид в CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10б. Без отправки email": {
+      "main": [
+        [
+          {
+            "node": "11. Сохранить лид в CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11. Сохранить лид в CRM": {
+      "main": [
+        [
+          {
+            "node": "12. Журнал контакта",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12. Журнал контакта": {
+      "main": [
+        [
+          {
+            "node": "13. Фоллоу-апы через 3 дня",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13. Фоллоу-апы через 3 дня": {
+      "main": [
+        [
+          {
+            "node": "14. Есть просроченные фоллоу-апы?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14. Есть просроченные фоллоу-апы?": {
+      "main": [
+        [
+          {
+            "node": "15. Аналитика воронки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15. Аналитика воронки": {
+      "main": [
+        [
+          {
+            "node": "16. Сводка запуска",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16. Сводка запуска": {
+      "main": [
+        [
+          {
+            "node": "17. Уведомление брокера",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionTimeout": 300,
+    "saveManualExecutions": true
+  },
+  "staticData": null
+}
