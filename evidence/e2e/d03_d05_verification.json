@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-13T14:01:56.150Z",
+  "passed": 7,
+  "total": 10,
+  "results": [
+    {
+      "id": "D03_map_tiles_and_counter",
+      "pass": true,
+      "ymaps": true,
+      "counter": "На карте: 335"
+    },
+    {
+      "id": "D03_map_blocked_fallback_list",
+      "pass": true,
+      "listItems": 60,
+      "text": "Не удалось загрузить Яндекс.Карты — доступен текстовый список адресов (335 объектов):\n\nПомещение, 17.6 м², 17 600₽, по а"
+    },
+    {
+      "id": "D04_form_500_keeps_input_and_alerts",
+      "pass": true,
+      "alert": "Тестовая ошибка БД",
+      "fakeSent": false,
+      "keptName": "Тест Ошибка"
+    },
+    {
+      "id": "D04_crm_single_lead_with_message",
+      "pass": false,
+      "status1": 429,
+      "cnt": "0",
+      "savedMsg": ""
+    },
+    {
+      "id": "D04_honeypot_or_ratelimit_rejects_bot",
+      "pass": true,
+      "status": 429,
+      "note": "rate_limit_5_per_hour_active"
+    },
+    {
+      "id": "D05_page_/login",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "id": "D05_page_/register",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "id": "D05_page_/reset-password",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "id": "D05_forgot_no_enumeration_and_token",
+      "pass": false,
+      "sameResponse": true,
+      "tokenStored": false
+    },
+    {
+      "id": "D05_reset_token_single_use",
+      "pass": false,
+      "bad": 429,
+      "good": 429,
+      "reuse": 429
+    }
+  ]
+}
