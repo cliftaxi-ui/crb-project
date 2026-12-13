@@ -1,0 +1,509 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ДИЗАЙН-ТОКЕНЫ VIP-MAKLER.ONLINE (Часть 2 ТЗ)
+   ============================================ */
+:root {
+  /* 1.1 Основные цвета */
+  --color-primary: #1b5e20;
+  --color-primary-light: #103f13;
+  --color-accent: #b93c00;
+  --color-accent-hover: #9a3200;
+  --color-accent-active: #7c2800;
+  /* Кнопки с белым текстом: более тёмный акцент для контраста ≥4.5 (WCAG AA) */
+  --color-accent-btn: #ff8a00;
+  --color-accent-btn-hover: #e67c00;
+  --color-accent-btn-active: #cc7000;
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fafafa;
+  --color-text-primary: #212121;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #5b6775;
+  --color-text-inverse: #ffffff;
+
+  /* 1.2 Семантические цвета */
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fffbeb;
+  --color-error: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-info: #3b82f6;
+  --color-info-bg: #eff6ff;
+
+  /* 1.3 Границы */
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+  --color-border-focus: #ff6f00;
+
+  /* 3.1 Шкала отступов */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 4. Breakpoints (справочно, в Tailwind: sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1440) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* Доступность: заметный фокус с клавиатуры и skip-link */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #b93c00;
+    outline-offset: 2px;
+  }
+  header :focus-visible,
+  .bg-primary :focus-visible {
+    outline-color: #fbbf24;
+  }
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 300;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #1b5e20;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.15s ease-out;
+  }
+  .skip-link:focus {
+    top: 12px;
+    outline: 3px solid #fbbf24;
+  }
+
+  /* 2.4 Цифры — моноширинные, табличные */
+  .price,
+  .area,
+  .phone {
+    font-family: theme("fontFamily.mono");
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer components {
+  /* ============ КНОПКИ (5.1) ============ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold
+      transition-all duration-200 ease-out cursor-pointer select-none
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2
+      disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none;
+  }
+
+  /* Primary (Accent) */
+  .btn-primary {
+    @apply btn h-12 px-6 text-base rounded-btn bg-accent-btn text-[#212121]
+      hover:bg-accent-btn-hover hover:-translate-y-px hover:shadow-accent-hover
+      active:bg-accent-btn-active active:translate-y-0
+      disabled:bg-text-muted;
+  }
+
+  .btn-primary--xl {
+    @apply btn h-14 px-8 text-lg rounded-[10px] bg-accent-btn text-[#212121]
+      hover:bg-accent-btn-hover hover:-translate-y-px hover:shadow-accent-hover
+      active:bg-accent-btn-active active:translate-y-0
+      disabled:bg-text-muted;
+  }
+
+  /* Secondary (Outline) */
+  .btn-secondary {
+    @apply btn h-12 px-6 text-base rounded-btn bg-transparent text-text-primary
+      border-2 border-border hover:border-primary hover:bg-surface-hover
+      active:bg-border-light disabled:border-border disabled:text-text-muted;
+  }
+
+  /* Ghost (Tertiary) */
+  .btn-ghost {
+    @apply btn h-10 px-4 text-sm font-medium rounded-btn bg-transparent text-[#4b5563]
+      hover:bg-border-light hover:text-text-primary disabled:text-text-muted;
+  }
+
+  /* Icon button */
+  .btn-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-btn
+      bg-transparent text-text-secondary cursor-pointer transition-all duration-200
+      hover:bg-border-light hover:text-text-primary
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent;
+  }
+  .btn-icon svg {
+    @apply w-5 h-5;
+  }
+
+  /* ============ КАРТОЧКА ОБЪЕКТА (5.2) ============ */
+  .property-card {
+    @apply relative scroll-mt-24 bg-surface rounded-card overflow-hidden border border-border
+      transition-all duration-200 ease-out cursor-pointer
+      hover:-translate-y-1 hover:shadow-card-hover;
+  }
+
+  .property-card__media {
+    @apply relative aspect-video overflow-hidden;
+  }
+  .property-card__media img {
+    @apply w-full h-full object-cover transition-transform duration-300 ease-out;
+  }
+  .property-card:hover .property-card__media img {
+    transform: scale(1.05);
+  }
+
+  .property-card__badges {
+    @apply absolute top-3 left-3 flex gap-2;
+  }
+
+  .property-card__favorite {
+    @apply absolute top-3 right-3 bg-white/90 backdrop-blur-sm;
+  }
+  .property-card__favorite.active {
+    @apply text-accent;
+  }
+  .property-card__favorite.active svg {
+    fill: currentColor;
+  }
+
+  .property-card__content {
+    @apply p-4;
+  }
+
+  .property-card__title {
+    @apply text-lg font-semibold mb-3 leading-snug text-text-primary
+      line-clamp-2;
+  }
+
+  .property-card__specs {
+    @apply flex flex-wrap gap-3 mb-3;
+  }
+  .property-card__specs .spec {
+    @apply flex items-center gap-1 text-sm text-text-secondary;
+  }
+  .property-card__specs .spec svg {
+    @apply w-4 h-4;
+  }
+
+  .property-card__price {
+    @apply mb-2;
+  }
+  .property-card__price .price {
+    @apply font-mono text-xl font-semibold text-text-primary;
+  }
+  .property-card__price .price-total {
+    @apply text-sm text-text-secondary ml-2;
+  }
+
+  .property-card__location {
+    @apply flex items-center gap-1 text-sm text-text-secondary;
+  }
+  .property-card__location svg {
+    @apply w-4 h-4;
+  }
+
+  /* ============ БЕЙДЖИ (5.5) ============ */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-full;
+  }
+  .badge--primary {
+    @apply badge bg-primary text-white;
+  }
+  .badge--accent {
+    @apply badge bg-accent-btn text-[#212121];
+  }
+  .badge--success {
+    @apply badge bg-success-bg text-success;
+  }
+  .badge--warning {
+    @apply badge bg-warning-bg text-warning;
+  }
+  .badge--outline {
+    @apply badge bg-transparent border border-border text-text-secondary;
+  }
+
+  /* ============ ФОРМЫ (5.3) ============ */
+  .label {
+    @apply block text-sm font-medium text-text-primary mb-1.5;
+  }
+  .label.required::after {
+    content: " *";
+    color: var(--color-error);
+  }
+
+  .input {
+    @apply h-11 px-4 text-base border border-border rounded-btn bg-surface
+      transition-all duration-200 ease-out w-full
+      placeholder:text-text-muted
+      hover:border-text-muted
+      focus:border-accent focus:outline-none focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)]
+      disabled:bg-border-light disabled:cursor-not-allowed;
+  }
+  .input.error {
+    @apply border-error focus:shadow-[0_0_0_3px_rgba(239,68,68,0.1)];
+  }
+
+  .error-message {
+    @apply text-sm text-error mt-1 flex items-center gap-1;
+  }
+  .error-message svg {
+    @apply w-4 h-4;
+  }
+
+  /* ============ МОДАЛКА (5.4) ============ */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-[100]
+      flex items-center justify-center p-4 animate-fadeIn;
+  }
+  .modal {
+    @apply bg-surface rounded-modal max-w-[480px] w-full max-h-[90vh]
+      overflow-y-auto p-6 animate-slideUp;
+  }
+  .modal--large {
+    @apply max-w-[720px];
+  }
+  .modal__header {
+    @apply flex items-center justify-between mb-5;
+  }
+  .modal__title {
+    @apply text-xl font-semibold;
+  }
+  .modal__close {
+    @apply w-8 h-8 flex items-center justify-center bg-transparent border-none
+      rounded-btn cursor-pointer text-text-secondary
+      hover:bg-border-light hover:text-text-primary;
+  }
+
+  /* ============ ТУЛТИП (5.6) ============ */
+  .tooltip__content {
+    @apply absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2
+      px-3 py-2 bg-primary text-white text-sm rounded-md whitespace-nowrap
+      opacity-0 invisible transition-all duration-200 z-50 pointer-events-none;
+  }
+  .tooltip:hover .tooltip__content {
+    @apply opacity-100 visible;
+  }
+
+  /* ============ СКЕЛЕТОН (7.2) ============ */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-border-light) 25%,
+      var(--color-border) 50%,
+      var(--color-border-light) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    @apply rounded-btn;
+  }
+  .skeleton-text {
+    @apply h-4 mb-2;
+  }
+  .skeleton-text:last-child {
+    width: 60%;
+  }
+  .skeleton-image {
+    @apply aspect-video;
+  }
+
+  /* ============ HOVER-ЭФФЕКТЫ (7.1) ============ */
+  .hover-lift {
+    @apply transition-all duration-200 ease-out
+      hover:-translate-y-1 hover:shadow-card-hover;
+  }
+  .hover-zoom {
+    @apply overflow-hidden;
+  }
+  .hover-zoom img {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .hover-zoom:hover img {
+    transform: scale(1.05);
+  }
+  .hover-underline {
+    @apply relative;
+  }
+  .hover-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 w-0 h-0.5 bg-current transition-all duration-200 ease-out;
+  }
+  .hover-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* ============ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ (7.3) ============ */
+  .fade-up {
+    @apply opacity-0 translate-y-5 transition-all duration-[600ms] ease-out;
+  }
+  .fade-up.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  .fade-up-delay-1 {
+    transition-delay: 100ms;
+  }
+  .fade-up-delay-2 {
+    transition-delay: 200ms;
+  }
+  .fade-up-delay-3 {
+    transition-delay: 300ms;
+  }
+
+  /* ============ КОНТЕЙНЕР (6.1) ============ */
+  .container-site {
+    @apply w-full mx-auto px-4 sm:px-6 lg:px-8 lg:max-w-[1024px] xl:max-w-[1280px] 2xl:max-w-[1440px];
+  }
+  .container-narrow {
+    @apply w-full mx-auto px-4 sm:px-6 max-w-[720px];
+  }
+
+  /* ============ СЕТКА КАРТОЧЕК (6.2) ============ */
+  .grid-properties {
+    @apply grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3 xl:gap-6;
+  }
+}
+
+/* ============ KEYFRAMES ============ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 200ms ease-out;
+  }
+  .animate-slideUp {
+    animation: slideUp 300ms ease-out;
+  }
+}
+
+/* ============================================
+   ГЛАВНАЯ СТРАНИЦА: HERO, СЛАЙДЕР, КАЛЬКУЛЯТОР
+   ============================================ */
+
+/* Пульсирующее свечение поверх градиента hero */
+@keyframes heroGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+/* Медленный сдвигающийся градиент (резерв для hero-фона) */
+@layer utilities {
+  .animate-hero-glow {
+    animation: heroGlow 14s ease-in-out infinite;
+  }
+}
+
+/* Ползунок площади в калькуляторе */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-border);
+  outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-btn);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.range-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-btn);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.range-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.25);
+}
+
+/* Уважение к системной настройке «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-glow {
+    animation: none !important;
+  }
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+@media (max-width: 768px) {
+  .parallax-bg { background-attachment: scroll; }
+}
