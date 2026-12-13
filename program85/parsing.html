@@ -9,7 +9,9 @@
   <style>
     .p-table{font-size:12px;width:100%;table-layout:fixed}
     .p-table th,.p-table td{padding:6px 5px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .p-photo{width:52px;height:38px;object-fit:cover;border-radius:5px;background:#f3f4f6}
+    .p-photo{width:52px;height:38px;object-fit:cover;border-radius:5px;background:#f3f4f6;cursor:zoom-in;border:1px solid #e5e7eb}
+    .p-photo:hover{border-color:#1b5e20}
+    .p-no-photo{width:52px;height:38px;border-radius:5px;background:#f3f4f6;color:#9ca3af;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer}
     .p-title{white-space:normal;line-height:1.25}
     .p-title a{color:#111827;text-decoration:none;font-weight:600}
     .p-title a:hover{color:#1b5e20;text-decoration:underline}
@@ -24,12 +26,57 @@
     .agent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13px}
     .btn-sm{font-size:11px;padding:4px 7px}
     .avito-link{font-weight:600;color:#1b5e20;text-decoration:none}
+
+    /* Модальное окно объекта */
+    .pm-overlay{position:fixed;inset:0;z-index:1000;background:rgba(10,15,25,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+    .pm-dialog{background:#fff;border-radius:14px;width:min(960px,96vw);max-height:94vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.35);position:relative}
+    .pm-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:2}
+    .pm-head b{font-size:14px}
+    .pm-close{border:0;background:#f3f4f6;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer}
+    .pm-gallery{background:#0f172a;padding:14px 18px 12px;text-align:center}
+    .pm-stage{position:relative;width:80%;margin:0 auto;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+    .pm-stage img{width:100%;height:100%;max-height:56vh;object-fit:contain;border-radius:8px;background:#111827}
+    .pm-placeholder{width:100%;height:260px;border-radius:8px;background:#1f2937;color:#9ca3af;display:flex;align-items:center;justify-content:center;font-size:15px}
+    .pm-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .pm-arrow:hover{background:#1b5e20}
+    .pm-prev{left:8px}.pm-next{right:8px}
+    .pm-counter{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
+    .pm-thumbs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+    .pm-thumb{width:56px;height:40px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.6;border:2px solid transparent}
+    .pm-thumb.active{opacity:1;border-color:#ff8a00}
+    .pm-info{padding:16px 20px}
+    .pm-title{font-size:19px;font-weight:700;color:#111827;margin-bottom:8px}
+    .pm-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+    .pm-meta div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px}
+    .pm-meta small{display:block;color:#6b7280;font-size:11px;margin-bottom:2px}
+    .pm-desc{font-size:13px;color:#374151;line-height:1.5;max-height:110px;overflow-y:auto;margin-bottom:14px;white-space:pre-line}
+    .pm-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid #e5e7eb}
+    .pm-btn{padding:8px 13px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:#111827;display:inline-block}
+    .pm-btn:hover{background:#f3f4f6}
+    .pm-btn-primary{background:#1b5e20;color:#fff;border-color:#1b5e20}
+    .pm-btn-primary:hover{background:#144a18}
+    .pm-btn-accent{background:#b93c00;color:#fff;border-color:#b93c00}
+    .pm-btn-accent:hover{background:#9a3200}
+    .pm-edit{margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px}
+    .pm-edit h3{margin:0 0 10px;font-size:15px}
+    .pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pm-grid label{font-size:12px;color:#374151;font-weight:600}
+    .pm-grid input,.pm-grid textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit}
+    .pm-grid .full{grid-column:1/-1}
+    @media(max-width:640px){
+      .pm-overlay{padding:0;align-items:flex-end}
+      .pm-dialog{width:100%;max-height:96vh;border-radius:14px 14px 0 0}
+      .pm-stage{width:100%}
+      .pm-meta{grid-template-columns:1fr}
+      .pm-grid{grid-template-columns:1fr}
+      .pm-actions .pm-btn{flex:1 1 45%;text-align:center}
+    }
   </style>
 </head>
 <body>
   <header class="admin-top">
     <a class="admin-brand" href="/"><img src="/images/logo-crb.png" alt=""><span>Центр Развития Бизнеса</span></a>
-    <nav class="admin-nav">
+    <nav class="admin-nav"><a href="agents.html">📊 Агенты</a>
       <a href="objects.html">Объекты</a><a href="parser.html">Парсер</a><a class="active" href="parsing.html">Парсинг</a>
       <a href="contacts.html">Контакты</a><a href="content.html">Контент</a><a href="leads.html">Заявки</a>
     </nav>
@@ -82,11 +129,22 @@
     </div>
   </main>
 
+  <div id="modal-root"></div>
+
   <script src="assets/admin.js"></script>
   <script>
     let page = 1, totalPages = 1, items = [];
+    let modalItem = null, photoIdx = 0;
+    const STATUS_LABELS = { new: 'Новый', parsed: 'Собран', published: 'На модерации', rejected: 'Отклонён' };
+
     function esc(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function fmtMoney(v){return v ? Number(v).toLocaleString('ru-RU')+' ₽' : '—';}
+    function getPhotos(it){
+      const local = Array.isArray(it.photo_paths) ? it.photo_paths.filter(Boolean) : [];
+      const remote = Array.isArray(it.photos) ? it.photos.filter(Boolean) : [];
+      return local.length ? local : remote;
+    }
+    function statusLabel(st){ return STATUS_LABELS[st] || st; }
 
     async function loadAgent(){
       try{
@@ -111,22 +169,26 @@
       const s = data.stats || {};
       document.getElementById('summary').textContent = `Найдено: ${data.total} · Всего в таблице: ${s.total || 0} · С фото: ${s.with_photos || 0} · С телефонами: ${s.with_phones || 0}`;
       document.getElementById('rows').innerHTML = items.map(it => {
-        const photo = (it.photo_paths && it.photo_paths[0]) || (it.photos && it.photos[0]) || '';
+        const photos = getPhotos(it);
+        const photo = photos[0] || '';
         const url = it.avito_url && it.avito_url !== 'https://www.avito.ru/' ? it.avito_url : it.source_url;
+        const imgCell = photo
+          ? `<img class="p-photo" src="${esc(photo)}" alt="" loading="lazy" onclick="openModal(${it.id},0)" title="Открыть галерею (${photos.length} фото)">`
+          : `<div class="p-no-photo" onclick="openModal(${it.id},0)" title="Открыть карточку">Нет фото</div>`;
         return `<tr>
           <td>${it.id}</td>
-          <td>${photo ? `<img class="p-photo" src="${esc(photo)}" alt="" loading="lazy">` : '—'}</td>
-          <td class="p-title"><a href="#" onclick="viewItem(${it.id});return false" title="${esc(it.title)}">${esc(it.title || 'Без названия')}</a></td>
+          <td>${imgCell}</td>
+          <td class="p-title"><a href="#" onclick="openModal(${it.id},0);return false" title="${esc(it.title)}">${esc(it.title || 'Без названия')}</a></td>
           <td>${fmtMoney(it.price)}</td>
           <td>${it.area ? Number(it.area).toLocaleString('ru-RU')+' м²' : '—'}</td>
           <td title="${esc(it.address || '')}">${esc(it.district || it.city || '—')}</td>
           <td>${esc(it.phone || '—')}</td>
           <td>${url ? `<a class="avito-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>` : '—'}</td>
-          <td><span class="st-badge st-${esc(it.status)}">${esc(it.status)}</span></td>
+          <td><span class="st-badge st-${esc(it.status)}">${esc(statusLabel(it.status))}</span></td>
           <td>${it.parsed_at ? new Date(it.parsed_at).toLocaleDateString('ru-RU') : '—'}</td>
           <td>
             <button class="btn btn-sm" onclick="publishItem(${it.id})">Опубл.</button>
-            <button class="btn btn-sm" onclick="viewItem(${it.id})">✎</button>
+            <button class="btn btn-sm" onclick="openModal(${it.id},0,true)">✎</button>
             <button class="btn btn-sm" style="color:#b91c1c" onclick="delItem(${it.id})">✕</button>
           </td>
         </tr>`;
@@ -134,21 +196,141 @@
       document.getElementById('page-info').textContent = `Стр. ${data.page} из ${totalPages}`;
     }
 
-    window.viewItem = async (id) => {
-      const it = items.find(x => x.id === id) || await (await fetch('/api/parsing/'+id,{credentials:'same-origin'})).json();
-      const title = prompt('Название:', it.title || ''); if (title === null) return;
-      const price = prompt('Цена, ₽:', it.price || ''); if (price === null) return;
-      const phone = prompt('Телефон:', it.phone || ''); if (phone === null) return;
-      const r = await fetch('/api/parsing/'+id, { method:'PUT', credentials:'same-origin', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ title, price: Number(price)||null, phone }) });
-      if (r.ok) { showAlert('Сохранено', 'success'); load(); } else showAlert('Ошибка сохранения');
+    window.openModal = async (id, idx = 0, edit = false) => {
+      modalItem = items.find(x => x.id === id);
+      if (!modalItem) {
+        const r = await fetch('/api/parsing/' + id, { credentials: 'same-origin' });
+        if (!r.ok) return showAlert('Не удалось загрузить объект');
+        modalItem = await r.json();
+      }
+      photoIdx = idx;
+      renderModal(edit);
+      document.addEventListener('keydown', onModalKey);
+      document.body.style.overflow = 'hidden';
     };
+
+    function closeModal(){
+      modalItem = null;
+      document.getElementById('modal-root').innerHTML = '';
+      document.removeEventListener('keydown', onModalKey);
+      document.body.style.overflow = '';
+    }
+
+    function onModalKey(e){
+      if (!modalItem) return;
+      if (e.key === 'Escape') return closeModal();
+      const photos = getPhotos(modalItem);
+      if (e.key === 'ArrowLeft' && photos.length > 1) stepPhoto(-1);
+      if (e.key === 'ArrowRight' && photos.length > 1) stepPhoto(1);
+    }
+
+    window.stepPhoto = (dir) => {
+      const photos = getPhotos(modalItem);
+      if (photos.length < 2) return;
+      photoIdx = (photoIdx + dir + photos.length) % photos.length;
+      const stageImg = document.getElementById('pm-main-img');
+      if (stageImg) stageImg.src = photos[photoIdx];
+      const cnt = document.getElementById('pm-counter');
+      if (cnt) cnt.textContent = `${photoIdx + 1} / ${photos.length}`;
+      document.querySelectorAll('.pm-thumb').forEach((el, i) => el.classList.toggle('active', i === photoIdx));
+    };
+    window.goPhoto = (i) => { photoIdx = i; stepPhoto(0); };
+
+    function renderModal(showEdit = false){
+      const it = modalItem;
+      const photos = getPhotos(it);
+      const url = it.avito_url && it.avito_url !== 'https://www.avito.ru/' ? it.avito_url : it.source_url;
+      const stage = photos.length
+        ? `<img id="pm-main-img" src="${esc(photos[photoIdx] || photos[0])}" alt="${esc(it.title)}">`
+        : `<div class="pm-placeholder">Фотографии отсутствуют</div>`;
+      const arrows = photos.length > 1 ? `
+        <button type="button" class="pm-arrow pm-prev" onclick="stepPhoto(-1)" aria-label="Предыдущее фото">←</button>
+        <button type="button" class="pm-arrow pm-next" onclick="stepPhoto(1)" aria-label="Следующее фото">→</button>
+        <span class="pm-counter" id="pm-counter">${(photos[photoIdx] ? photoIdx : 0) + 1} / ${photos.length}</span>` : '';
+      const thumbs = photos.length > 1 ? `<div class="pm-thumbs">${photos.map((p,i)=>`<img class="pm-thumb ${i===(photos[photoIdx]?photoIdx:0)?'active':''}" src="${esc(p)}" onclick="goPhoto(${i})" alt="">`).join('')}</div>` : '';
+
+      document.getElementById('modal-root').innerHTML = `
+      <div class="pm-overlay" id="pm-overlay">
+        <div class="pm-dialog" role="dialog" aria-modal="true" aria-label="Карточка спарсенного объекта">
+          <div class="pm-head"><b>Объект #${it.id} · Avito ID ${esc(it.avito_id)}</b><button type="button" class="pm-close" onclick="closeModal()" aria-label="Закрыть">✕</button></div>
+          <div class="pm-gallery"><div class="pm-stage">${stage}${arrows}</div>${thumbs}</div>
+          <div class="pm-info">
+            <div class="pm-title">${esc(it.title || 'Без названия')}</div>
+            <div class="pm-meta">
+              <div><small>Цена</small>${fmtMoney(it.price)}${it.price_per_m2 ? ` · ${Number(it.price_per_m2).toLocaleString('ru-RU')} ₽/м²` : ''}</div>
+              <div><small>Площадь</small>${it.area ? Number(it.area).toLocaleString('ru-RU') + ' м²' : '—'}</div>
+              <div><small>Район</small>${esc(it.district || it.city || '—')}</div>
+              <div style="grid-column:1/-1"><small>Адрес</small>${esc(it.address || '—')}</div>
+            </div>
+            <div class="pm-desc">${esc(it.description || 'Описание отсутствует.')}</div>
+            <div class="pm-actions">
+              ${url ? `<a class="pm-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть на Авито ↗</a>` : ''}
+              <button type="button" class="pm-btn" id="pm-toggle-edit">Редактировать</button>
+              <button type="button" class="pm-btn pm-btn-accent" id="pm-publish" ${it.status === 'published' ? 'disabled' : ''}>${it.status === 'published' ? '✓ На модерации' : 'Опубликовать на сайте'}</button>
+              <button type="button" class="pm-btn" onclick="closeModal()">Закрыть</button>
+            </div>
+            <form class="pm-edit" id="pm-edit-form" style="display:${showEdit ? 'block' : 'none'}">
+              <h3>Редактирование объекта</h3>
+              <div class="pm-grid">
+                <label class="full">Название<input name="title" value="${esc(it.title || '')}"></label>
+                <label>Цена, ₽<input name="price" type="number" min="0" value="${it.price ?? ''}"></label>
+                <label>Площадь, м²<input name="area" type="number" min="0" step="0.01" value="${it.area ?? ''}"></label>
+                <label class="full">Адрес<input name="address" value="${esc(it.address || '')}"></label>
+                <label class="full">Описание<textarea name="description" rows="4">${esc(it.description || '')}</textarea></label>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button type="submit" class="pm-btn pm-btn-primary">Сохранить</button>
+                <button type="button" class="pm-btn" id="pm-cancel-edit">Отмена</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>`;
+
+      document.getElementById('pm-overlay').addEventListener('click', (e) => { if (e.target.id === 'pm-overlay') closeModal(); });
+      document.getElementById('pm-toggle-edit').onclick = () => {
+        const f = document.getElementById('pm-edit-form');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      };
+      document.getElementById('pm-cancel-edit').onclick = () => { document.getElementById('pm-edit-form').style.display = 'none'; };
+      document.getElementById('pm-publish').onclick = () => publishItem(it.id);
+      document.getElementById('pm-edit-form').onsubmit = saveModalEdit;
+    }
+
+    async function saveModalEdit(e){
+      e.preventDefault();
+      const f = e.target;
+      const payload = {
+        title: f.title.value.trim(),
+        price: f.price.value ? Number(f.price.value) : null,
+        area: f.area.value ? Number(f.area.value) : null,
+        address: f.address.value.trim(),
+        description: f.description.value.trim(),
+      };
+      const r = await fetch('/api/parsing/' + modalItem.id, {
+        method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const d = await r.json();
+      if (!r.ok) return showAlert(d.error || 'Ошибка сохранения');
+      Object.assign(modalItem, payload);
+      const idx = items.findIndex(x => x.id === modalItem.id);
+      if (idx >= 0) Object.assign(items[idx], payload);
+      showAlert('Изменения сохранены', 'success');
+      await load();
+      renderModal(false);
+    }
+
     window.publishItem = async (id) => {
-      if (!confirm('Опубликовать объект на сайте (в статус «Проверяется»)?')) return;
       const r = await fetch(`/api/parsing/${id}/publish`, { method:'POST', credentials:'same-origin' });
       const d = await r.json();
-      if (r.ok) { showAlert(`Опубликован как ${d.property_id}`, 'success'); load(); } else showAlert(d.error || 'Ошибка публикации');
+      if (!r.ok) return showAlert(d.error || 'Ошибка публикации');
+      showAlert('Объект отправлен на модерацию', 'success');
+      const idx = items.findIndex(x => x.id === id);
+      if (idx >= 0) items[idx].status = 'published';
+      if (modalItem && modalItem.id === id) { modalItem.status = 'published'; renderModal(false); }
+      load(); loadAgent();
     };
+
     window.delItem = async (id) => {
       if (!confirm('Удалить запись из таблицы парсинга?')) return;
       const r = await fetch('/api/parsing/'+id, { method:'DELETE', credentials:'same-origin' });
