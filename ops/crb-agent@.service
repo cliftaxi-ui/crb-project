@@ -1,0 +1,18 @@
+[Unit]
+Description=CRB Agent %i
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/crb/agents
+ExecStart=/usr/bin/python3 /opt/crb/agents/%i.py
+MemoryMax=100M
+CPUQuota=20%
+Nice=15
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/var/log/crb-agents/%i.out
+StandardError=append:/var/log/crb-agents/%i.out
+
+[Install]
+WantedBy=multi-user.target
