@@ -1,0 +1,24 @@
+{
+  "home": {
+    "orig_median": 4224.2,
+    "verify_runs": [
+      4193.6,
+      4403.8,
+      4839.6
+    ],
+    "verify_median": 4403.8,
+    "diff_pct": 4.25,
+    "within_10pct": true
+  },
+  "map": {
+    "orig_median": 20984.9,
+    "verify_runs": [
+      20802.2,
+      19043.9,
+      16749.4
+    ],
+    "verify_median": 19043.9,
+    "diff_pct": -9.25,
+    "within_10pct": true
+  }
+}
