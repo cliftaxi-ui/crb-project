@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Парсинг Авито — ЦРБ</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <style>
+    .p-table{font-size:12px;width:100%;table-layout:fixed}
+    .p-table th,.p-table td{padding:6px 5px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .p-photo{width:52px;height:38px;object-fit:cover;border-radius:5px;background:#f3f4f6}
+    .p-title{white-space:normal;line-height:1.25}
+    .p-title a{color:#111827;text-decoration:none;font-weight:600}
+    .p-title a:hover{color:#1b5e20;text-decoration:underline}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+    .filters label{font-size:12px;color:#4b5563}
+    .filters input,.filters select{display:block;padding:7px;border:1px solid #d1d5db;border-radius:7px;font-size:13px;margin-top:2px}
+    .st-badge{padding:2px 7px;border-radius:999px;font-size:11px;background:#f3f4f6}
+    .st-published{background:#ecfdf5;color:#047857}
+    .st-parsed{background:#eff6ff;color:#1d4ed8}
+    .st-new{background:#fffbeb;color:#b45309}
+    .st-rejected{background:#fef2f2;color:#b91c1c}
+    .agent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+    .btn-sm{font-size:11px;padding:4px 7px}
+    .avito-link{font-weight:600;color:#1b5e20;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header class="admin-top">
+    <a class="admin-brand" href="/"><img src="/images/logo-crb.png" alt=""><span>Центр Развития Бизнеса</span></a>
+    <nav class="admin-nav">
+      <a href="objects.html">Объекты</a><a href="parser.html">Парсер</a><a class="active" href="parsing.html">Парсинг</a>
+      <a href="contacts.html">Контакты</a><a href="content.html">Контент</a><a href="leads.html">Заявки</a>
+    </nav>
+    <div class="admin-user"><span>Сергей</span><button type="button" data-logout>Выйти</button></div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-title">
+      <div><h1>Парсинг Авито</h1><p id="summary">Загрузка…</p></div>
+    </div>
+
+    <div class="agent-bar">
+      <b>AvitoCollector (агент 13):</b> <span id="agent-state">…</span>
+      <select id="agent-mode">
+        <option value="incremental">Дособрать новые</option>
+        <option value="full">Полный сбор</option>
+        <option value="process">Обработка и фото</option>
+        <option value="phones">Телефоны</option>
+      </select>
+      <button type="button" class="btn" id="btn-start">▶ Запустить</button>
+      <button type="button" class="btn" id="btn-stop">⏹ Остановить</button>
+      <span id="agent-stats" style="color:#4b5563"></span>
+    </div>
+
+    <div class="filters">
+      <label>Район / город<input id="f-district" placeholder="Красногорск, Химки…"></label>
+      <label>Тип<select id="f-type"><option value="">Все типы</option><option value="sklad">Склады</option><option value="proizvodstvo">Производства</option><option value="pischevoe_proizvodstvo">Пищёвые</option><option value="avtoservis">Автосервисы</option><option value="kommercheskoe">Коммерческие</option></select></label>
+      <label>Статус<select id="f-status"><option value="">Все</option><option value="new">new</option><option value="parsed">parsed</option><option value="published">published</option><option value="rejected">rejected</option></select></label>
+      <label>Телефон<select id="f-phone"><option value="">Любой</option><option value="1">Есть телефон</option><option value="0">Без телефона</option></select></label>
+      <label>Дата с<input id="f-date" type="date"></label>
+      <label>Поиск<input id="f-q" type="search" placeholder="Название, адрес, Avito ID"></label>
+      <button type="button" class="btn" id="btn-filter">Применить</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="p-table">
+        <thead><tr>
+          <th style="width:40px">ID</th><th style="width:58px">Фото</th><th>Название</th>
+          <th style="width:90px">Цена</th><th style="width:70px">Площадь</th><th style="width:110px">Район</th>
+          <th style="width:105px">Телефон</th><th style="width:80px">Авито</th><th style="width:80px">Статус</th>
+          <th style="width:85px">Дата</th><th style="width:150px">Действия</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+      <button type="button" class="btn" id="prev">← Назад</button>
+      <span id="page-info"></span>
+      <button type="button" class="btn" id="next">Вперёд →</button>
+    </div>
+  </main>
+
+  <script src="assets/admin.js"></script>
+  <script>
+    let page = 1, totalPages = 1, items = [];
+    function esc(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function fmtMoney(v){return v ? Number(v).toLocaleString('ru-RU')+' ₽' : '—';}
+
+    async function loadAgent(){
+      try{
+        const s = await (await fetch('/api/agents/avito_collector/status',{credentials:'same-origin'})).json();
+        document.getElementById('agent-state').textContent = s.state || 'idle';
+        document.getElementById('agent-stats').textContent = s.db ? `В базе: ${s.db.total} · с фото: ${s.db.with_photos} · с телефонами: ${s.db.with_phones} · опубликовано: ${s.db.published}` : '';
+      }catch(e){}
+    }
+
+    async function load(){
+      const p = new URLSearchParams({ page, limit: 50 });
+      const d = document.getElementById('f-district').value.trim(); if(d) p.set('district', d);
+      const t = document.getElementById('f-type').value; if(t) p.set('type', t);
+      const st = document.getElementById('f-status').value; if(st) p.set('status', st);
+      const hp = document.getElementById('f-phone').value; if(hp) p.set('has_phone', hp);
+      const dt = document.getElementById('f-date').value; if(dt) p.set('date_from', dt);
+      const q = document.getElementById('f-q').value.trim(); if(q) p.set('q', q);
+      const r = await fetch('/api/parsing?' + p, { credentials: 'same-origin' });
+      if (r.status === 401) return location.assign('/admin/login.html');
+      const data = await r.json();
+      items = data.items || []; totalPages = data.pages || 1;
+      const s = data.stats || {};
+      document.getElementById('summary').textContent = `Найдено: ${data.total} · Всего в таблице: ${s.total || 0} · С фото: ${s.with_photos || 0} · С телефонами: ${s.with_phones || 0}`;
+      document.getElementById('rows').innerHTML = items.map(it => {
+        const photo = (it.photo_paths && it.photo_paths[0]) || (it.photos && it.photos[0]) || '';
+        const url = it.avito_url && it.avito_url !== 'https://www.avito.ru/' ? it.avito_url : it.source_url;
+        return `<tr>
+          <td>${it.id}</td>
+          <td>${photo ? `<img class="p-photo" src="${esc(photo)}" alt="" loading="lazy">` : '—'}</td>
+          <td class="p-title"><a href="#" onclick="viewItem(${it.id});return false" title="${esc(it.title)}">${esc(it.title || 'Без названия')}</a></td>
+          <td>${fmtMoney(it.price)}</td>
+          <td>${it.area ? Number(it.area).toLocaleString('ru-RU')+' м²' : '—'}</td>
+          <td title="${esc(it.address || '')}">${esc(it.district || it.city || '—')}</td>
+          <td>${esc(it.phone || '—')}</td>
+          <td>${url ? `<a class="avito-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>` : '—'}</td>
+          <td><span class="st-badge st-${esc(it.status)}">${esc(it.status)}</span></td>
+          <td>${it.parsed_at ? new Date(it.parsed_at).toLocaleDateString('ru-RU') : '—'}</td>
+          <td>
+            <button class="btn btn-sm" onclick="publishItem(${it.id})">Опубл.</button>
+            <button class="btn btn-sm" onclick="viewItem(${it.id})">✎</button>
+            <button class="btn btn-sm" style="color:#b91c1c" onclick="delItem(${it.id})">✕</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="11" style="text-align:center;padding:24px">Нет записей по фильтру</td></tr>';
+      document.getElementById('page-info').textContent = `Стр. ${data.page} из ${totalPages}`;
+    }
+
+    window.viewItem = async (id) => {
+      const it = items.find(x => x.id === id) || await (await fetch('/api/parsing/'+id,{credentials:'same-origin'})).json();
+      const title = prompt('Название:', it.title || ''); if (title === null) return;
+      const price = prompt('Цена, ₽:', it.price || ''); if (price === null) return;
+      const phone = prompt('Телефон:', it.phone || ''); if (phone === null) return;
+      const r = await fetch('/api/parsing/'+id, { method:'PUT', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ title, price: Number(price)||null, phone }) });
+      if (r.ok) { showAlert('Сохранено', 'success'); load(); } else showAlert('Ошибка сохранения');
+    };
+    window.publishItem = async (id) => {
+      if (!confirm('Опубликовать объект на сайте (в статус «Проверяется»)?')) return;
+      const r = await fetch(`/api/parsing/${id}/publish`, { method:'POST', credentials:'same-origin' });
+      const d = await r.json();
+      if (r.ok) { showAlert(`Опубликован как ${d.property_id}`, 'success'); load(); } else showAlert(d.error || 'Ошибка публикации');
+    };
+    window.delItem = async (id) => {
+      if (!confirm('Удалить запись из таблицы парсинга?')) return;
+      const r = await fetch('/api/parsing/'+id, { method:'DELETE', credentials:'same-origin' });
+      if (r.ok) { showAlert('Удалено', 'success'); load(); }
+    };
+
+    document.getElementById('btn-filter').onclick = () => { page = 1; load(); };
+    document.getElementById('prev').onclick = () => { if (page > 1) { page--; load(); } };
+    document.getElementById('next').onclick = () => { if (page < totalPages) { page++; load(); } };
+    document.getElementById('btn-start').onclick = async () => {
+      const mode = document.getElementById('agent-mode').value;
+      const r = await fetch('/api/agents/avito_collector/start', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mode }) });
+      const d = await r.json();
+      showAlert(r.ok ? `Запущен режим ${mode}` : (d.error || 'Ошибка запуска'), r.ok ? 'success' : 'error');
+      loadAgent();
+    };
+    document.getElementById('btn-stop').onclick = async () => {
+      await fetch('/api/agents/avito_collector/stop', { method:'POST', credentials:'same-origin' });
+      showAlert('Остановка запрошена', 'success'); loadAgent();
+    };
+
+    adminAuth(); bindLogout(); load(); loadAgent(); setInterval(loadAgent, 15000);
+  </script>
+</body>
+</html>
