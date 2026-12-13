@@ -1,0 +1,210 @@
+{
+  "at": "2026-12-13T13:50:28.168Z",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "id": "baseline_load",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 335,
+      "rendered": 9
+    },
+    {
+      "id": "category_Склады",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 223,
+      "wrong": []
+    },
+    {
+      "id": "category_Производства",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 55,
+      "wrong": []
+    },
+    {
+      "id": "category_Офисы",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 20,
+      "wrong": []
+    },
+    {
+      "id": "chip_До 1000 м²",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 247,
+      "bad": []
+    },
+    {
+      "id": "chip_До 100 000 ₽",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 192,
+      "bad": []
+    },
+    {
+      "id": "chip_1 этаж",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 0,
+      "bad": []
+    },
+    {
+      "id": "sort_price-asc",
+      "viewport": "desktop",
+      "pass": true,
+      "nums": [
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "url": "https://vip-makler.online/catalog?sort=price-asc"
+    },
+    {
+      "id": "sort_price-desc",
+      "viewport": "desktop",
+      "pass": true,
+      "nums": [
+        3000,
+        2500,
+        2500,
+        2000,
+        2000
+      ],
+      "url": "https://vip-makler.online/catalog?sort=price-desc"
+    },
+    {
+      "id": "sort_area-asc",
+      "viewport": "desktop",
+      "pass": true,
+      "nums": [
+        12,
+        12,
+        12,
+        12,
+        13
+      ],
+      "url": "https://vip-makler.online/catalog?sort=area-asc"
+    },
+    {
+      "id": "sort_area-desc",
+      "viewport": "desktop",
+      "pass": true,
+      "nums": [
+        5676,
+        5666,
+        5558,
+        5485,
+        5000
+      ],
+      "url": "https://vip-makler.online/catalog?sort=area-desc"
+    },
+    {
+      "id": "url_restore_and_sort",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 139,
+      "url": "https://vip-makler.online/catalog?type=warehouse&area_from=200&area_to=2000&sort=price-asc"
+    },
+    {
+      "id": "reload_preserves_state",
+      "viewport": "desktop",
+      "pass": true,
+      "before": 139,
+      "after": 139
+    },
+    {
+      "id": "back_navigation_no_crash",
+      "viewport": "desktop",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "range_area_500_1000",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 48,
+      "url": "https://vip-makler.online/catalog?area_from=500&area_to=1000",
+      "bad": []
+    },
+    {
+      "id": "reset_all",
+      "viewport": "desktop",
+      "pass": true,
+      "url": "https://vip-makler.online/catalog",
+      "declared": 335
+    },
+    {
+      "id": "combo_warehouse_krasnogorsk_under1000",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 16,
+      "bad": []
+    },
+    {
+      "id": "pagination_load_more",
+      "viewport": "desktop",
+      "pass": true,
+      "before": 9,
+      "after": 18
+    },
+    {
+      "id": "empty_state",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 0,
+      "hasEmpty": true
+    },
+    {
+      "id": "owner_only_filter",
+      "viewport": "desktop",
+      "pass": true,
+      "declared": 0
+    },
+    {
+      "id": "no_js_errors",
+      "viewport": "desktop",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "baseline_load",
+      "viewport": "mobile",
+      "pass": true,
+      "declared": 335,
+      "rendered": 9
+    },
+    {
+      "id": "mobile_bottom_sheet_warehouse",
+      "viewport": "mobile",
+      "pass": true,
+      "declared": 223,
+      "rendered": 9,
+      "bad": []
+    },
+    {
+      "id": "mobile_chip_under1000",
+      "viewport": "mobile",
+      "pass": true,
+      "declared": 148
+    },
+    {
+      "id": "mobile_card_navigation",
+      "viewport": "mobile",
+      "pass": true,
+      "url": "https://vip-makler.online/property/old-1416"
+    },
+    {
+      "id": "no_js_errors",
+      "viewport": "mobile",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}
