@@ -204,6 +204,52 @@ def photo_urls(item: dict) -> list[str]:
     return out
 
 
+
+METRO_CACHE = []
+
+def detect_purpose(obj_type: str, title: str, desc: str) -> str:
+    low = f"{title} {desc}".lower()
+    if obj_type == "sklad":
+        return "склад"
+    if obj_type in ("proizvodstvo", "pischevoe_proizvodstvo"):
+        return "производство"
+    if obj_type == "avtoservis":
+        return "автосервис"
+    if re.search(r"торгов|магазин|ритейл", low):
+        return "торговля"
+    if re.search(r"офис|office", low):
+        return "офис"
+    if re.search(r"производств|цех", low):
+        return "производство"
+    if re.search(r"склад|хранени", low):
+        return "склад"
+    if re.search(r"свободн|псн", low):
+        return "свободное"
+    return "другое"
+
+
+def detect_metro(text: str, lat, lon) -> str | None:
+    m = re.search(r"(?:м\.|метро)\s+([А-ЯЁ][А-Яа-яЁё\- ]{2,35})", text or "", re.I)
+    if m:
+        return "м. " + m.group(1).strip()
+    if lat in (None, "") or lon in (None, ""):
+        return None
+    try:
+        with get_conn() as conn, conn.cursor() as cur:
+            cur.execute("""
+                SELECT name FROM metro_stations
+                ORDER BY 6371 * acos(LEAST(1, GREATEST(-1,
+                  cos(radians(%s)) * cos(radians(lat)) * cos(radians(lon) - radians(%s))
+                  + sin(radians(%s)) * sin(radians(lat))))) ASC LIMIT 1
+            """, (float(lat), float(lon), float(lat)))
+            row = cur.fetchone()
+            if row:
+                return "м. " + row[0]
+    except Exception as e:
+        log.debug("nearest metro: %s", e)
+    return None
+
+
 def item_to_row(item: dict) -> dict | None:
     avito_id = str(item.get("id") or "").strip()
     raw_url = item.get("urlPath") or item.get("url") or ""
@@ -257,10 +303,10 @@ def upsert_items(rows: list[dict]) -> dict:
             cur.execute("""
                 INSERT INTO avito_parsing (avito_id, avito_url, title, description, price, price_per_m2,
                   area, address, city, district, okrug, latitude, longitude, phone, photos, photo_count,
-                  object_type, source_url, status, parsed_at, updated_at)
+                  object_type, purpose, metro, source_url, status, parsed_at, updated_at)
                 VALUES (%(avito_id)s, %(avito_url)s, %(title)s, %(description)s, %(price)s, %(price_per_m2)s,
                   %(area)s, %(address)s, %(city)s, %(district)s, %(okrug)s, %(latitude)s, %(longitude)s,
-                  %(phone)s, %(photos)s::jsonb, %(photo_count)s, %(object_type)s, %(source_url)s,
+                  %(phone)s, %(photos)s::jsonb, %(photo_count)s, %(object_type)s, %(purpose)s, %(metro)s, %(source_url)s,
                   %(status)s, NOW(), NOW())
                 ON CONFLICT (avito_id) DO UPDATE SET
                   title = EXCLUDED.title, price = EXCLUDED.price, price_per_m2 = EXCLUDED.price_per_m2,
